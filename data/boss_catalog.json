@@ -1,12 +1,4 @@
 {
- "cosmo": {
-  "belgras": {"script": "CORRUPTED_TREE", "adapter": "erosion", "modelData": "belgras", "rule": "cosmo_raid_boss", "mechanics": ["erosion"], "approx": ["벨그라스: 썩은 의지 발생 체크 버프(BOSS_6)는 변화 전 상태로 판정하는 근사", "벨그라스: 공허 붕괴 추가 고정 피해를 타격한 아군 각각에게 방어 무시·보호막 적용으로 근사(범위·보호막 적용 미확인)", "벨그라스: 기록자·처단자 응집된 생기 재충전은 영양 과잉이 끝난 뒤 다음 시전 종료 때로 근사"]},
-  "tyria": {"script": "TYRIA", "adapter": "stage", "rule": "cosmo_raid_boss"},
-  "carnelia": {"script": "CARNELIA", "adapter": "stage", "rule": "cosmo_raid_boss"},
-  "mogulus": {"script": "MOGULUS", "adapter": "stage", "rule": "cosmo_raid_boss"},
-  "disparity": {"script": "DISPARITY_OF_REPRESENTATION", "adapter": "stage", "rule": "cosmo_raid_boss"},
-  "baskerville": {"script": "DOOMSDAY_BEAST", "adapter": "stage", "rule": "cosmo_raid_boss"}
- },
  "behaviorProfiles": {
   "overclock_heat": {
    "stun_flags": {"switch": "khan_passives", "value": "client"},

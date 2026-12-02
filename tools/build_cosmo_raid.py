@@ -535,7 +535,7 @@ def main():
         belgras=bel, search=SEARCH,
         howToUpdate=['새 시즌 표를 추출한 폴더로: python -X utf8 -I tools/build_cosmo_raid.py --tables <폴더> --season <RankingRaidSeasonId> --build <빌드>',
                      'Changed 오류가 나면 표 구조(벨그라스 스킬/버프/SE)가 바뀐 것이니 battlesim/starsavior/cosmo_raid.py 의 상태 기계를 사람이 다시 확인한다',
-                     '새 보스는 data/boss_catalog.json에 등록하고 재등장은 보관 모듈을 시즌 파일에서 선택한다',
+                     '새 보스는 data/cosmo_catalog.json에 등록하고 재등장은 보관 모듈을 시즌 파일에서 선택한다',
                      'python -X utf8 -I tests/cosmo_raid_test.py 로 일관성 확인'])
     save_season(out, a.out)
     print('저장', a.out, '보스', [b['key'] for b in bosses], '효과', len(effects))

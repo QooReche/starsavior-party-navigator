@@ -13,6 +13,9 @@ from battlesim.mc import Battle, Ctx
 from battlesim.starsavior.foe import stage_waves
 from battlesim.starsavior.parser import Line
 from battlesim.starsavior import cosmo_raid
+sys.path.insert(0, str(ROOT / 'tests'))
+from cosmo_fixture import use_1023  # noqa: E402
+use_1023()  # 시즌 1023 전용 시험 — 현재 시즌과 무관하게 보관본으로 고정
 
 
 class FollowupTest(unittest.TestCase):

@@ -18,6 +18,9 @@ from battlesim.rules import MC_OPTS
 from battlesim.starsavior import cosmo_raid as C, foe as F
 from battlesim.starsavior.data import get_db
 from tools.build_foe_clash import unverified_parts, db_shapes
+sys.path.insert(0, str(ROOT / 'tests'))
+from cosmo_fixture import use_1023  # noqa: E402
+use_1023()  # 시즌 1023 전용 시험 — 현재 시즌과 무관하게 보관본으로 고정
 
 HEART = '심장 마비(해제불가)'
 COUNT = '심장 마비 중첩 카운팅 버프'

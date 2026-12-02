@@ -31,7 +31,7 @@
   "data/buff_flags.json": "json:78ae940570f51521946b6b8bfc85b5066de120e0ab55f40a1c1aa075415bc280",
   "data/foe_cosmo_extra.json": "json:d1cb14d8ef7eb1df8732d15b37a3c124923e6e5512c3bc200334b2e10eefc495",
   "data/foe_equip.json": "json:f1c7df512fb6ff5724599ff022a88386a55e41f2592b2fbaf7c3fc0def433b4b",
-  "data/boss_catalog.json": "json:90e8383665f62eebe9f9f974a27704ac66d40231d5d4c1f8b2010d9cd0e4f09d"
+  "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
  },
  "provenance": {
   "kind": "current-client-extraction",
@@ -1743,5 +1743,5 @@
    "client"
   ]
  },
- "dataVersion": "02cd9a4589187141240e233a992e0f8952685d4ddfb1d0cc4535e07cd6825046"
+ "dataVersion": "ad73e89c07ef9d6b8ee8c7b361a0477afb463f125426f003fcc9e9bb92633bb2"
 }

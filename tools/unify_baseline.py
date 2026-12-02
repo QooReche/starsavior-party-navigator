@@ -23,6 +23,7 @@ from diet_baseline import _h, BASE_OPT  # noqa: E402
 
 GOLDEN = os.path.join(ROOT, 'tests', 'golden', 'unify_baseline.json')
 FIXTURE_1022 = os.path.join(ROOT, 'tests', 'fixtures', 'cosmo_raid_1022.json')
+SEASON_1023 = os.path.join(ROOT, 'data', 'cosmo_seasons', '1023.json')  # 현재 시즌이 바뀌어도 1023 케이스 고정
 
 # 캐릭터 분기 표 대상(fable_unify 4단계) 14명 + smile. 파티마다 시험 육성(standard)으로 진행도가 나는 조합.
 SAVIOR_PARTIES = [
@@ -104,7 +105,7 @@ def compute(only=None, count=False):
             base = BASE_OPT
             if only and not any(w in name for w in only):
                 continue
-            cosmo_raid.use_data(FIXTURE_1022 if old else None)
+            cosmo_raid.use_data(FIXTURE_1022 if old else SEASON_1023)
             for pk, units in parties:
                 for seed in seeds:
                     key = '%s/%s/s%d' % (name, pk, seed)

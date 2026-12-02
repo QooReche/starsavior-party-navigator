@@ -16,6 +16,9 @@ from battlesim.metrics import unit_def
 from battlesim.starsavior import cosmo_raid as C
 from battlesim.starsavior import guild_bfb as G
 from battlesim.starsavior.data import get_db
+sys.path.insert(0, str(ROOT / 'tests'))
+from cosmo_fixture import use_1023  # noqa: E402
+use_1023()  # 시즌 1023 전용 시험 — 현재 시즌과 무관하게 보관본으로 고정
 
 FALL = '몰락한 사념(해제불가)'
 

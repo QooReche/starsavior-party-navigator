@@ -17,7 +17,8 @@ def fingerprint(value):
 
 
 # Shared execution inputs, independent of the browser's distribution manifest.
-# Current raid projections are not inputs to archived guild battles.
+# Current raid projections are not inputs to archived guild battles. Cosmo registrations live in
+# data/cosmo_catalog.json (not a guild dependency) so registering a cosmo boss keeps guild archives valid.
 GUILD_DEPENDENCIES = (
     'rawdata/databook_main.json', 'rawdata/foe.js', 'data/foe_spawn.json',
     'rawdata/guide_app-core.js', 'data/synergy_tags.json', 'data/myinfo_combat.json',
@@ -45,7 +46,7 @@ def cosmo_adapter(key, src=SRC):
 
 
 def cosmo_registration(key, src=SRC):
-    return datafile.load('boss_catalog', src)['cosmo'][key]
+    return datafile.load('cosmo_catalog', src)[key]
 
 
 def monster_registration(name, src=SRC):
@@ -78,7 +79,7 @@ def cosmo_waves(boss, cfg, stage, row, src):
 
 
 def cosmo_key(script, src=SRC):
-    matches = [key for key, row in datafile.load('boss_catalog', src)['cosmo'].items()
+    matches = [key for key, row in datafile.load('cosmo_catalog', src).items()
                if row['script'] in script]
     if len(matches) != 1:
         raise ValueError('미등록/중복 보스 배치: ' + script)

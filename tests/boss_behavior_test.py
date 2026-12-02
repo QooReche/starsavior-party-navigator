@@ -16,11 +16,11 @@ import guild_khan_rotation_test as khan
 
 
 @contextmanager
-def catalog_with(value):
+def catalog_with(value, catalog='boss_catalog'):
     original = datafile.load
     api.clear_engine_caches()
     with patch.object(datafile, 'load', side_effect=lambda name, *a, **kw:
-                      value if name == 'boss_catalog' else original(name, *a, **kw)):
+                      value if name == catalog else original(name, *a, **kw)):
         yield
     api.clear_engine_caches()
 
@@ -101,14 +101,14 @@ class BossBehaviorTest(unittest.TestCase):
         team = ['gwen', 'fei', 'professor-m', 'amora']
         options = {'build': 'standard', 'seed': 7, 'n_runs': 2}
         before = api.simulate(team, {'cosmo_raid': {'boss': 'belgras', 'step': 3}}, options)
-        catalog = copy.deepcopy(datafile.load('boss_catalog'))
-        catalog['cosmo']['registered_boss'] = copy.deepcopy(catalog['cosmo']['belgras'])
+        catalog = copy.deepcopy(datafile.load('cosmo_catalog'))
+        catalog['registered_boss'] = copy.deepcopy(catalog['belgras'])
         value = copy.deepcopy(C.load())
         boss = next(b for b in value['bosses'] if b['key'] == 'belgras')
         boss.update(key='registered_boss', name='등록 코스모 보스')
         value['season']['bossOrder'][0] = boss['key']
         encounter = {'cosmo_raid': {'boss': boss['key'], 'step': 3}}
-        with catalog_with(catalog), patch.object(C, 'load', return_value=value):
+        with catalog_with(catalog, 'cosmo_catalog'), patch.object(C, 'load', return_value=value):
             waves, _ = C.build_waves(boss['key'], 3)
             self.assertEqual(waves[0][1].name, boss['name'])
             self.assertEqual(waves[0][1].key, 'cosmo:registered_boss')
@@ -118,7 +118,7 @@ class BossBehaviorTest(unittest.TestCase):
             self.assertEqual(after['prog_runs'], before['prog_runs'])
             self.assertEqual(after['cosmo_raid']['ctl'], before['cosmo_raid']['ctl'])
             self.assertGreater(sum(after['cosmo_raid']['ctl'].values()), 0)
-            catalog['cosmo']['registered_boss']['mechanics'] = []
+            catalog['registered_boss']['mechanics'] = []
             api.clear_engine_caches()
             mutant = api.simulate(team, encounter, options)
             self.assertNotEqual(mutant['cosmo_raid']['ctl'], before['cosmo_raid']['ctl'])

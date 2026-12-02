@@ -54,7 +54,7 @@ def pack_cosmo(value, root=ROOT):
             continue
         definition = {k: boss.pop(k) for k in fields if k in boss}
         boss.update(register('cosmo', definition, root))
-    fields = {row['modelData'] for row in datafile.load('boss_catalog', str(root))['cosmo'].values()
+    fields = {row['modelData'] for row in datafile.load('cosmo_catalog', str(root)).values()
               if row.get('modelData')}
     for field in fields:
         if g.get(field) and '$module' not in g[field]:
