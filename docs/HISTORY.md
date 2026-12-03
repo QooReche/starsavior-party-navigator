@@ -4,7 +4,7 @@
 
 - **코스모 등록을 `data/cosmo_catalog.json` 으로 분리**: 길드 시즌 보관본 12개가 `boss_catalog.json` 전체 내용 해시를 `dependencies` 로 들고 있어, 코스모 보스 한 줄 등록이 길드 전 시즌을 «시즌 재추출 필요»로 막았음(데모라이기스 : 알파 등록 시험으로 확인). 길드 코드는 `cosmo` 절을 읽지 않음. 분리 후 보관본의 `boss_catalog.json` 해시·`dataVersion`(30111 은 `client.dependencies` 도)만 고쳤고 재추출은 안 함. 12시즌 같은 시드 결과 분리 전과 동일. 코스모 등록만 바꾸면 길드가 그대로 돌고, `monsters` 를 바꾸면 여전히 막힘을 확인. 화면용 사전 계산 `data/guild_sim.json` 도 `dataVersion` 으로 묶여 있어 새 버전 값으로 바꿈(결과 동일 확인했으므로 재계산 안 함). 설계는 codex 상담(B안 합의, 전체 manifest 버전은 그래도 바뀜 지적).
 - **데모라이기스 : 알파 등록**(`DEMORAIGIS_01`): 12/03 프리즘 시즌 9 보스. 지난 시즌 1019 를 26935738 표로 빌드·시뮬해 sim=true·진행도 확인.
-- **1023 전용 시험 고정**: 모굴루스·바스커빌 시험 6개와 `tools/unify_baseline.py` 가 «현재 시즌» `data/cosmo_raid.json` 대신 보관본 `data/cosmo_seasons/1023.json`(`tests/cosmo_fixture.use_1023`)을 읽음. 보관본을 펼치면 현재 자료와 같음을 확인. 현재 시즌을 1019 로 바꿔 끼운 전체 시험에서 이 시험들이 «모르는 코스모 보스»로 깨지던 것을 막으려는 것.
+- **1023 전용 시험 고정**: 모굴루스·바스커빌 시험 6개와 `tools/unify_baseline.py` 가 «현재 시즌» `data/cosmo_raid.json` 대신 보관본 `data/cosmo_seasons/1023.json`(`tests/cosmo_fixture.use_1023`)을 읽음. 보관본을 펼치면 현재 자료와 같음을 확인. 현재 시즌을 1019 로 바꿔 끼운 전체 시험에서 이 시험들이 «모르는 코스모 보스»로 깨지던 것을 막으려는 것. 리뷰(codex) 차단 없음. 권고 «use_1023 이 프로세스 전역을 바꾸고 복원 안 함»은 기각 — 기존 use_1022 와 같은 방식이고 `tools/run_tests.py` 가 시험 파일마다 별도 프로세스로 실행함.
 
 ## 2026-11-28 — 일반 추천 학습 선별 합집합(U360) 반영·코스모 탐색 공통화
 
