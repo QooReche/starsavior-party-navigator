@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
 from battlesim.api import _norm_party, simulate
 from battlesim.mc import Battle, Ctx, support_report
 from battlesim.starsavior.data import get_db
-from battlesim.starsavior.savior_ids import CLIENT_KEYS, uid_resolver
+from battlesim.starsavior.savior_ids import CLIENT_KEYS, PENDING_CLIENT_IDS, uid_resolver
 from simkit import battle, unit, give
 
 KEY = CLIENT_KEYS[1064]
@@ -34,7 +34,8 @@ class LacyTest(unittest.TestCase):
         db = get_db()
         self.assertEqual([db.units[k]['id'] for k in ('lacy', KEY)], [1049, 1064])
         self.assertEqual(db.units[KEY]['a'], '태양')
-        self.assertNotIn(1065, [u['id'] for u in db.units.values()])
+        # 미공개 1065는 준비 브랜치에서 명시적으로 표시한 채 활성화함.
+        self.assertEqual(bool(db.units[CLIENT_KEYS[1065]].get('client_pending')),1065 in PENDING_CLIENT_IDS)
         resolve = uid_resolver(json.loads((ROOT / 'data/saviors_index.json').read_text(encoding='utf8')))
         self.assertEqual([resolve(k, '레이시') for k in ('lacy', KEY)], [1049, 1064])
         old, new = definition('lacy'), definition()

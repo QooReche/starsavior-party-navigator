@@ -3,12 +3,12 @@
  "asOf": "2026-12-03",
  "gameBuild": "27103103",
  "dependencies": {
-  "rawdata/databook_main.json": "json:84fefe4b2ffa9ff9bacfd4633db3271fc75144be80d1b7df13f74b6a8f089834",
+  "rawdata/databook_main.json": "json:a0b4758f3fd9e58250939673becdd46141582086c3eb743dfc2f37cea74c741a",
   "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
   "data/foe_spawn.json": "json:e4f61e7a9641c2e8c777b66fd791217393304e9917be72cc5669fab72a35cc5a",
   "rawdata/guide_app-core.js": "100887b54d0e1a5ab43ccbefba0c4c51f03b7179885a65617a557b061c362f70",
-  "data/synergy_tags.json": "json:742dd5fd91f175b792d8badc742979cd9b5de516ea1fd94b6b9d118b1499041d",
-  "data/myinfo_combat.json": "json:684d9d55d1ef9f1eb3b5fdfd1c8c68dc07c909b237381765188bf8ab45812fc3",
+  "data/synergy_tags.json": "json:1135120ecc202e7cbb75acdea9fc94f3ad6a47d3b4a2fc692457f87413e7251c",
+  "data/myinfo_combat.json": "json:25502ef5c0e07b0c22b392f012ec2dd105d1ab71f98366803da2d50c7ba1e542",
   "data/auto_skill.json": "json:34dbe23532543eae52595cd2821cce4cc3315f887c427d77dbe55fc7b667fadb",
   "data/foe_auto.json": "json:9e09efdc7636ef9d9d5f1b66a680fddd6d246c7576c9e280a1f23bf615351754",
   "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
@@ -2481,5 +2481,5 @@
    "client"
   ]
  },
- "dataVersion": "00071dd0e999b450a1917deb8c71e7d36216aed34188a00efd3bc59ecf2b346c"
+ "dataVersion": "dd1d0fb937797d7a1d7d8398c98936894a09b972ce8baee7b33aad4d35dd7772"
 }

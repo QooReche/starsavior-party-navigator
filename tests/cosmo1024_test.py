@@ -444,7 +444,17 @@ class Cosmo1024Test(unittest.TestCase):
         from tools.tables import rows
         folder = Path(os.environ['COSMO1024_TABLES'])
         _, bosses, _, _ = build(folder, 1024, '27103103')
-        self.assertEqual(bosses, self.g['bosses'])
+        # 미공개 1065 대조 중 확인: 추출본·정규화 표의 스탯 열거 순서는 다를 수 있음.
+        # ak는 스탯 ID로 조회하는 메타데이터이므로 행 순서만 정규화하고 값은 모두 비교함.
+        expected = copy.deepcopy(self.g['bosses'])
+        for source in (bosses, expected):
+            for boss in source:
+                for step in boss['steps']:
+                    for wave in step['waves']:
+                        for member in wave:
+                            if 'ak' in member.get('definition', {}):
+                                member['definition']['ak'].sort(key=lambda row: row[1])
+        self.assertEqual(bosses, expected)
         client = CosmoMembers(folder)
         for b in bosses:
             if not b['steps'][0].get('clientEvidence'):
