@@ -36,6 +36,8 @@ python -m http.server 8000 --bind 127.0.0.1                       # http://127.0
 ## 4. 게임 업데이트가 있을 때
 
 비공개 표 갱신 뒤 `python -X utf8 -I tools/build_chain_damage.py --static <static-data 경로>`로 연쇄 피해 유형도 다시 생성함. `data/chain_damage.json`은 구원자·스킬별 유형만 담고, 한 스킬 안에 유형이 섞이면 줄별 매핑을 추가하도록 빌더가 실패함. 대상 문구가 바뀌면 `tools/build_auto_skill.py`도 재생성함.
+
+클라 직행 구원자는 `battlesim/starsavior/savior_ids.py`의 `CLIENT_KEYS`에 공개 확인한 unit ID와 가이드 키를 등록함. `python -X utf8 -I tools/build_savior_client.py --static <static-data 경로>`가 스킬 레벨별 SE·계수·성장·노바·잠재력·아르카나를 기존 공개 스키마로 변환함. `STARSAVIOR_STATIC`을 지정한 `update.py`도 이 단계를 먼저 실행함. 데이터북을 새로 받은 뒤 다시 실행해야 하며, 클라 정의가 같은 ID의 보조 자료보다 우선함. 가이드에 없는 구원자는 추천 필드를 비우고 `DB 미반영`으로 표시하며 이미지는 만들지 않음. 이격의 unit ID·키·부제를 유지함. 가이드가 추가되면 아래 절차로 정식 추천/이미지를 채우고 중앙 키 매핑을 맞춤.
 ```
 python -X utf8 -I tools/fetch_sources.py                 # 데이터북·가이드 DB 원본 갱신(rawdata/)
 node tools/extract_guide_tier.js                          # 가이드 DB 티어·주 사용 콘텐츠 -> data/db_tier.json

@@ -5,6 +5,9 @@
 동명이인(리디아·아세라·세레스 등)은 이름 연결을 하지 않는다."""
 from collections import defaultdict
 
+# 공개 클라 직행 로스터. 가이드에서 다른 키를 채택하면 여기서 변경한다.
+CLIENT_KEYS = {1064: 'lacy-sun-assassin'}
+
 
 def _entries(index):
     return {int(k): v for k, v in index.items() if not str(k).startswith('_') and isinstance(v, dict)}

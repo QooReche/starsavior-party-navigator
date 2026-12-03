@@ -535,6 +535,50 @@ function getLocalizedArcanaName(name, language = currentLanguage) {
   return I18N_DATA.arcana[language]?.[name] || name;
 }
 
+/* Equipment evaluation guide translations */
+Object.assign(I18N_DATA.ui.en, {
+  "유효 장비 판단 기준": "How to Evaluate Equipment",
+  "하트 오브 모나스티르 : 샤를": "Heart of Monastir: Charlotte",
+  "집행자 : 길레": "Executor: Gille",
+  "해당 구원자를 예로 들어보겠습니다.": "Let's use this Savior as an example.",
+  "기본 치명타 확률 17% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총": "Base Crit Rate 17% + Insight Sense Lv.5 7.5% + Insight Skill 3% + Insight Talent 4.5% + Insight Stigma 18% + Sharp Offense 6% gives a total of",
+  "기본 치명타 확률 5% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총": "Base Crit Rate 5% + Insight Sense Lv.5 7.5% + Insight Skill 3% + Insight Talent 4.5% + Insight Stigma 18% + Sharp Offense 6% gives a total of",
+  "의 치명타 확률을 확보할 수 있습니다.": " Crit Rate.",
+  "통찰 4세트 착용 시 치명타 확률이 30%p 증가하여": "Equipping a 4-piece Insight set adds 30 percentage points to Crit Rate, bringing it to",
+  "가 됩니다. 치명타 확률 100%를 목표로 세팅하는 경우, 부족한": ". If targeting 100% Crit Rate, the remaining",
+  "를 장비 부옵션에서 확보해야 합니다.": " must come from equipment substats.",
+  "이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 낮기 때문에": "Since less Crit Rate is needed from substats,",
+  "이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 높기 때문에": "Since more Crit Rate is needed from substats,",
+  "치명타 피해와 공격력%, 속도 부옵션의 가치가 더 높아집니다.": "Crit DMG, ATK%, and Speed substats become more valuable.",
+  "치명타 확률 부옵션의 가치가 더 높아집니다.": "Crit Rate substats become more valuable.",
+  "※ 장비 평가 시 주의사항": "※ Equipment Evaluation Notes",
+  "장비 부옵션의 가치는 구원자의 기본 능력치, 잠재력, 장비 세트 등에 따라 달라집니다.": "The value of equipment substats depends on the Savior's base stats, potentials, equipment sets, and other factors.",
+  "따라서 장비의 좋고 나쁨을 판단하기 전에 세팅하려는 구원자의 기본 치명타 확률과 필요한 능력치를 반드시 확인해 주세요.": "Before evaluating equipment, always check the Savior's base Crit Rate and required stats.",
+  "치명타 확률과 치명타 피해의 합이 10% 이상이라는 기준만으로 좋은 장비를 판단할 수는 없습니다.": "A combined Crit Rate and Crit DMG of 10% or more is not sufficient on its own to judge equipment quality.",
+  "치명타 확률을 충분히 확보한 구원자에게는 공격력%, 치명타 피해, 속도 등의 부옵션이 더 높은 가치를 지닐 수 있습니다.": "For Saviors with sufficient Crit Rate, substats such as ATK%, Crit DMG, and Speed may be more valuable."
+});
+Object.assign(I18N_DATA.ui.ja, {
+  "유효 장비 판단 기준": "有効な装備の判断基準",
+  "하트 오브 모나스티르 : 샤를": "ハート・オブ・モナスティル：シャル",
+  "집행자 : 길레": "執行者：ギレ",
+  "해당 구원자를 예로 들어보겠습니다.": "この救援者を例に見てみましょう。",
+  "기본 치명타 확률 17% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총": "基本クリティカル率17%＋洞察の感覚 Lv.5 7.5%＋洞察の腕前 3%＋洞察の才能 4.5%＋洞察の聖痕 18%＋鋭い攻勢 6%で、合計",
+  "기본 치명타 확률 5% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총": "基本クリティカル率5%＋洞察の感覚 Lv.5 7.5%＋洞察の腕前 3%＋洞察の才能 4.5%＋洞察の聖痕 18%＋鋭い攻勢 6%で、合計",
+  "의 치명타 확률을 확보할 수 있습니다.": "のクリティカル率を確保できます。",
+  "통찰 4세트 착용 시 치명타 확률이 30%p 증가하여": "洞察4セットを装備するとクリティカル率が30ポイント上昇し、",
+  "가 됩니다. 치명타 확률 100%를 목표로 세팅하는 경우, 부족한": "になります。クリティカル率100%を目指す場合、不足する",
+  "를 장비 부옵션에서 확보해야 합니다.": "を装備のサブオプションで確保する必要があります。",
+  "이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 낮기 때문에": "この場合、サブオプションで必要なクリティカル率が低いため、",
+  "이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 높기 때문에": "この場合、サブオプションで必要なクリティカル率が高いため、",
+  "치명타 피해와 공격력%, 속도 부옵션의 가치가 더 높아집니다.": "クリティカルダメージ、攻撃力%、速度のサブオプションの価値が高くなります。",
+  "치명타 확률 부옵션의 가치가 더 높아집니다.": "クリティカル率のサブオプションの価値が高くなります。",
+  "※ 장비 평가 시 주의사항": "※ 装備評価時の注意点",
+  "장비 부옵션의 가치는 구원자의 기본 능력치, 잠재력, 장비 세트 등에 따라 달라집니다.": "装備のサブオプションの価値は、救援者の基本能力値、潜在力、装備セットなどによって異なります。",
+  "따라서 장비의 좋고 나쁨을 판단하기 전에 세팅하려는 구원자의 기본 치명타 확률과 필요한 능력치를 반드시 확인해 주세요.": "装備の良し悪しを判断する前に、育成する救援者の基本クリティカル率と必要な能力値を必ず確認してください。",
+  "치명타 확률과 치명타 피해의 합이 10% 이상이라는 기준만으로 좋은 장비를 판단할 수는 없습니다.": "クリティカル率とクリティカルダメージの合計が10%以上という基準だけで、良い装備かどうかを判断することはできません。",
+  "치명타 확률을 충분히 확보한 구원자에게는 공격력%, 치명타 피해, 속도 등의 부옵션이 더 높은 가치를 지닐 수 있습니다.": "クリティカル率を十分に確保した救援者には、攻撃力%、クリティカルダメージ、速度などのサブオプションの価値がより高くなる場合があります。"
+});
+
 function translateString(value, language = currentLanguage) {
   const source = String(value ?? "");
   if (language === "ko" || !source) return source;
@@ -738,6 +782,7 @@ const EQUIPMENT_SET_IMAGE_NAMES = new Set([
 ]);
 
 const SAVIOR_DETAIL_IDS = {
+  "lacy-sun-assassin": 1064,
   "asherah-order-striker": 1061,
   "gille": 1020,
   "ceres-sun-supporter": 1059,
@@ -5808,6 +5853,20 @@ const SAVIORS = [
     "image": "./data/savior-detail-assets/1061-portrait.webp",
     "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
     "guideUrl": "https://ss.espr.gg/ko/database/characters/asherah-order-striker"
+  },
+  {
+    "id": "lacy-sun-assassin",
+    "name": "레이시",
+    "subtitle": "버터플라이 드림",
+    "affiliation": "방랑자",
+    "grade": "SSR",
+    "element": "sun",
+    "className": "어쌔신",
+    "role": "어쌔신",
+    "attackType": "원소",
+    "image": "./data/savior-detail-assets/1064-portrait.webp",
+    "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
+    "guideUrl": "https://ss.espr.gg/ko/database/characters/lacy-sun-assassin"
   }
 ];
 
@@ -6162,7 +6221,7 @@ function imageMarkup(savior, large = false) {
 
   return `
     <img class="character-image" src="${escapeHtml(imageSource)}" alt="${escapeHtml(localizedName)}"
-      onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend', '${fallback.replaceAll("'", "&#039;")}')">
+      onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend', '${escapeHtml(fallback.replaceAll("'", "&#039;"))}')">
   `;
 }
 
@@ -8796,6 +8855,43 @@ function createEquipmentDatabaseMarkup() {
 
       <section class="equipment-panel">
         <div class="equipment-panel-inner">
+          <h2 class="equipment-section-title">유효 장비 판단 기준</h2>
+          <article style="">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+              <img src="./images/savior/UFS_NKM_UNIT_S_BUNNY_KNIGHT.webp" alt="샤를" loading="lazy" style="width:clamp(64px,12vw,96px);height:auto;object-fit:contain;flex-shrink:0;">
+              <h3 style="color:var(--accent);font-size:18px;margin:0;">하트 오브 모나스티르 : 샤를</h3>
+            </div>
+            <div style="min-width:0;">
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">해당 구원자를 예로 들어보겠습니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">기본 치명타 확률 17% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총 <strong style="color:var(--accent);font-weight:900;">56%</strong>의 치명타 확률을 확보할 수 있습니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">통찰 4세트 착용 시 치명타 확률이 30%p 증가하여 <strong style="color:var(--accent);font-weight:900;">86%</strong>가 됩니다. 치명타 확률 100%를 목표로 세팅하는 경우, 부족한 <strong style="color:var(--accent);font-weight:900;">14%</strong>를 장비 부옵션에서 확보해야 합니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 낮기 때문에 <strong style="color:var(--accent);font-weight:900;">치명타 피해와 공격력%, 속도 부옵션의 가치가 더 높아집니다.</strong></p>
+            </div>
+          </article>
+          <article style="border-top:1px solid var(--line);padding-top:24px;margin-top:24px;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+              <img src="./data/savior-detail-assets/1020-portrait.webp" alt="길레" loading="lazy" style="width:clamp(64px,12vw,96px);height:auto;object-fit:contain;flex-shrink:0;">
+              <h3 style="color:var(--accent);font-size:18px;margin:0;">집행자 : 길레</h3>
+            </div>
+            <div style="min-width:0;">
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">해당 구원자를 예로 들어보겠습니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">기본 치명타 확률 5% + 통찰의 감각 Lv.5 7.5% + 통찰의 솜씨 3% + 통찰의 재능 4.5% + 통찰의 성흔 18% + 날카로운 공세 6%로 총 <strong style="color:var(--accent);font-weight:900;">44%</strong>의 치명타 확률을 확보할 수 있습니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">통찰 4세트 착용 시 치명타 확률이 30%p 증가하여 <strong style="color:var(--accent);font-weight:900;">74%</strong>가 됩니다. 치명타 확률 100%를 목표로 세팅하는 경우, 부족한 <strong style="color:var(--accent);font-weight:900;">26%</strong>를 장비 부옵션에서 확보해야 합니다.</p>
+              <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">이러한 경우에는 부옵션에서 확보해야 하는 치명타 확률이 높기 때문에 <strong style="color:var(--accent);font-weight:900;">치명타 확률 부옵션의 가치가 더 높아집니다.</strong></p>
+            </div>
+          </article>
+          <div style="border-top:1px solid var(--line);padding-top:20px;margin-top:24px;">
+            <h3 style="color:var(--accent);font-size:18px;margin:0 0 12px;">※ 장비 평가 시 주의사항</h3>
+            <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">장비 부옵션의 가치는 구원자의 기본 능력치, 잠재력, 장비 세트 등에 따라 달라집니다.</p>
+            <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">따라서 장비의 좋고 나쁨을 판단하기 전에 세팅하려는 구원자의 기본 치명타 확률과 필요한 능력치를 반드시 확인해 주세요.</p>
+            <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;"><strong style="color:var(--accent);font-weight:900;">치명타 확률과 치명타 피해의 합이 10% 이상이라는 기준만으로 좋은 장비를 판단할 수는 없습니다.</strong></p>
+            <p style="margin:8px 0 14px;line-height:1.8;font-size:14px;font-weight:700;word-break:keep-all;">치명타 확률을 충분히 확보한 구원자에게는 공격력%, 치명타 피해, 속도 등의 부옵션이 더 높은 가치를 지닐 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="equipment-panel">
+        <div class="equipment-panel-inner">
           <h2 class="equipment-section-title">주옵션 (Tier 2)</h2>
           <div class="equipment-table-wrap">
             <table class="equipment-table main-options">
@@ -10686,6 +10782,250 @@ ensureJourneyStatPriorityStyle();
 
 const JOURNEY_EXTERNAL_URL = "https://starsavior-journey-choice.pages.dev/journey-choice";
 
+// Loaded only when the reroll tab is opened. Card images and detail routes reuse
+// the site's existing local archives; the guide does not alter Savior builds.
+// Reroll guide copy; existing translations retain priority.
+Object.entries({
+  "리세마라": "Reroll",
+  "리세마라 가이드를 불러오는 중입니다.": "Loading the reroll guide…",
+  "리세마라 가이드를 불러오지 못했습니다.": "Unable to load the reroll guide.",
+  "다시 시도": "Try again",
+  "리세마라는 약 10분 정도의 시간이 소요됩니다.": "Rerolling takes approximately 10 minutes.",
+  "원활한 진행을 위하여 리세마라를 권장하나 본인의 애정이 최고의 성능이니 참고용으로 활용해 주세요.": "Rerolling is recommended for a smoother start, but your favorite characters matter most. Please use this as a reference.",
+  "구원자 추천": "Recommended Saviors",
+  "아르카나 추천": "Recommended Arcana",
+  "현재 픽업 중인": "Currently featured:",
+  "편애의 마녀 + 하나 이상의 구원자": "Witch of Favoritism + at least one of the Saviors above",
+  "= 시작하시면 됩니다.": "= ready to start.",
+  "+ 하나 이상의 구원자 = 시작하시면 됩니다.": "+ at least one of these Saviors = ready to start.",
+  "※ 이터널 프로미스 카르멘은 한정 구원자입니다. 현재는 리세계나 돌계가 아니면 획득이 불가능합니다.": "※ Eternal Promise Carmen is a limited Savior. She is currently unavailable unless already obtained on a rerolled or stocked account.",
+  "※ 스타세이비어는 이격 구원자가 존재합니다. 보이저 구원단 스마일과 모나스티르 기사단 카르멘은 다른 구원자입니다.": "※ Star Savior has alternate versions of Saviors. Voyager Savior Party Smile and Monastir Knights Carmen are different Saviors from the recommended versions above.",
+  "전체 구원자 티어표 열람": "View the full Savior tier list",
+  "전체 아르카나 티어표 열람": "View the full Arcana tier list",
+  "※ 티어표는 의견이 다를 수 있습니다. 참고용으로 활용해 주세요.": "※ Opinions on tiers may differ. Please use this list as a reference.",
+  "※ SR등급 구원자는 '개화'를 기준으로 합니다.": "※ SR Savior ratings assume Blossom.",
+  "한정 / 현재 획득 불가": "Limited / Currently unavailable",
+  "한정 / 현재 획득불가": "Limited / Currently unavailable",
+  "현재 획득불가": "Currently unavailable",
+  "1돌파 이상부터 사용가능": "Usable from Limit Break 1",
+  "3돌파 이상 사용권장": "Limit Break 3 or higher recommended",
+  "현재 픽업 중 / 3주차 0돌파 지급": "Currently featured / Base copy given in week 3",
+  "※ 커스텀 픽업으로 최우선적으로 얻어야 합니다.": "※ Make these your top priority in the custom pickup.",
+  "※ 커스텀 픽업은 권하지 않으나 나온다면 매우 유용한 아르카나입니다.": "※ These are very useful if obtained, though selecting them for the custom pickup is not recommended.",
+  "※ 이 외에도 권장하는 아르카나는 많으나 역할에 따라 달라질 수 있기에 본인이 이용하는 커뮤니티에 도움을 요청하는걸 권합니다.": "※ Many other Arcana are recommended depending on the role. Consider asking your community for advice.",
+  "필수적으로 사용되는 아르카나": "Essential Arcana",
+  "필수 아르카나가 부족할 때 사용되는 아르카나": "Alternatives when essential Arcana are missing",
+  "필수 아르카나에 준하나 특정 클래스/구원자 전용": "Comparable to essential Arcana, for specific classes or Saviors",
+  "한정적으로 쓰이는 아르카나": "Situational Arcana",
+  "사용할 일이 없는 아르카나": "Arcana with no recommended use",
+  "스트라이커 전용": "Striker only",
+  "어쌔신 전용": "Assassin only",
+  "레인저 전용": "Ranger only",
+  "캐스터 전용": "Caster only",
+  "서포터 전용": "Supporter only",
+  "일부 서포터 전용": "For certain Supporters",
+  "디펜더 전용": "Defender only",
+  "루나 전용": "Luna only",
+  "페이 전용": "Fei only",
+  "스마일 전용": "Smile only",
+  "로베르타 전용": "Roberta only",
+  "카르멘 전용": "Carmen only",
+  "리디아 전용": "Lydia only",
+  "세이라 전용": "Seira only",
+  "타냐 전용": "Tanya only",
+  "유미나 전용": "Yoo Mina only",
+  "특정 구원자들 사용": "For certain Saviors",
+  "스칼렛 전용/특정 구원자들 사용": "Scarlet / Certain Saviors",
+  "공용": "General use",
+  "사용은 권하지 않음": "Use not recommended",
+  "코스모게이트 사용": "Used in Cosmo Gate",
+  "유리창 너머의 밤 풍경": "Night View Beyond the Window",
+  "수마의 나들이": "When Slumber Comes Calling",
+  "영원 속박의 굴레": "Bound for Eternity",
+  "친구들과의 산책": "A Stroll with Friends",
+  "보이지 않는 곳": "An Unseen Place",
+  "대단하고 엄청난 바니걸": "The Great and Amazing Bunny Girl",
+  "한여름밤의 하늘": "A Midsummer Night's Sky",
+  "튀김 명인": "Master of Fried Food",
+  "진실은 언제나 하나겠지요?": "There's Only One Truth",
+  "귀로 없는 여정": "Journey of No Return",
+  "경력직 용병": "Experienced Mercenary",
+  "자칭 베테랑 탐정의 수사법": "[A Self-Proclaimed Veteran Detective] Memory",
+  "이게 옷이라고요?": "You Call This an Outfit?!",
+  "가혹한 시련": "Maid for Hardship",
+  "끝나지 않는 춤": "Never Ending Dance",
+  "빛바랜 꿈": "Faded Dream"
+}).forEach(([source, translation]) => {
+  if (!Object.prototype.hasOwnProperty.call(I18N_DATA.ui.en, source)) I18N_DATA.ui.en[source] = translation;
+});
+Object.entries({
+  "리세마라": "リセマラ",
+  "리세마라 가이드를 불러오는 중입니다.": "リセマラガイドを読み込み中です。",
+  "리세마라 가이드를 불러오지 못했습니다.": "リセマラガイドを読み込めませんでした。",
+  "다시 시도": "再試行",
+  "리세마라는 약 10분 정도의 시간이 소요됩니다.": "リセマラには約10分かかります。",
+  "원활한 진행을 위하여 리세마라를 권장하나 본인의 애정이 최고의 성능이니 참고용으로 활용해 주세요.": "スムーズに進めるためにリセマラをおすすめしますが、好きなキャラクターへの愛が一番です。参考としてご活用ください。",
+  "구원자 추천": "おすすめ救援者",
+  "아르카나 추천": "おすすめアルカナ",
+  "현재 픽업 중인": "現在ピックアップ中の",
+  "편애의 마녀 + 하나 이상의 구원자": "偏愛の魔女＋上記の救援者を1人以上",
+  "= 시작하시면 됩니다.": "でスタートできます。",
+  "+ 하나 이상의 구원자 = 시작하시면 됩니다.": "＋上記の救援者を1人以上でスタートできます。",
+  "※ 이터널 프로미스 카르멘은 한정 구원자입니다. 현재는 리세계나 돌계가 아니면 획득이 불가능합니다.": "※ エターナル・プロミス カルメンは限定救援者です。現在、入手済みのリセマラアカウントや石貯蓄アカウント以外では入手できません。",
+  "※ 스타세이비어는 이격 구원자가 존재합니다. 보이저 구원단 스마일과 모나스티르 기사단 카르멘은 다른 구원자입니다.": "※ スターセイヴァーには別バージョンの救援者が存在します。ボイジャー救援団 スマイルとモナスティル騎士団 カルメンは、上記のおすすめとは別の救援者です。",
+  "전체 구원자 티어표 열람": "救援者の全ティア表を見る",
+  "전체 아르카나 티어표 열람": "アルカナの全ティア表を見る",
+  "※ 티어표는 의견이 다를 수 있습니다. 참고용으로 활용해 주세요.": "※ ティア評価には個人差があります。参考としてご活用ください。",
+  "※ SR등급 구원자는 '개화'를 기준으로 합니다.": "※ SR救援者は「開花」を基準にしています。",
+  "한정 / 현재 획득 불가": "限定／現在入手不可",
+  "한정 / 현재 획득불가": "限定／現在入手不可",
+  "현재 획득불가": "現在入手不可",
+  "1돌파 이상부터 사용가능": "1突破以上で使用可能",
+  "3돌파 이상 사용권장": "3突破以上推奨",
+  "현재 픽업 중 / 3주차 0돌파 지급": "現在ピックアップ中／3週目に無突破で配布",
+  "※ 커스텀 픽업으로 최우선적으로 얻어야 합니다.": "※ カスタムピックアップで最優先に入手しましょう。",
+  "※ 커스텀 픽업은 권하지 않으나 나온다면 매우 유용한 아르카나입니다.": "※ カスタムピックアップでの選択はおすすめしませんが、入手できれば非常に役立つアルカナです。",
+  "※ 이 외에도 권장하는 아르카나는 많으나 역할에 따라 달라질 수 있기에 본인이 이용하는 커뮤니티에 도움을 요청하는걸 권합니다.": "※ このほかにも役割に応じておすすめのアルカナがあります。利用しているコミュニティで相談することをおすすめします。",
+  "필수적으로 사용되는 아르카나": "必須のアルカナ",
+  "필수 아르카나가 부족할 때 사용되는 아르카나": "必須アルカナが足りないときに使うアルカナ",
+  "필수 아르카나에 준하나 특정 클래스/구원자 전용": "必須級だが特定のクラス・救援者専用",
+  "한정적으로 쓰이는 아르카나": "用途が限られるアルカナ",
+  "사용할 일이 없는 아르카나": "使う機会がないアルカナ",
+  "스트라이커 전용": "ストライカー専用",
+  "어쌔신 전용": "アサシン専用",
+  "레인저 전용": "レンジャー専用",
+  "캐스터 전용": "キャスター専用",
+  "서포터 전용": "サポーター専用",
+  "일부 서포터 전용": "一部のサポーター専用",
+  "디펜더 전용": "ディフェンダー専用",
+  "루나 전용": "ルナ専用",
+  "페이 전용": "フェイ専用",
+  "스마일 전용": "スマイル専用",
+  "로베르타 전용": "ロベルタ専用",
+  "카르멘 전용": "カルメン専用",
+  "리디아 전용": "リディア専用",
+  "세이라 전용": "セイラ専用",
+  "타냐 전용": "ターニャ専用",
+  "유미나 전용": "ヤナギ・ミナ専用",
+  "특정 구원자들 사용": "特定の救援者向け",
+  "스칼렛 전용/특정 구원자들 사용": "スカーレット専用／特定の救援者向け",
+  "공용": "汎用",
+  "사용은 권하지 않음": "使用非推奨",
+  "코스모게이트 사용": "コスモゲートで使用",
+  "유리창 너머의 밤 풍경": "ガラス越しの夜景",
+  "수마의 나들이": "睡魔のお出かけ",
+  "영원 속박의 굴레": "永遠なる束縛の連鎖",
+  "친구들과의 산책": "友達との散歩",
+  "보이지 않는 곳": "見えない場所",
+  "대단하고 엄청난 바니걸": "大胆かつ凄いバニーガール",
+  "한여름밤의 하늘": "夏の夜の空",
+  "튀김 명인": "天ぷら名人",
+  "진실은 언제나 하나겠지요?": "真実はいつも一つでしょう？",
+  "귀로 없는 여정": "帰路なき旅程",
+  "경력직 용병": "歴戦の傭兵",
+  "탐닉자의 유흥거리": "享楽者の慰み",
+  "자칭 베테랑 탐정의 수사법": "自称ベテラン探偵の捜査法",
+  "이게 옷이라고요?": "これが…服？",
+  "가혹한 시련": "過酷な試練",
+  "끝나지 않는 춤": "果てしない舞",
+  "빛바랜 꿈": "色褪せた夢"
+}).forEach(([source, translation]) => {
+  if (!Object.prototype.hasOwnProperty.call(I18N_DATA.ui.ja, source)) I18N_DATA.ui.ja[source] = translation;
+});
+
+// Party compositions use the reviewed local fragment and existing Savior routes.
+const PARTY_GUIDE_TRANSLATIONS = {"en":{"스트라이커":"Striker","어쌔신":"Assassin","레인저":"Ranger","캐스터":"Caster","디펜더":"Defender","서포터":"Supporter","딜러":"Damage Dealer","아세라":"Asherah","루나":"Luna","에밀리":"Emily","카르멘":"Carmen","프레이":"Frey","에데":"Haydee","세르팡":"Serpang","페이":"Fei","세레스":"Ceres","레이시":"Lacy","키라":"Kyra","안나":"Annah","클라리사":"Clarissa","힐데":"Hilde","프로페서M":"Professor M","아모라":"Amora","그웬":"Gwen","방랑자":"Wanderer","캔들 스퀘어":"Candle Square","모나스티르 기사단":"Monastir Knights","풍월당":"Wind Moon Sect","모렐 해운상회":"Morrel Ocean Traders","카노푸스 경비대":"Canopus Rangers","서부 탈환대":"Western Liberators","화이트 펄 트랩":"White Pearl Trap","람파디스":"Lampadis","키라는 친구같은 거 없어":"Kyra Doesn't Have Friends","왈츠 오브 스타라이트":"Waltz of Starlight","이터널 프로미스":"Eternal Promise","NOA 타운가드":"NOA Town Guard","펜릴 소대":"Fenrir Squad","스트라니스 백작가":"House Stranis","샤프 앤 스위트":"Sharp & Sweet","주의사항":"Notice","파티조합":"Party Compositions","기본 편성":"Basic Setup","정석적인 조합":"Standard Composition","힐러":"Healer","를 편성하는 가장 정석적인 조합입니다.":" is the most conventional party setup.","디펜더는":"For Defenders,","힐러는":"For Healers,","초보 단장":"New Commanders","레이시 전열 조합":"Lacy Frontline Composition","회피":"Evasion","추천 딜러":"Recommended Damage Dealer","FRONT 그웬 또는 키라":"FRONT Gwen or Kyra","정석적인 조합 배치: BACK FRONT FRONT BACK":"Standard composition: BACK FRONT FRONT BACK","레이시 전열 조합 배치: BACK FRONT FRONT BACK":"Lacy frontline composition: BACK FRONT FRONT BACK","공격력 탱커":"Attack Tank","공격력 탱커 조합":"Attack Tank Composition","공격력 탱커 조합 배치: BACK FRONT FRONT BACK":"Attack tank formation: BACK FRONT FRONT BACK","디펜더로는":"For the Defender slot,","를 권합니다.":" are recommended.","※ 이터널 프로미스 카르멘이 필수인 조합입니다.":"※ Eternal Promise Carmen is required for this composition.","FRONT 안나 또는 디펜더 루나":"FRONT Annah or Defender Luna","추천 디펜더":"Recommended Defenders","2힐러":"Two Healers","2힐러 조합":"Two-Healer Composition","2힐러 조합 배치: BACK FRONT FRONT BACK":"Two-healer formation: BACK FRONT FRONT BACK","BACK 카르멘 또는 아세라":"BACK Carmen or Asherah","FRONT 세레스":"FRONT Ceres","힐러를 2명 편성하는 조합입니다.":"A composition with two healers.","행동게이지":"Action Gauge","행동게이지 조합":"Action Gauge Composition","행동게이지 조합 배치: BACK FRONT FRONT BACK":"Action gauge formation: BACK FRONT FRONT BACK","클라리사(개화)":"Clarissa (Blossomed)","BACK 클라리사(개화)":"BACK Clarissa (Blossomed)","파티조합에는 정해진 정답이 없습니다.":"There is no single correct party composition.","대략적인 조합을 소개하는 안내이니 참고용으로 활용해 주세요.":"This guide introduces general team compositions. Please use it as a reference.","※ 초반에는 조합을 맞추지 않아도 무리 없이 진행할 수 있습니다. 여정 ‘어려움’ 난이도가 해금된 뒤부터 조합을 신경 쓰시는 것을 권장합니다.":"※ You can progress through the early game without a specific team composition. We recommend focusing on team composition after unlocking Hard Journey.","딜러 또는 디버퍼":"Damage Dealer or Debuffer","딜러 / 디펜더 / 힐러 / 딜러 또는 디버퍼":"Damage Dealer / Defender / Healer / Damage Dealer or Debuffer","를 추천합니다.":" are recommended.","※ 프로페서M을 딜러로 편성할 때는 아세라와 함께 사용하지 않는 것을 권장합니다.":"※ When using Professor M as a damage dealer, pairing him with Asherah is not recommended.","레이시를 보유한 초보 단장님께 권장하는 조합입니다.":"Recommended for new captains who own Lacy.","레이시의 HP 회복 스킬을 활용해 탱커로 사용하는 조합입니다. 성장 후에는 운용이 어려워지므로, 레이시를 보유한 경우에만 사용을 권장합니다.":"This composition uses Lacy as a tank through her HP recovery skill. It becomes harder to use as you progress, so it is recommended only if you already own her.","페이 전열 조합":"Fei Frontline Composition","페이와 은신 스킬을 가진 구원자를 전열에 배치하는 조합입니다.":"This composition places Fei and a Savior with stealth in the frontline.","회피가 계속 성공하면 가장 높은 파괴력을 발휘하는 조합 중 하나입니다.":"If evasion keeps succeeding, this can be one of the most destructive compositions.","이터널 프로미스 카르멘이 없어도 초반에는 사용할 수 있지만, 후반에는 운용이 어려울 수 있습니다.":"This composition can work early on without Eternal Promise Carmen, but may become difficult to use later.","딜러 자리에는":"For the damage dealer slot,","를 가장 추천합니다.":" is the top recommendation.","※ 적의 명중률을 낮춰 페이의 회피 확률을 높여 줍니다.":"※ Her hit-rate reduction increases Fei's chance to evade.","카르멘이 없을 때":"Without Carmen","로 대체할 수 있습니다.":" can be used as alternatives.","탱커의 공격력을 파티 내에서 가장 높게 맞추고, 이터널 프로미스 카르멘과 함께 사용하는 조합입니다.":"This composition gives the tank the highest ATK in the party and pairs them with Eternal Promise Carmen.","※ 이 조합에서는 프로페서M을 활용하기 어렵습니다.":"※ Professor M is difficult to use in this composition.","샤프 앤 스위트 세레스는 필수이며, 이터널 프로미스 카르멘을 적극 권장합니다.":"Sharp & Sweet Ceres is required, and Eternal Promise Carmen is highly recommended.","카르멘은 아세라로 대체할 수 있지만, 가능하면 카르멘 사용을 권장합니다.":"Asherah can replace Carmen, but Carmen is recommended whenever possible.","클라리사와 세레스의 행동게이지 감소로 적의 턴을 막는 조합입니다.":"This composition uses Clarissa and Ceres to reduce enemy Action Gauges and prevent enemies from taking turns.","※ 클라리사(개화)가 필수입니다.":"※ Blossomed Clarissa is required.","※ 서부 탈환대 세레스가 필수입니다.":"※ Western Liberators Ceres is required.","페이 전열 조합 배치: BACK FRONT FRONT BACK":"Fei frontline composition: BACK FRONT FRONT BACK","파티조합 가이드를 불러오는 중입니다.":"Loading party compositions…","파티조합 가이드를 불러오지 못했습니다.":"Unable to load party compositions."},"ja":{"스트라이커":"ストライカー","어쌔신":"アサシン","레인저":"レンジャー","캐스터":"キャスター","디펜더":"ディフェンダー","서포터":"サポーター","딜러":"アタッカー","아세라":"アセラ","루나":"ルナ","에밀리":"エミリー","카르멘":"カルメン","프레이":"フレイ","에데":"エデ","세르팡":"セルパン","페이":"フェイ","세레스":"セレス","레이시":"レイシー","키라":"キラ","안나":"アンナ","클라리사":"クラリッサ","힐데":"ヒルデ","프로페서M":"プロフェッサーM","아모라":"アモラ","그웬":"グウェン","방랑자":"放浪者","캔들 스퀘어":"キャンドル・スクエア","모나스티르 기사단":"モナスティル騎士団","풍월당":"風月堂","모렐 해운상회":"モレル海運商会","카노푸스 경비대":"カノプス警備隊","서부 탈환대":"西部奪還隊","화이트 펄 트랩":"ホワイトパール・トラップ","람파디스":"ランパディス","키라는 친구같은 거 없어":"キラには友達なんていないの","왈츠 오브 스타라이트":"ワルツ・オブ・スターライト","이터널 프로미스":"エターナル・プロミス","NOA 타운가드":"NOAのタウンガード","펜릴 소대":"フェンリル小隊","스트라니스 백작가":"ストラニス伯爵家","샤프 앤 스위트":"シャープ＆スイーツ","주의사항":"注意事項","파티조합":"パーティ編成","기본 편성":"基本編成","정석적인 조합":"基本的な編成","힐러":"ヒーラー","를 편성하는 가장 정석적인 조합입니다.":"を編成する、最も基本的な組み合わせです。","디펜더는":"ディフェンダーには","힐러는":"ヒーラーには","초보 단장":"初心者団長向け","레이시 전열 조합":"レイシー前衛編成","회피":"回避","추천 딜러":"おすすめアタッカー","FRONT 그웬 또는 키라":"FRONT グウェンまたはキラ","정석적인 조합 배치: BACK FRONT FRONT BACK":"基本編成：BACK FRONT FRONT BACK","레이시 전열 조합 배치: BACK FRONT FRONT BACK":"レイシー前衛編成：BACK FRONT FRONT BACK","공격력 탱커":"攻撃力タンク","공격력 탱커 조합":"攻撃力タンク編成","공격력 탱커 조합 배치: BACK FRONT FRONT BACK":"攻撃力タンク編成: BACK FRONT FRONT BACK","디펜더로는":"ディフェンダーには","를 권합니다.":"をおすすめします。","※ 이터널 프로미스 카르멘이 필수인 조합입니다.":"※ この編成にはエターナル・プロミス カルメンが必須です。","FRONT 안나 또는 디펜더 루나":"FRONT アンナまたはディフェンダー ルナ","추천 디펜더":"おすすめディフェンダー","2힐러":"2ヒーラー","2힐러 조합":"2ヒーラー編成","2힐러 조합 배치: BACK FRONT FRONT BACK":"2ヒーラー編成: BACK FRONT FRONT BACK","BACK 카르멘 또는 아세라":"BACK カルメンまたはアセラ","FRONT 세레스":"FRONT セレス","힐러를 2명 편성하는 조합입니다.":"ヒーラーを2人編成する構成です。","행동게이지":"行動ゲージ","행동게이지 조합":"行動ゲージ編成","행동게이지 조합 배치: BACK FRONT FRONT BACK":"行動ゲージ編成: BACK FRONT FRONT BACK","클라리사(개화)":"クラリッサ（開花）","BACK 클라리사(개화)":"BACK クラリッサ（開花）","파티조합에는 정해진 정답이 없습니다.":"パーティ編成に決まった正解はありません。","대략적인 조합을 소개하는 안내이니 참고용으로 활용해 주세요.":"おおまかな編成例を紹介するガイドです。参考としてご活用ください。","※ 초반에는 조합을 맞추지 않아도 무리 없이 진행할 수 있습니다. 여정 ‘어려움’ 난이도가 해금된 뒤부터 조합을 신경 쓰시는 것을 권장합니다.":"※ 序盤は編成を整えなくても問題なく進められます。旅程の難易度「ハード」が解放されてから編成を意識することをおすすめします。","딜러 또는 디버퍼":"アタッカーまたはデバッファー","딜러 / 디펜더 / 힐러 / 딜러 또는 디버퍼":"アタッカー／ディフェンダー／ヒーラー／アタッカーまたはデバッファー","를 추천합니다.":"をおすすめします。","※ 프로페서M을 딜러로 편성할 때는 아세라와 함께 사용하지 않는 것을 권장합니다.":"※ アタッカーにプロフェッサーMを編成する場合、アセラとの併用はおすすめしません。","레이시를 보유한 초보 단장님께 권장하는 조합입니다.":"レイシーを所持している初心者団長におすすめの編成です。","레이시의 HP 회복 스킬을 활용해 탱커로 사용하는 조합입니다. 성장 후에는 운용이 어려워지므로, 레이시를 보유한 경우에만 사용을 권장합니다.":"レイシーのHP回復スキルを利用し、タンク役を任せる編成です。育成が進むと運用が難しくなるため、レイシーを所持している場合にのみおすすめします。","페이 전열 조합":"フェイ前衛編成","페이와 은신 스킬을 가진 구원자를 전열에 배치하는 조합입니다.":"フェイと潜伏スキルを持つ救援者を前衛に配置する編成です。","회피가 계속 성공하면 가장 높은 파괴력을 발휘하는 조합 중 하나입니다.":"回避し続けられれば、最も高い破壊力を発揮する編成の一つです。","이터널 프로미스 카르멘이 없어도 초반에는 사용할 수 있지만, 후반에는 운용이 어려울 수 있습니다.":"エターナル・プロミス カルメンがいなくても序盤は運用できますが、後半は難しくなる場合があります。","딜러 자리에는":"アタッカー枠には","를 가장 추천합니다.":"を最もおすすめします。","※ 적의 명중률을 낮춰 페이의 회피 확률을 높여 줍니다.":"※ 敵の命中率を低下させ、フェイの回避確率を高めます。","카르멘이 없을 때":"カルメン未所持の場合","로 대체할 수 있습니다.":"で代用できます。","탱커의 공격력을 파티 내에서 가장 높게 맞추고, 이터널 프로미스 카르멘과 함께 사용하는 조합입니다.":"タンクの攻撃力をパーティ内で最も高くし、エターナル・プロミス カルメンと組み合わせる編成です。","※ 이 조합에서는 프로페서M을 활용하기 어렵습니다.":"※ この編成ではプロフェッサーMの運用は難しくなります。","샤프 앤 스위트 세레스는 필수이며, 이터널 프로미스 카르멘을 적극 권장합니다.":"シャープ＆スイーツ セレスが必須で、エターナル・プロミス カルメンを強くおすすめします。","카르멘은 아세라로 대체할 수 있지만, 가능하면 카르멘 사용을 권장합니다.":"カルメンはアセラで代用できますが、可能であればカルメンをおすすめします。","클라리사와 세레스의 행동게이지 감소로 적의 턴을 막는 조합입니다.":"クラリッサとセレスの行動ゲージ減少を利用して、敵にターンを回さないようにする編成です。","※ 클라리사(개화)가 필수입니다.":"※ 開花済みのクラリッサが必須です。","※ 서부 탈환대 세레스가 필수입니다.":"※ 西部奪還隊 セレスが必須です。","페이 전열 조합 배치: BACK FRONT FRONT BACK":"フェイ前衛編成：BACK FRONT FRONT BACK","파티조합 가이드를 불러오는 중입니다.":"パーティ編成を読み込み中です。","파티조합 가이드를 불러오지 못했습니다.":"パーティ編成を読み込めませんでした。"}};
+for (const language of ["en", "ja"]) {
+  const existing = [I18N_DATA.ui[language], I18N_DATA.saviorNames[language], I18N_DATA.subtitles[language], I18N_DATA.arcana[language], I18N_DATA.terms[language]];
+  for (const [source, localized] of Object.entries(PARTY_GUIDE_TRANSLATIONS[language])) {
+    if (!existing.some((map) => Object.prototype.hasOwnProperty.call(map || {}, source))) {
+      I18N_DATA.ui[language][source] = localized;
+    }
+  }
+}
+let partyGuidePromise = null;
+function loadPartyGuide() {
+  if (!partyGuidePromise) {
+    partyGuidePromise = fetch(`./data/party/guide.html?v=${encodeURIComponent(SITE_BUILD_VERSION)}`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Party guide: ${response.status}`);
+        return response.text();
+      }).catch((error) => { partyGuidePromise = null; throw error; });
+  }
+  return partyGuidePromise;
+}
+function initializePartyGuide() {
+  const loading = simpleContent.querySelector("[data-party-loading]");
+  if (!loading) return;
+  loadPartyGuide().then((markup) => {
+    if (loading.parentNode !== simpleContent) return;
+    simpleContent.innerHTML = markup;
+    applyLanguageToDOM(simpleView);
+    // A dedicated guide-open event complements the existing GA4 page-view setup.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "view_party_guide", { guide_name: "party_compositions", content_language: currentLanguage });
+    }
+  }).catch(() => {
+    if (loading.parentNode !== simpleContent) return;
+    loading.innerHTML = `<p role="alert">파티조합 가이드를 불러오지 못했습니다.</p><button type="button" class="nav-item" data-party-retry>다시 시도</button>`;
+    applyLanguageToDOM(loading);
+  });
+}
+function handlePartyGuideClick(event) {
+  if (event.target.closest("[data-party-retry]")) {
+    openSimple("party", { skipHash: true, keepScroll: true });
+    return;
+  }
+  const link = event.target.closest("a[data-party-savior]");
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openSavior(link.dataset.partySavior);
+}
+
+let rerollGuidePromise = null;
+
+function loadRerollGuide() {
+  if (!rerollGuidePromise) {
+    rerollGuidePromise = fetch(`./data/reroll/guide.html?v=${encodeURIComponent(SITE_BUILD_VERSION)}`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Reroll guide: ${response.status}`);
+        return response.text();
+      })
+      .catch((error) => {
+        rerollGuidePromise = null;
+        throw error;
+      });
+  }
+  return rerollGuidePromise;
+}
+
+function initializeRerollGuide() {
+  const loading = simpleContent.querySelector("[data-reroll-loading]");
+  if (!loading) return;
+  loadRerollGuide().then((markup) => {
+    // Navigation may have changed while the fragment was being fetched.
+    if (loading.parentNode !== simpleContent) return;
+    simpleContent.innerHTML = markup;
+    applyLanguageToDOM(simpleView);
+  }).catch(() => {
+    if (loading.parentNode !== simpleContent) return;
+    loading.innerHTML = `<p role="alert">리세마라 가이드를 불러오지 못했습니다.</p><button type="button" class="nav-item" data-reroll-retry>다시 시도</button>`;
+    applyLanguageToDOM(loading);
+  });
+}
+
+function handleRerollGuideClick(event) {
+  if (event.target.closest("[data-reroll-retry]")) {
+    openSimple("reroll", { skipHash: true, keepScroll: true });
+    return;
+  }
+  const link = event.target.closest("a[data-reroll-savior], a[data-reroll-arcana]");
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.dataset.rerollSavior) openSavior(link.dataset.rerollSavior);
+  else openArcanaDetail(link.dataset.rerollArcana);
+}
+
 function openSimple(section, options = {}) {
   // 여정 데이터/백업 로직은 유지하되, 사이트 내부 여정 화면은 공개하지 않는다.
   // 여정 탭 또는 #journey 접근 시 외부 여정 선택 사이트로 이동한다.
@@ -10697,6 +11037,10 @@ function openSimple(section, options = {}) {
     simpleContent.innerHTML = createArcanaDatabaseMarkup();
   } else if (section === "equipment") {
     simpleContent.innerHTML = createEquipmentDatabaseMarkup();
+  } else if (section === "party") {
+    simpleContent.innerHTML = `<div class="party-page" data-party-loading><header class="party-heading"><p class="eyebrow">PARTY GUIDE</p><h1>파티조합</h1></header><p role="status">파티조합 가이드를 불러오는 중입니다.</p></div>`;
+  } else if (section === "reroll") {
+    simpleContent.innerHTML = `<div class="reroll-page" data-reroll-loading><header class="reroll-heading"><p class="eyebrow">REROLL GUIDE</p><h1>리세마라</h1></header><p role="status">리세마라 가이드를 불러오는 중입니다.</p></div>`;
   } else {
     const data = getSimpleSection(section);
     if (!data) {
@@ -10727,6 +11071,8 @@ function openSimple(section, options = {}) {
 
   applyLanguageToDOM(simpleView);
   if (section === "arcana") initializeArcanaDatabase();
+  if (section === "reroll") initializeRerollGuide();
+  if (section === "party") initializePartyGuide();
   showOnly("simple");
   setActiveNav(section);
 
@@ -10789,7 +11135,7 @@ function syncFromHash() {
     return;
   }
 
-  if (["arcana", "journey", "equipment", "cosmo"].includes(hash)) {
+  if (["arcana", "reroll", "party", "journey", "equipment", "cosmo"].includes(hash)) {
     openSimple(hash, { skipHash: true, keepScroll: true });
     return;
   }
@@ -11151,7 +11497,7 @@ function installResponsiveNavigation() {
       - (parseFloat(style.columnGap) || 0) * 2;
 
     header.classList.toggle("has-wrapped-nav",
-      matchMedia("(max-width: 620px)").matches && required > available - 1);
+      matchMedia("(max-width: 800px)").matches);
     document.documentElement.style.setProperty("--site-header-height",
       `${Math.ceil(header.getBoundingClientRect().height + 1)}px`);
   };
@@ -11331,6 +11677,8 @@ if (languageSelect) {
 
 simpleContent.addEventListener("input", handleArcanaDatabaseInput);
 simpleContent.addEventListener("click", handleArcanaDatabaseClick);
+simpleContent.addEventListener("click", handleRerollGuideClick);
+simpleContent.addEventListener("click", handlePartyGuideClick);
 
 window.addEventListener("popstate", syncFromHash);
 window.addEventListener("hashchange", syncFromHash);

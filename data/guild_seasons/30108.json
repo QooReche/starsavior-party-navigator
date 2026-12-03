@@ -1,42 +1,42 @@
 {
  "schema": 1,
- "asOf": "2026-11-26",
- "gameBuild": "26935738",
+ "asOf": "2026-12-03",
+ "gameBuild": "27103103",
  "dependencies": {
-  "rawdata/databook_main.json": "json:de917a92769a6f9915942f0d97526287adf36ab589a372b80ec733824e4fab2e",
-  "rawdata/foe.js": "541b46868ebb4412e8929f7a0918e1914b85794d7286f52c4b54d808d4c0e0df",
+  "rawdata/databook_main.json": "json:84fefe4b2ffa9ff9bacfd4633db3271fc75144be80d1b7df13f74b6a8f089834",
+  "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
   "data/foe_spawn.json": "json:6e8af3c21444190be5b7b2bec1fd37f39b4fb478bdd33edc304182f1a8c162a1",
-  "rawdata/guide_app-core.js": "291dda6534d94bcd8b436688913ee954bded98efc27ee2c982ee9caed0b1bcfd",
-  "data/synergy_tags.json": "json:ec2ecf8919498bf40a4c5500e4913dd5501d5655ae0cd7c2ce64391edc212dcc",
-  "data/myinfo_combat.json": "json:41eb5f88c5634f5da949aca18ed93f726350aac65f113dac5c2385466ae5e2e7",
-  "data/auto_skill.json": "json:6cd48e42eeadef2bf1575dbab6df90482fe9afbe7654891cf5de760d3908a449",
-  "data/foe_auto.json": "json:cf88d2c1ef87a14c436de723d1a9d4c4e31ec6d61e0d99d1a0f13844a31e9982",
+  "rawdata/guide_app-core.js": "100887b54d0e1a5ab43ccbefba0c4c51f03b7179885a65617a557b061c362f70",
+  "data/synergy_tags.json": "json:742dd5fd91f175b792d8badc742979cd9b5de516ea1fd94b6b9d118b1499041d",
+  "data/myinfo_combat.json": "json:684d9d55d1ef9f1eb3b5fdfd1c8c68dc07c909b237381765188bf8ab45812fc3",
+  "data/auto_skill.json": "json:34dbe23532543eae52595cd2821cce4cc3315f887c427d77dbe55fc7b667fadb",
+  "data/foe_auto.json": "json:9e09efdc7636ef9d9d5f1b66a680fddd6d246c7576c9e280a1f23bf615351754",
   "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
   "data/battle_end.json": "json:04aad26e2fec729b791be44cfac8612572625b2f95d31dc9fe7a96575ee42ca4",
   "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
   "data/hit_stats.json": "json:2479fa71665d867150db57eeaf0b51cbcdec3ee75a112b7133889b87db3ca6e6",
-  "data/chain_se.json": "json:c97ff62ca742beb9571f7b76dc38490c6bf398ae75dcba87c306182322b30165",
+  "data/chain_se.json": "json:fd274b296067a60dad51ec07bf9e66309fb20a1f657976b9b6de76877ee86e59",
   "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
-  "data/buff_count.json": "json:a2774fd72996cb4f0697142a5d53d215de1af6512a77f37146eb057ec15748f5",
+  "data/buff_count.json": "json:5a44dda21322fdcbaa290b40f5003cfd300202e1fb8d562f4cfac265dba70d71",
   "data/buff_step.json": "json:3165ad27c42e74adb2643ffc184fc32b86c35ef477a024fa1504690f171d2ada",
-  "data/buff_force.json": "json:d5d3af8ab9adbddd159d5bd94cb3b56f623c5109cd54b76f446ff18c62e9b77c",
-  "data/buff_immune_pass.json": "json:fa649b008eaafbecfc5d2c4e8b7f5ce7c62e1c7e2a364e0263d317843fc10c19",
-  "data/buff_global_turn.json": "json:77a0e1b09bc8b29f178c3ece205589c60cedc9d895a600fc2a8d1f99f0e4e5c7",
-  "data/foe_react.json": "json:04328cfa168fe5a1badf452afd113f65eb6993846ad18485a8f93bdf045fce24",
+  "data/buff_force.json": "json:41b059d3905defe811bb5bca70541a2e16d768fad1636c79897b901da6b2ec33",
+  "data/buff_immune_pass.json": "json:c36d1c533422a3ab6143671de73e2732d77489574f7d2454df43382810fdb61a",
+  "data/buff_global_turn.json": "json:75372f8eb3dc1cb29bbdd8325ef4d1c93318118c155cebf795d774ebfe152d06",
+  "data/foe_react.json": "json:293928e5e589dbff164ce41b4b53957960929ef899cb85a078e74955fed7b0f2",
   "data/foe_client.json": "json:7e5321a5e37e7941912bdbfb97f7f0783e895a37c9dfab4c79a14e91e2819be2",
   "data/foe_summon.json": "json:2899c7a4b495d869cb53a0ecc8cab521e1143212b09fdc208450e8594adda5be",
-  "data/foe_clash.json": "json:05353f2c9698e86000daa2cc01fbe2251108db82fae1dbb5315b7f2528e177bb",
-  "data/buff_dead_keep.json": "json:c24fde31ea20317c8ccb5860bf4b8197735963ab736b18e7380f298b4aeab716",
-  "data/buff_flags.json": "json:78ae940570f51521946b6b8bfc85b5066de120e0ab55f40a1c1aa075415bc280",
+  "data/foe_clash.json": "json:577d552072973ebdda15b32d68303802e7b895503cbf6c12e446786f1817dbac",
+  "data/buff_dead_keep.json": "json:b71f9fc86e9ad8313898c50f7987b42cfe982f59dbd47ef75099784da1e70fa1",
+  "data/buff_flags.json": "json:231523c298390f95b43a7007721836ec111ee2f82771ae2c8201259bb3a7a248",
   "data/foe_cosmo_extra.json": "json:d1cb14d8ef7eb1df8732d15b37a3c124923e6e5512c3bc200334b2e10eefc495",
   "data/foe_equip.json": "json:f1c7df512fb6ff5724599ff022a88386a55e41f2592b2fbaf7c3fc0def433b4b",
   "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
  },
  "provenance": {
   "kind": "current-client-extraction",
-  "build": "26935738",
-  "note": "26935738 클라에서 추출. 당시 빌드 재현본이 아님.",
+  "build": "27103103",
+  "note": "27103103 클라에서 추출. 당시 빌드 재현본이 아님.",
   "source": "tables/GUILD_DUNGEON_SEASON_TEMPLET.json:323"
  },
  "season": {
@@ -96,8 +96,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115241",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115849",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_01",
@@ -122,8 +122,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115031",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115639",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_01",
@@ -148,8 +148,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115241",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115849",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -176,8 +176,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115451",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116059",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_01",
@@ -206,8 +206,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116095",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116703",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_01",
@@ -232,8 +232,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115451",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116059",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -281,8 +281,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115271",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115879",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_02",
@@ -307,8 +307,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115061",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115669",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_02",
@@ -333,8 +333,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115271",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115879",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -361,8 +361,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115481",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116089",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_02",
@@ -391,8 +391,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116127",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116735",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_02",
@@ -417,8 +417,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115481",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116089",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -466,8 +466,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115301",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115909",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_03",
@@ -492,8 +492,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115091",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115699",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_03",
@@ -518,8 +518,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115301",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115909",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -546,8 +546,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115511",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116119",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_03",
@@ -576,8 +576,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116159",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116767",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_03",
@@ -602,8 +602,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115511",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116119",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -651,8 +651,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115331",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115939",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_04",
@@ -677,8 +677,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115121",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115729",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_04",
@@ -703,8 +703,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115331",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115939",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -731,8 +731,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115541",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116149",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_04",
@@ -761,8 +761,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116191",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116799",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_04",
@@ -787,8 +787,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115541",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116149",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -836,8 +836,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115361",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115969",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_05",
@@ -862,8 +862,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115151",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115759",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_05",
@@ -888,8 +888,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115361",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115969",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -916,8 +916,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115571",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116179",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_05",
@@ -946,8 +946,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116223",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116831",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_05",
@@ -972,8 +972,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115571",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116179",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -1021,8 +1021,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115391",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115999",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_06",
@@ -1047,8 +1047,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115181",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115789",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_06",
@@ -1073,8 +1073,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115391",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115999",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -1101,8 +1101,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115601",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116209",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_06",
@@ -1131,8 +1131,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116255",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116863",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_06",
@@ -1157,8 +1157,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115601",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116209",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -1206,8 +1206,8 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115421",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116029",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_FIGHTER_BLUE_GUILDRAID_07",
@@ -1232,8 +1232,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115211",
-      "$module": "monster-6345eb30a30c049581501a2c154d64733a091a32aff310c930233d1de8ae3b55"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:115819",
+      "$module": "monster-2175af0c7459cb7062a87f659935e9b1519535aca9fecf5ed2f5e8e8a012892a"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO_PISTOL_BLUE_GUILDRAID_07",
@@ -1258,8 +1258,8 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115421",
-      "$module": "monster-e64de5daa61e85e272cd2eed2a95bf79690fb0322e90c80b94851e687b246719"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116029",
+      "$module": "monster-9c8313c39121d0943fbdccdf3fe56cb8972a1cec279390e0dc385bafb47df7d1"
      }
     ],
     [
@@ -1286,8 +1286,8 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115631",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116239",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      },
      {
       "unit": "NKM_UNIT_MON_MAGICIAN_HYPNOSIS_WHITE_BOSS_GUILDRAID_07",
@@ -1316,8 +1316,8 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116287",
-      "$module": "monster-bfea1e57b1b121e805783a1190dcbb15019a6bc144bff0c69f1cc7abd3b19cd9"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116895",
+      "$module": "monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18"
      },
      {
       "unit": "NKM_UNIT_MON_CASINO2_SHOTGUN_BLUE_GUILDRAID_07",
@@ -1342,8 +1342,8 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115631",
-      "$module": "monster-35cc6a478a10ef25f2c7fbfbcf1006650851d88920e4ed6d9bcbfcad33bdf1d4"
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116239",
+      "$module": "monster-0ff16f749d495779c6fd633ab42a4a25899759d57ec4bfaf1680faa6526591ce"
      }
     ]
    ],
@@ -1380,7 +1380,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6655"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6790"
      }
     ]
    },
@@ -1409,7 +1409,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6634"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6769"
      }
     ]
    },
@@ -1438,7 +1438,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      }
     ]
    },
@@ -1467,7 +1467,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_03",
@@ -1483,7 +1483,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6720"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      }
     ]
    },
@@ -1512,7 +1512,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_02",
@@ -1528,7 +1528,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6698"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6833"
      }
     ]
    },
@@ -1557,7 +1557,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1573,7 +1573,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      }
     ]
    },
@@ -1602,7 +1602,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1618,7 +1618,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_01",
@@ -1634,7 +1634,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6223"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6358"
      }
     ]
    },
@@ -1663,7 +1663,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1679,7 +1679,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_02",
@@ -1695,7 +1695,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6244"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6379"
      }
     ]
    },
@@ -1724,7 +1724,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1740,7 +1740,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1756,7 +1756,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6265"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
      }
     ]
    },
@@ -1785,7 +1785,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1801,7 +1801,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1817,7 +1817,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6265"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_01",
@@ -1829,7 +1829,7 @@
       "duration": 1,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6286"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6421"
      }
     ]
    },
@@ -1858,7 +1858,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1874,7 +1874,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1890,7 +1890,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6265"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_02",
@@ -1902,7 +1902,7 @@
       "duration": 2,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6301"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6436"
      }
     ]
    },
@@ -1931,7 +1931,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6613"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1947,7 +1947,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6676"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1963,7 +1963,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6265"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_03",
@@ -1975,7 +1975,7 @@
       "duration": 3,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6316"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6451"
      }
     ]
    }
@@ -2358,11 +2358,12 @@
  },
  "sources": {
   "client": {
-   "name": "26935738 PC 클라 추출",
+   "name": "27103103 PC 클라 추출",
    "url": ""
   }
  },
  "sets": {
+  "ui": false,
   "scope": "가정 계산용",
   "conf": "확인",
   "src": [
@@ -2438,8 +2439,7 @@
      }
     ]
    }
-  ],
-  "ui": false
+  ]
  },
  "search": {
   "_note": "기본은 200c2d3 길드 탐색. newSearch=true면 전원 학습 선별·지원 결합 비교를 켜며 전투력 풀·직업 보충·역할 최소 인원·협공 제외·예선 지원 고정을 적용하지 않음. 새 방식은 32.5분 이내와 독립 재평가 품질을 확인한 뒤 별도 배포하기로 함.",
@@ -2494,6 +2494,7 @@
   "notes": [],
   "excludeWhy": "",
   "newSearch": false,
+  "legacyBaseline": false,
   "execution": {
    "chunk": 1
   },
@@ -2524,6 +2525,93 @@
    "auditTeams": 12
   },
   "banCoop": false,
+  "preset": "daily",
+  "daily": {
+   "seals": {
+    "max": 3,
+    "costNormal": 1,
+    "costEx": 2,
+    "dailyGrant": 2,
+    "grantCap": 2,
+    "purchaseMax": 1,
+    "purchaseCost": 30
+   },
+   "reset": {
+    "utcOffsetHours": 9,
+    "hour": 4
+   },
+   "exDays": "rules.entryDaysEx",
+   "seed": 1,
+   "screen": {
+    "runs": 2,
+    "exLevel": 6,
+    "normalStep": 6
+   },
+   "rerank": {
+    "keep": 300,
+    "runs": 20
+   },
+   "probe": {
+    "teams": 12,
+    "runs": 10,
+    "levels": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "steps": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   "combine": {
+    "top": 10
+   },
+   "final": {
+    "runs": 40,
+    "closeRuns": 80
+   },
+   "retry": {
+    "keepMultipliers": [
+     1,
+     3
+    ]
+   },
+   "place": {
+    "runs": [
+     20,
+     100,
+     200
+    ],
+    "keep": 3,
+    "margin": 0.025,
+    "recheckRuns": 10
+   },
+   "workers": {
+    "coreFrac": 0.75,
+    "memFrac": 0.5,
+    "perWorkerMB": 250,
+    "unknownMemGB": 4,
+    "min": 1,
+    "max": 24,
+    "mobileMax": 2
+   },
+   "timeCapMin": 90
+  },
   "supportRole": {
    "40242": "어쌔신",
    "40161": "디펜더",
@@ -2574,5 +2662,5 @@
    "client"
   ]
  },
- "dataVersion": "9415ef9ae321cfaa7bb0466f34de8e5b9ba914ae89339bd135c5d92ac745819b"
+ "dataVersion": "77788d10f139c0db1e2eefe067b7fc48d312a0fc6c66f38965eb4574beb614b7"
 }

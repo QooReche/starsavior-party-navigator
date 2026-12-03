@@ -14,6 +14,8 @@ NUM = r'[+-]?\d+(?:\.\d+)?'
 @lru_cache(maxsize=256)
 def explicit_target(text):
     """2.70 데이터북이 자동 지정 대신 풀어 쓴 대상. 기존 필터 이름으로 읽는다."""
+    if text == '브레이크 상태인 보스':
+        return dict(ally=False, one=False, exclude_self=False, f=['broken', 'boss'])
     if '자동 지정' in text or text in ('자신', '스킬 대상', '아군 전체', '적 전체'):
         return None
     if text == '「물폭탄」이 없던 공격 대상':
@@ -143,6 +145,9 @@ def parse_flags(s):
 def parse_effect(rest, damage_type='ADT_NORMAL'):
     """효과 문장 -> dict(kind=...). 해석 못 하면 kind='ignored'"""
     rest = rest.strip()
+    if '연쇄 고정 피해 = ' in rest:
+        rest = rest.replace('연쇄 고정 피해 = ', '연쇄 피해 = ')
+        damage_type = 'ADT_STAT_TRUE'
     # 「N% 확률로 능력치 보정」(큐브 펌웨어 복제체 리디아): val 은 기대값(기대값 엔진용). chance 를 따로 남겨
     # MC 는 mc.local_chance=roll 일 때 클라처럼 SE 발동 판정(NKM:16504 RollDice(m_fActiveRate)) 뒤 전체 수치를 적용.
     # 「{해제 불가}」(올베로스 하수인 등장 후 속도% -1000%): 영구 버프로 변환
@@ -387,6 +392,8 @@ class UnitDef:
         u = unit_data if unit_data is not None else db.units[key]
         self.u = u
         self.id, self.variant, self.name = u['id'], u['v'], u['n']
+        if u.get('client_display_name'):
+            self.name = u['client_display_name']
         self.role, self.element, self.grade, self.attack_kind = u['r'], u['a'], u['g'], u['k']
         self.stat_stage = {}
         self.stats = calc_stats(db, u, level, res_stage, star, mode, gear, stage_out=self.stat_stage)

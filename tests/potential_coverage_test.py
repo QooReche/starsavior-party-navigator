@@ -35,7 +35,8 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(ids, set(built['potentials']))
         self.assertEqual(ids, set(built['potential_names']))
         self.assertTrue(all(built['potential_names'].values()))
-        self.assertEqual(len(ids), 188)  # 26610546, includes 25004
+        self.assertEqual(len(ids), 190)  # 27103103: 11064·11065 추가
+        self.assertLessEqual({'11064','11065'}, ids)
         levels = load('POTENTIAL_LEVEL_GROUP_TEMPLET')
         checked = 0
         for p in load('SE_POTENTIAL_TEMPLET'):
@@ -65,7 +66,7 @@ class CoverageTests(unittest.TestCase):
                     else:
                         self.assertNotIn(pid + '/' + lv, built['potential_unsupported'])
                     checked += 1
-        self.assertEqual(checked, 220)
+        self.assertEqual(checked, 222)
         artifact = combat.combat_data()
         self.assertEqual(built['potentials'], artifact['potentials'])
         self.assertEqual(grown, json.loads((ROOT / 'data/growth.json').read_text(encoding='utf8')))
@@ -137,9 +138,9 @@ class CoverageTests(unittest.TestCase):
 
     def test_new_arcana_unique_promotes_are_journey_only(self):
         data = combat.combat_data()['arcana_unique']
-        self.assertEqual(len(data), 50)
+        self.assertEqual(len(data), 51)
         self.assertTrue(all(row['status'] == 'journey' and row['arcanas'] for row in data.values()))
-        for aid in ('7102001', '7106101'):
+        for aid in ('7102001', '7106101', '7106401'):
             self.assertEqual(data[aid]['status'], 'journey')
             self.assertIn(aid, data[aid]['arcanas'])
         # Arcana ownership does not grant the event reward before it is learned.

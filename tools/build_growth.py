@@ -128,7 +128,9 @@ def build_growth(static, game_build=None):
         return read(static / "tables" / (name + ".json"))["Data"]
 
     if game_build is None:
-        match = re.search(r"Steam 빌드\s*`(\d+)`", (static / "README.md").read_text(encoding="utf-8"))
+        # 최신 기록은 'Steam buildid N', 옛 기록은 'Steam 빌드 `N`'임.
+        # 두 형식을 함께 읽어 맨 위의 현재 빌드를 선택한다.
+        match = re.search(r"Steam (?:빌드|buildid)\s*[`*]*(\d{6,})", (static / "README.md").read_text(encoding="utf-8"))
         if not match:
             raise ValueError("Cannot identify game build; specify --game-build")
         game_build = match[1]

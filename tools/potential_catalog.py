@@ -25,8 +25,11 @@ class PotentialConverter(SeConverter):
         self.cond_buffs = []
         # Exact shapes only. New fields fail closed in the base converter.
         # NKM.Templets:42260-42278,42357,42736-42762,43317-43337,43419.
-        if row == {'Id': cid, 'AfterMyAction': {'SkillIndex': 'NSI_SKILL_1_ATTACK'}}:
-            return '내 행동 후 [사용 스킬: 기본기]'
+        for index, label in [('NSI_SKILL_1_ATTACK', '기본기'), ('NSI_SKILL_2_SPECIAL', '특수기'), ('NSI_SKILL_3_HYPER', '궁극기')]:
+            if row == {'Id': cid, 'AfterMyAction': {'SkillIndex': index}}:
+                return f'내 행동 후 [사용 스킬: {label}]'
+            if row == {'Id': cid, 'AfterAllyAction': {'IncludeSelf': False, 'SkillIndex': index}}:
+                return f'아군 행동 후 [사용 스킬: {label}]'
         if row == {'Id': cid, 'AfterMyAttack': {'DamageResultType': ['CriticalHit']}}:
             return '내 공격 후 [결과: 치명타]'
         if row == {'Id': cid, 'AfterMyAttack': {'IsNotTargetSuperArmor': True}}:

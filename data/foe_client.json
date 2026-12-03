@@ -108,6 +108,11 @@
       "changes": []
     },
     "티엔": {
+      "sequential_events": [
+        "own_post",
+        "ally_post",
+        "foe_post"
+      ],
       "react": {
         "백팔철선진!": {
           "timing": "after_ally_attack",
@@ -191,14 +196,14 @@
           "백팔철선진·극!",
           "백팔철선진!"
         ]
-      ],
+      ]
+    },
+    "BFB": {
       "sequential_events": [
         "own_post",
         "ally_post",
         "foe_post"
-      ]
-    },
-    "BFB": {
+      ],
       "react": {
         "정실 어필": {
           "timing": "after_attack",
@@ -343,11 +348,6 @@
           "독점 선언",
           "정실 어필"
         ]
-      ],
-      "sequential_events": [
-        "own_post",
-        "ally_post",
-        "foe_post"
       ]
     }
   },

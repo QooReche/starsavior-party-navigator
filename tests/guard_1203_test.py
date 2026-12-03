@@ -114,6 +114,10 @@ class GuardTest(unittest.TestCase):
             result=unittest.TestResult()
             GuardTest('test_aoe_separate_normal_and_preserve_evade').run(result)
         self.assertTrue(result.failures)
+        with patch('tools.tables.resolve_unit_immunity',side_effect=lambda path,data:data):
+            result=unittest.TestResult()
+            GuardTest('test_new_immunity_indirection_and_missing_id').run(result)
+        self.assertTrue(result.failures)
 
 
 if __name__=='__main__':unittest.main()

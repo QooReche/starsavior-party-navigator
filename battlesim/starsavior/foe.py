@@ -79,12 +79,12 @@ _EXTRA_ON = {}
 
 def load_extra(src=SRC):
     """data/foe_clash.json(tools/build_foe_clash.py)의 격전 적 조각. 없으면 None.
-    merge_extra가 기존 데이터북에 없는 스테이지만 채택한다(조각은 깊은 복사해 붙이므로 캐시 객체는 안 바뀐다)."""
+    merge_extra가 부족한 스테이지를 보충한다(조각은 깊은 복사해 붙이므로 캐시 객체는 안 바뀐다)."""
     return datafile.load('foe_clash', src, None)
 
 
 def merge_extra(raw, frag):
-    """여러 조각을 스테이지 단위로 병합하며 기존 자료를 우선한다.
+    """여러 조각을 스테이지 단위로 병합한다. 실행 메타가 있는 클라 조각은 설명문보다 우선한다.
     조각 내부 u/s/x 인덱스를 재배치하고 채택된 스테이지의 aux만 가져온다. 반복 병합은 False."""
     if isinstance(frag, (list, tuple)):
         changed = False
@@ -93,7 +93,8 @@ def merge_extra(raw, frag):
         return changed
     if not frag:
         return False
-    existing = {(g['k'], t['t'], st['n']) for g in raw['g'] for t in g['tabs'] for st in t['s']}
+    existing = {(g['k'], t['t'], st['n']): st for g in raw['g'] for t in g['tabs'] for st in t['s']}
+    replaced = set()
     groups, accepted = [], set()
     for g in frag['g']:
         new = dict(g, tabs=[])
@@ -101,10 +102,14 @@ def merge_extra(raw, frag):
             stages = []
             for st in t['s']:
                 key = (g['k'], t['t'], st['n'])
-                if key not in existing:
+                native = all(frag['u'][e[0]].get('client_model') for w in st['w'] for e in w)
+                prior = existing.get(key)
+                already_native = prior is not None and all(raw['u'][e[0]].get('client_model') for w in prior['w'] for e in w)
+                if '|'.join(key) not in accepted and (key not in existing or native and not already_native):
                     stages.append(st)
                     accepted.add('|'.join(key))
-                    existing.add(key)
+                    if key in existing:
+                        replaced.add(key)
             if stages:
                 new['tabs'].append(dict(t, s=stages))
         if new['tabs']:
@@ -135,7 +140,13 @@ def merge_extra(raw, frag):
                 if tab is None:
                     dest['tabs'].append(t)
                 else:
-                    tab['s'].extend(t['s'])
+                    for st in t['s']:
+                        key = (g['k'], t['t'], st['n'])
+                        if key in replaced:
+                            existing[key].clear()
+                            existing[key].update(st)
+                        else:
+                            tab['s'].append(st)
     # 기존 자료가 있는 스테이지의 aux는 가져오지 않는다. 반복 호출도 위 accepted 관문에서 끝난다.
     aux = raw.setdefault('_extra_aux', {})
     for name, values in frag.get('aux', {}).items():

@@ -56,6 +56,8 @@ def main():
     low_priority()
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] != "--sim-workers"]
     src = os.path.abspath(args[0]) if args else os.path.join(ROOT, "rawdata", "databook_main.json")
+    if os.environ.get('STARSAVIOR_STATIC') and not args:
+        run(os.path.join('tools','build_savior_client.py'))
     old_syn = load(os.path.join(ROOT, "data", "synergy_pairs.json"))
     old_roster = {p["a"] for p in old_syn} | {p["b"] for p in old_syn}
 
