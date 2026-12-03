@@ -24,7 +24,8 @@ def _setup(mode, effs):
     b = NS(mc={}, rule_hits=defaultdict(int), dirty=dirty.append,
            log=lambda **k: None, kill=lambda v, a: setattr(v, 'dead', True))
     v = NS(name='v', dead=False, hp=1000.0, taken=0.0, acting=False, eff={e.name: e for e in effs},
-           invincible=lambda: False, buff_blocked=lambda: False)
+           invincible=lambda: False, buff_blocked=lambda: False,
+           native_flag=lambda name: False)  # 실제 Unit의 native 효과 조회 계약; 이 시험은 일반 보호막.
     return b, v, dirty
 
 

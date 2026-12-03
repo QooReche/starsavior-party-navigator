@@ -72,6 +72,7 @@ class RoleDamageTest(unittest.TestCase):
         c.target, c.targets = v, [v]
         ln = Line('[스킬 사용 시작 시] 자신에게 능력치 보정 vs 캐스터 피해 증가 +50% {이번 스킬에만 적용}', '기본기', 'active')
         b.exec_line(a, ln, c)
+        c.shared_guard = guard  # deal에서 선정한 수호자를 strike에 넘기는 27103103 계약.
         b.strike(a, v, 1000, c, False, 0, 0, [])
         self.assertEqual((v.taken, guard.taken), (500, 750))
         # 같은 시전에서 원 대상 밖 적에게 추가 피해를 줄 때도 현재 수신자 역할로 조회.
