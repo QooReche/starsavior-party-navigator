@@ -594,9 +594,9 @@ $("guild-search").addEventListener("click",e=>{const b=e.target.closest("button[
  if(b.dataset.gs==="start")guildSearchStart();
  else if(b.dataset.gs==="partial"){if(GSR.phase!=="run")return;GSR.stopRequested=true;GSR.handle?.cancel();renderGuildSearch(true)}
  else if(b.dataset.gs==="cancel"){GSR.id++;if(GSR.handle){GSR.handle.cancel();GSR.handle=null}GSR.phase="idle";renderGuildSearch(true)}});
-// ── 코스모 게이트 «3보스 최고 점수 편성 찾기»(cosmo_search.js): 보스별 전 조합 짧게 → 상위 팀 정확히 → 겹침 없는 3팀 최대 합 → 상위 편성 재확인. 난이도 레벨(Step 3)은 사용자가 고름
+// ── 코스모 게이트 «3보스 최고 점수 편성 찾기»(cosmo_search.js): 보스별 전 조합 짧게 → 상위 팀 정확히 → 겹침 없는 3팀 최대 합 → 상위 편성 재확인. 시즌 기본 단계의 난이도 레벨은 사용자가 고름
 const CSR={phase:"idle",msg:"",done:0,total:0,rows:[],handle:null,id:0,optLevel:null,optMode:null,sig:"",etaText:"",eta:null,runs:1};
-const csSig=()=>(MI.hash||"")+"|"+[...EXCL].sort().join(",")+(searchPlacementTag('cosmo').length?'|'+JSON.stringify(searchPlacementTag('cosmo')):'');
+const csSig=()=>(MI.hash||"")+"|"+[...EXCL].sort().join(",")+'|'+JSON.stringify([D.cosmoRaid.season,D.cosmoRaid.dataVersion,D.cosmoRaid.bosses.map(b=>b.defaultStep)])+(searchPlacementTag('cosmo').length?'|'+JSON.stringify(searchPlacementTag('cosmo')):'');
 const csNow=()=>performance.now()/1000;
 const csMobile=()=>{try{return !!((navigator.userAgentData&&navigator.userAgentData.mobile)||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||"")||(/Macintosh/.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1))}catch(e){return false}};
 const csWorkers=()=>CosmoSearch.workerCount(D.cosmoRaid.search,{cores:navigator.hardwareConcurrency,memGB:navigator.deviceMemory,mobile:csMobile()});
@@ -644,7 +644,7 @@ function renderCosmoSearch(){const p=$("cosmo-search"),c=contents[$("content").v
  csOpt();p.hidden=false;
  if(CSR.phase==="run"&&CSR.sig!==csSig())csReset();
  if(CSR.phase==="run"&&p.querySelector('[data-k="cs-progress"]')){csTick(true);return}   // 진행 중이면 버튼을 다시 만들지 않고 글자만
- const folds=seasonFoldState(p);p.innerHTML=CosmoSearch.html(CSR,{work:()=>GwenStage.slot('cosmoSearch','board'),error:Ux.gwenError,report:()=>GwenStage.slot('cosmoSearch','board'),hasInfo:!!MI.info,label:gsLabel,esc,bossName:csBoss,team:csTeam,summary:(row,mode,i)=>cdSearchSummary(row,mode,i?'':GwenStage.slot('cosmoSearch','result')),levelMax:D.cosmoRaid.levelMax,level:CSR.optLevel,mode:CSR.optMode,learned:CSR.optLearned,sig:csSig(),preEta:MI.info&&!seasonBlocked('cosmo')?csPre():""});seasonRestoreFolds(p,folds);seasonApplyPanel(p,'cosmo');searchGwenPaint(p,'cosmoSearch',CSR)}
+ const folds=seasonFoldState(p);p.innerHTML=CosmoSearch.html(CSR,{work:()=>GwenStage.slot('cosmoSearch','board'),error:Ux.gwenError,report:()=>GwenStage.slot('cosmoSearch','board'),hasInfo:!!MI.info,label:gsLabel,esc,bossName:csBoss,team:csTeam,summary:(row,mode,i)=>cdSearchSummary(row,mode,i?'':GwenStage.slot('cosmoSearch','result')),requiresStarChallengeUnlock:D.cosmoRaid.bosses.some(b=>b.requiresStarChallengeUnlock),levelMax:D.cosmoRaid.levelMax,level:CSR.optLevel,mode:CSR.optMode,learned:CSR.optLearned,sig:csSig(),preEta:MI.info&&!seasonBlocked('cosmo')?csPre():""});seasonRestoreFolds(p,folds);seasonApplyPanel(p,'cosmo');searchGwenPaint(p,'cosmoSearch',CSR)}
 async function cosmoSearchStart(target=CSR,profileOverride=null){
  if(seasonBlocked('cosmo'))return;
  const CSR=target;
@@ -664,6 +664,7 @@ async function cosmoSearchStart(target=CSR,profileOverride=null){
   const growth=await miGrowth();if(stale())return;
   const profile=profileOverride||MI.profiles.cosmo||(MI.profiles.cosmo=MyInfoReco.profile(MI.info,R,growth,"cosmo"));
   const workers=csWorkers(),base=location.href.replace(/[?#].*$/,"").replace(/[^/]*$/,""),S=CosmoSearch.searchSettings(C.search,CSR.optLearned);
+  S.steps=Object.fromEntries(C.bosses.map(b=>[b.key,b.defaultStep]));
   const response=await fetch('sim/manifest.json',{cache:'no-cache'});
   if(!response.ok)throw Error('계산 엔진 버전 확인 실패');
   const manifest=await response.json();if(stale())return;

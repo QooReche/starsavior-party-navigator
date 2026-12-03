@@ -13,7 +13,7 @@
   function spec(season){
     return {id:season?.id,levelMax:Number.isInteger(season?.levelMax)&&season.levelMax>=0?season.levelMax:6,
       bosses:(Array.isArray(season?.bosses)?season.bosses:[]).filter((b,i,all)=>key(b?.key)&&all.findIndex(x=>x?.key===b.key)===i)
-        .map(b=>({key:b.key,sim:b.sim!==false}))};
+        .map(b=>({key:b.key,sim:b.sim!==false,step:b.defaultStep??b.steps?.at(-1)?.step}))};
   }
   function bind(state,season){seasons.set(state,season);return state;}
   function create(season){
@@ -102,7 +102,7 @@
       const values=P.powers(d,{...ctx,roster:ctx.roster||[],content:'cosmo'});
       if(values.errors.length||(ctx.info&&d.slots.some(m=>!values.profile?.results[m.key])))throw Error('내 정보 계산 자료 확인 필요');
       const party=P.serialize(d,values.profile?.results||{},ctx.engineKey);
-      out.push({boss,party,options:{...copy(ctx.options||{}),cosmo_raid:{boss,step:3,level:t.level},
+      out.push({boss,party,options:{...copy(ctx.options||{}),cosmo_raid:{boss,step:seasons.get(state).bosses.find(b=>b.key===boss).step,level:t.level},
         break_skill:brk?{name:brk.name,level:brk.level}:null}});
     }
     return out;

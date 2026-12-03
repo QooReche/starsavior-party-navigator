@@ -54,6 +54,12 @@ def pack_cosmo(value, root=ROOT):
             continue
         definition = {k: boss.pop(k) for k in fields if k in boss}
         boss.update(register('cosmo', definition, root))
+        for step in boss.get('steps', []):
+            for wave in step.get('waves', []):
+                for member in wave:
+                    if '$module' not in member:
+                        definition = {k: member.pop(k) for k in MONSTER_FIELDS if k in member}
+                        member.update(register('monster', definition, root))
     fields = {row['modelData'] for row in datafile.load('cosmo_catalog', str(root)).values()
               if row.get('modelData')}
     for field in fields:

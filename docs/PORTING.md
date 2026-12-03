@@ -70,6 +70,8 @@ python -X utf8 -I tools/update.py                         # 태그·연계·분�
 
 #### 보스·몬스터 모듈의 등록과 재등장
 
+- 코스모 실행기는 `stage`/`erosion`/`client`임. client의 유닛 생성·모듈 포장은 길드와 공용이며 시즌에는 배치와 수치만 남김. 미지원 SE가 남은 모듈은 보관하되 해당 보스의 sim=false로 실행을 막음. 1024의 단일 API 단계와 데이터북 단계 분리는 4-2절을 따름.
+
 - `data/boss_modules/`는 보스 표시·실행기, 몬스터의 스킬/패시브/자동 대상/디버프 정의와 기믹을 내용 해시로 보관함. 동일 정의는 같은 파일을 재사용하고, 변경된 정의는 새 파일이므로 과거 시즌의 모듈을 덮어쓰지 않음. 기존 일반 적은 공용 foe 정의와 서명 참조를 재사용하며 원문 표를 복사하지 않음. 시즌에는 `$module` 참조와 배치·단계 능력치·점수·난이도·지원 연결을 남김.
 - 읽는 곳은 `battlesim/starsavior/boss_registry.py`의 `expand`임. 길드 `load`와 화면 빌더가 같은 펼친 자료를 사용함. BFB 전용 `guild_bfb`·공통 `guild_common`·코스모 컨트롤러 선택도 이 등록 경로에 모았음. 전투 규칙·빠른 계산의 공통 정본(`rules/default.json`·`foe`·`quick.json`)을 모듈마다 복제하지 않음.
 - 이름과 동작의 연결은 `data/boss_catalog.json`이 정본임. `monsters`/`clientModels`의 `profiles`가 `behaviorProfiles`의 기능·스위치를 고르고, `FoeDef.boss_behaviors`를 통해 엔진에 전달함. 칸의 순차 SE·과열 기절·확정 단일 SE·면역 전 적중·legacy 추가 발동 경계, 일반 벨그라스 SE, 바스커빌의 클라 효과 실행은 표시 이름을 비교하지 않음. 같은 기믹의 다른 이름은 기존 profile을 등록하면 됨. `monsters.extract`의 클라 유닛 패턴·개수·스킬 목록·확정 SE 검증과 `skillPrefix`/`clientRules`도 추출기가 읽음. 클라 연결과 확률이 달라지면 기존 검증에서 중단함.
@@ -82,6 +84,12 @@ python -X utf8 -I tools/update.py                         # 태그·연계·분�
 - 선택기 회귀는 `tests/season_selector_test.py`임. worktree 안 임시 복사에서 실제 CLI로 코스모 1022→1023→1023·길드 30109→30112→30112를 선택하고 웨이브·시뮬·결과 불변·직렬화 일치를 검사함. `tests/boss_behavior_test.py`는 다른 이름/모델 등록으로 칸·일반 침식·코스모 침식·클라 효과 profile을 재사용하며, 기능 등록 제거 변이를 검사함.
 
 ### 4-2. 코스모 게이트 시즌 갱신(시즌제 콘텐츠)
+1024부터 단계 수를 고정하지 않음. API/저장/공유의 `step`과 배치/데이터북의 `stage`를 분리하며, 1024는 step 1 / stage 3 한 행임. 옛 보관 행은 읽을 때만 stage=step으로 보완함. 기본 단계는 보스 `defaultStep`(옛 자료는 마지막 행의 step)이며 명시된 없는 단계는 오류임. 난이도는 단계 번호 대신 difficultyGroup 유무로 적용함. `IsStarChallengeLock`은 그룹 첫 행에만 있을 수 있어 전체 레벨을 합쳐 읽고 화면에 «EX 해금 가정»을 표시함.
+
+`client` 어댑터는 `tools/client_members.py`와 `battlesim/starsavior/client_members.py`를 길드와 공유하고 코스모 컨트롤러만 붙임. IsBoss·원래 배치 순서·슬롯을 유지함. step과 stage가 다른 재등장 보스는 클라 유닛/스킬/배치를 대조한 뒤 stage를 재사용하며, 다르면 client 추출로 전환함. 미해석 효과가 있으면 `sim=false`·사유·SE별 근거를 보관함. 밤의 절망은 이 차단 상태이며, 미지원 관문에서도 실행 차단을 검사하고 실제 전투 표본으로 세지 않음. 세부 미지원·검증 범위는 [cosmo_raid.md](cosmo_raid.md) 참조.
+
+추출 문자열은 `hard/STRING_COMMON.json`·`hard/STRING_COMMON_KOR.json`·루트 `STRING_COMMON_KOR.json`을 읽음. 공지 기간은 생성 명령에 `--start`, `--end`, `--settle-end`, `--period-src notice`, `--start-note`를 함께 넘길 수 있음. 점검 예정 종료와 확인된 종료를 구분해 적음. 기존 보관 시즌·모듈을 일괄 재작성하지 않음.
+
 시즌 값(보스 3종·Step 스탯·난이도 레벨 표·챌린지 효과·시즌 전투 버프·점수 상수)은 `data/cosmo_seasons/<id>.json`에, 재사용 보스 정의는 참조한 모듈에 있음. `data/cosmo_raid.json`은 이를 펼친 현재 화면/엔진용 생성 사본이며 코드(`battlesim/starsavior/cosmo_raid.py`, `cosmo_raid.js`)는 시즌 공통임. 자세한 근사 목록은 `docs/cosmo_raid.md`.
 - 새 시즌 표를 추출한 폴더(파일명 `CLIENT_` 접두, 문자열 `hard/STRING_COMMON.json`, 배치 스크립트 `plain/`)를 만든다. 비공개 static-data 에 새 표를 반영하는 일과는 별개이며 빌더는 폴더를 인자로 받는다.
 - `python -X utf8 -I tools/build_cosmo_raid.py --tables <폴더> --season <RankingRaidSeasonId> --build <빌드>` → `data/cosmo_raid.json`. 기대한 표 구조(벨그라스 스킬·버프·SE)와 다르면 `Changed` 로 멈춘다 — 그때는 상태 기계(`Controller`)를 사람이 다시 확인한다. 새 챌린지 효과 번호(`SET_NN`)는 `EFFECT_KIND` 에 추가하고 엔진 처리(`on_wave`/`after_cast`/`post_hit`)를 넣는다(없으면 `kind=null` → 시뮬 결과 `unsupported.runtime` 에 «미지원 챌린지 효과» 로 남음).

@@ -73,8 +73,8 @@ def behavior_enabled(definition, feature, rules):
 
 
 def cosmo_waves(boss, cfg, stage, row, src):
-    from .cosmo_raid import erosion_waves, stage_model_waves
-    adapters = {'erosion': erosion_waves, 'stage': stage_model_waves}
+    from .cosmo_raid import erosion_waves, stage_model_waves, client_model_waves
+    adapters = {'erosion': erosion_waves, 'stage': stage_model_waves, 'client': client_model_waves}
     return adapters[cfg['model']](boss, cfg, stage, row, src)
 
 

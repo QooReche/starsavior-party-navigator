@@ -1,0 +1,10 @@
+{
+ "key": "demoraigis_alpha",
+ "name": "데모라이기스 : 알파",
+ "element": "혼돈",
+ "role": "디펜더",
+ "title": "공허체",
+ "attackKind": "공허",
+ "unitId": 110003,
+ "immuneGroup": 1001
+}

@@ -50,15 +50,30 @@ def collect(db=None, scenarios=None):
     cfg = read_json(SCENARIOS) if scenarios is None else scenarios
     require(bool(db.units), '구원자 0명: 자료 로딩 실패')
     # 시즌 교체 때 옛 보스만 검사하는 조용한 통과를 막음.
-    current = read_json(ROOT / 'data/cosmo_raid.json')['season']['bossOrder']
+    from battlesim.starsavior.cosmo_raid import load as cosmo_load, step_row
+    season = cosmo_load()
+    current = season['season']['bossOrder']
     require(set(cfg['bosses']) == set(current) and len(cfg['bosses']) == 3,
             '현 시즌 3보스와 고정 시나리오가 다름: unsupported_scenarios.json 갱신 필요')
-    encs = {boss: {'cosmo_raid': {'boss': boss, 'step': 3, 'level': 0}} for boss in cfg['bosses']}
+    blocked = {b['key']: b for b in season['bosses'] if b.get('sim') is False}
+    encs = {b['key']: {'cosmo_raid': {'boss': b['key'], 'step': step_row(b)['step'], 'level': 0}}
+            for b in season['bosses'] if b['key'] not in blocked}
     encs['guild'] = {'guild': {'level': 0}}
     season_encs = dict(encs)
     encs['stage'] = {'stage': cfg['stage']}
     found = {area: set() for area in AREAS}
     stats = dict(saviors=len(db.units), static_builds=0, stages=0, scenarios=0, runs=0)
+    stats['blocked_bosses'] = sorted(blocked)
+    for name, boss in blocked.items():
+        require(boss.get('simNote') and boss.get('unsupported'), '계산 차단 사유/미지원 목록 없음: ' + name)
+        try:
+            api._norm_encounter_raw({'cosmo_raid': {'boss': name}})
+        except ValueError as exc:
+            require(str(exc) == boss['simNote'], '계산 차단 사유 불일치: ' + name)
+        else:
+            raise AssertionError('미지원 보스 실행 차단 실패: ' + name)
+        for item in boss['unsupported']:
+            found['C'].add(key('blocked', name, item.get('se', item.get('unit')), item['reason']))
     runtime_started = time.perf_counter()
 
     def run(party, encounter, area, scope, options=None):
@@ -98,6 +113,8 @@ def collect(db=None, scenarios=None):
     covered = set()
     for sample in cfg['season_samples']:
         name = sample['encounter']
+        if name in blocked:
+            continue  # Explicit blocked records above replace runtime coverage, never claim simulation coverage.
         require(name in season_encs, '상위 편성 표본의 알 수 없는 보스: ' + name)
         require(len(sample['party']) == len(set(sample['party'])) == 4 and
                 all(u in db.units for u in sample['party']), '상위 편성 표본 구원자 누락')

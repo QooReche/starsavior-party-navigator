@@ -4,13 +4,14 @@ PlacementFixture.variants=(keys,results)=>[PlacementFixture.baseline(keys,result
 // 합성 점수가 특정 구원자에 집중된 실제 search/작업자 경로. 계정 자료는 사용하지 않는다.
 const assert = require('node:assert/strict');
 const C = require('../cosmo_search.js'), GS = require('../guild_search.js');
-const G = require('../data/cosmo_raid.json');
+const G = require('../data/cosmo_seasons/1023.json'); // Also feeds the frozen 6688d7a trace.
 const roster = Array.from({length: 13}, (_, i) => ({key: 'u' + i, name: i ? '대안' + i : '집중구원자', cls: i % 2 ? '서포터' : '캐스터'}));
 const results = Object.fromEntries(roster.map((r, i) => [r.key, {power: 1000 - i, stats: {atk: 1000 - i}}]));
 const teams = [[0,1,2,3], [0,4,5,6], [0,7,8,9], [0,10,11,12], [4,5,6,7], [8,9,10,11]].map(t => t.map(i => 'u' + i));
 const score = keys => 100 + (keys.includes('u0') ? 10000 : 0) + teams.length - teams.findIndex(t => C.idOf(t) === C.idOf(keys));
 function settings() {
   const S = structuredClone(G.search);S.placement={auditTeams:0};
+  S.steps=Object.fromEntries(G.bosses.map((b,i)=>[G.season.bossOrder[i],b.steps.at(-1).step]));
   S.learned.value = false; // 기존 전수 탐색의 겹침 재시도 회귀
   S.minFront = S.minDealer = 0; S.maxPool = null;
   S.screen = {runs: 2, firstRuns: 1, passFrac: .001, passMinMult: 1};

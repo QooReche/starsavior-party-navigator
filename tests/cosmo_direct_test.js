@@ -5,7 +5,7 @@ const fixture=require('./fixtures/myinfo_synthetic.json');
 const roster=Object.entries(growth.assumed.units).map(([key,s])=>({key,uid:s.uid,el:'sun',cls:'캐스터'}));
 const owned=roster.filter(s=>fixture.units.some(u=>u.id===s.uid)).map(s=>s.key);
 const keys=[...owned,...roster.filter(r=>!owned.includes(r.key)).map(r=>r.key)].slice(0,12);
-const season={id:23,levelMax:18,bosses:['alpha','beta','gamma'].map(key=>({key,name:key,element:'moon',sim:true}))};
+const season={id:23,levelMax:18,bosses:['alpha','beta','gamma'].map(key=>({key,name:key,element:'moon',sim:true,steps:[{step:1},{step:2},{step:3}]}))};
 const clean=x=>JSON.parse(JSON.stringify(x));
 let checks=0;
 function test(name,fn){fn();checks++;console.log('PASS '+name);}

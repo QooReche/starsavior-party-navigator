@@ -26,6 +26,9 @@ def fixed(name):
 def spec(owner, line, foe=False):
     if line is None:
         return None
+    native = getattr(owner.d, 'native_chain', {}).get((line.slot, line.raw))
+    if native is not None and owner.b.mc.get('client_se_27103103'):
+        return native
     hit = data().get(owner.key, {}).get((line.slot, line.raw))
     if hit is None and foe:
         hit = foes().get(owner.key, {}).get((line.slot, line.raw))

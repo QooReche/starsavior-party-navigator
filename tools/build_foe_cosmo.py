@@ -20,7 +20,8 @@ class ClientTables(Tables):
     def __init__(self, path):
         self.t = Path(path)
         self.strings = {}
-        for r in rows(self.t / 'hard/STRING_COMMON.json'):
+        from tools.tables import common_strings_path
+        for r in rows(common_strings_path(self.t)):
             for k in ([r['Key']] if 'Key' in r else r.get('Keys', [])):
                 self.strings[k] = {'ko': r.get('Value', '')}
         def keyed(file, key):
@@ -44,9 +45,16 @@ class ClientTables(Tables):
         for p in self.t.glob('CLIENT_STAT_ADD_PER_LEVEL*.json'):
             self.per_level.update({r['StatAddPerLevelStrID']: r['StatAddPerLevelData'] for r in rows(p)})
         self.immune = defaultdict(list)
-        for r in rows(self.t / 'CLIENT_BUFF_IMMUNE_TEMPLET.json'):
+        immune_file = self.t / 'CLIENT_IMMUNE_GROUP_TEMPLET.json'
+        if not immune_file.exists():
+            immune_file = self.t / 'CLIENT_BUFF_IMMUNE_TEMPLET.json'
+        for r in rows(immune_file):
             self.immune[r['ImmuneGroupId']].append(r)
+        self.immune_info = {r['ImmuneInfoId']: r for r in rows(self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json')} if (self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json').exists() else {}
         self.damage_scale = 1.85
+
+    def load_effects(self, _path=None):
+        """ClientTables eagerly loads effects; shared member extractor interface."""
 
     def buff_name(self, bid):
         # hard/STRING_COMMON.json:114693-114695의 Keys 배열에 현재 이름(끝나지 않는 사냥)이 있음.

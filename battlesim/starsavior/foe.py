@@ -303,6 +303,8 @@ class FoeDef:
         self.gear_atkp = 0.0
         self.effect_info = {}
         self.client_model = u.get('client_model')
+        self.native_se = bool(u.get('native_se'))
+        self.native_chain = {}
         from .boss_registry import monster_behaviors
         self.boss_behaviors = monster_behaviors(self.name, self.client_model)
         self.client_skills, self.client_se = {}, {}
@@ -345,18 +347,26 @@ class FoeDef:
                 key = (slot, se['ef'])
                 meta = se['meta']
                 self.client_se[key] = meta
+                if meta.get('chain'):
+                    self.native_chain[key] = meta['chain']
                 if meta.get('auto'):
                     client_lines[key] = meta['auto']
                 if meta.get('force'):
                     client_force.add(key)
                 info = meta.get('buff', {})
                 if info.get('name'):
-                    self.effect_info.setdefault(info['name'], {}).update(info, clock='owner_turn')
+                    self.effect_info.setdefault(info['name'], {}).update(info)
                 for ln in parsed:
                     if ln.raw == se['ef']:
+                        if meta.get('damage_type'):
+                            ln.eff['damage_type'] = meta['damage_type']
+                        if meta.get('cool_reset'):
+                            ln.eff['reset'] = True
                         if meta.get('op'):
                             ln.eff = dict(kind='cosmo', meta=meta)
                         elif ln.eff['kind'] == 'buff':
+                            if meta.get('native'):
+                                ln.eff['native_flags'] = any(info.get(k) for k in ('immortal', 'debuff_ban', 'speed_zero', 'armor_ban'))
                             if info.get('unlimited'):
                                 ln.eff['max'] = float('inf')
                             if ln.eff.get('times', 1) > 1:
@@ -374,6 +384,8 @@ class FoeDef:
         # 적 반응(트리거) 스킬 발동 조건(mc.foe_react): 칸 -> {timing, conds, target}
         from .foe_client import attach
         react_data = {**(foe_react().get(self.key) or {}), **attach(self)}
+        if self.native_se:
+            self.client_sequential_events = ('battle_start', 'wave_start', 'own_pre', 'own_post', 'hit_self', 'prehit_ally')
         self.react = {}
         for slot, tsk in self.trigger_skills.items():
             if slot in react_data:

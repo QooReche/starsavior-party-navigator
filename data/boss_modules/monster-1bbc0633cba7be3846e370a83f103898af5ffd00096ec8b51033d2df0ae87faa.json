@@ -1,0 +1,767 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     15
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "카넬리아",
+    "r": "캐스터",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "정신",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "여명의 손짓",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 1,
+    "d1": "방황하는 혼령을 까마귀의 형태로 변환해 적을 공격합니다. 적에게 100% 확률로 1턴 간 [공격력 감소]를 발생시키고 행동 게이지를 20% 감소시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 스킬 대상에게 행동 게이지 20%p 감소 {효과 적중 판정}",
+     "[스킬 사용 후] 스킬 대상에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "공격력 감소",
+      "k": "약화",
+      "d": "공격력이 30% 감소합니다.",
+      "x": "공격력% -30% / 1턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_ATTACK_01",
+      "ef": "[스킬 사용 후] 스킬 대상에게 행동 게이지 20%p 감소 {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "행동 게이지 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_ATTACK_02",
+      "ef": "[스킬 사용 후] 스킬 대상에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "공격력 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×65%"
+   },
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "인도하는 어스름",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 3,
+    "ab": 2,
+    "d1": "빛에 현혹되어 모여든 혼령들을 까마귀의 형태로 변환해 적을 공격합니다. 적에게 100% 확률로 1턴 간 [공격력 감소]와 [효과 저항 감소]를 발생시킵니다. 타격 시 적이 약화 효과 상태이면 현재 생명력 비율이 가장 높은 적에게 [인도하는 어스름]을 한번 더 발동합니다. 추가 발동 효과는 자신의 턴에 1번만 발생합니다.",
+    "ef": [
+     "[스킬 사용 후] (조건: 내 공격 후 [대상 약화효과 보유: 예]) 자신에게 특수기 추가 발동 {발동 후 1턴 재발동 불가}",
+     "[스킬 사용 후] 스킬 대상에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}",
+     "[스킬 사용 후] 스킬 대상에게 〈효과 저항 감소〉 (1턴 / 효과 저항 -30%) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "공격력 감소",
+      "k": "약화",
+      "d": "공격력이 30% 감소합니다.",
+      "x": "공격력% -30% / 1턴"
+     },
+     {
+      "n": "효과 저항 감소",
+      "k": "약화",
+      "d": "효과 저항이 30% 감소합니다.",
+      "x": "효과 저항 -30% / 1턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL_01",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [대상 약화효과 보유: 예]) 자신에게 특수기 추가 발동 {발동 후 1턴 재발동 불가}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "추가 행동",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "enforce_self": {
+        "slot": "특수기",
+        "eat": 15,
+        "f": [
+         "high_hp_rate"
+        ],
+        "cool": 1,
+        "cond": 2007
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL_02",
+      "ef": "[스킬 사용 후] 스킬 대상에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "공격력 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL_03",
+      "ef": "[스킬 사용 후] 스킬 대상에게 〈효과 저항 감소〉 (1턴 / 효과 저항 -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "효과 저항 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×65%"
+   },
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "진혼제",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 4,
+    "ab": 2,
+    "d1": "적 전체에게 100% 확률로 1턴 간 [공격력 감소]와 [효과 저항 감소]를 발생시킵니다. 자신에게 [안식을 위한 기도(해제불가)]를 4회 발생시키고 자신의 약화 효과를 모두 해제합니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈안식을 위한 기도(해제불가)〉 (지속 무한 / 단일 대상 피해 감소 +10%, 피해 증가 +10%) {해제 불가, 최대 4중첩, 4회 부여}",
+     "[스킬 사용 후] 적 전체에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}",
+     "[스킬 사용 후] 적 전체에게 〈효과 저항 감소〉 (1턴 / 효과 저항 -30%) {효과 적중 판정}",
+     "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)"
+    ],
+    "gl": [
+     {
+      "n": "안식을 위한 기도(해제불가)",
+      "k": "강화",
+      "d": "중첩 당 주는 피해량이 10% 증가하고, 단일 공격으로 피격 시 받는 피해량이 10% 감소합니다.",
+      "x": "단일 대상 피해 감소 +10%, 피해 증가 +10% / 지속 무한 / 최대 4중첩 / 해제 불가"
+     },
+     {
+      "n": "공격력 감소",
+      "k": "약화",
+      "d": "공격력이 30% 감소합니다.",
+      "x": "공격력% -30% / 1턴"
+     },
+     {
+      "n": "효과 저항 감소",
+      "k": "약화",
+      "d": "효과 저항이 30% 감소합니다.",
+      "x": "효과 저항 -30% / 1턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER_01",
+      "ef": "[스킬 사용 후] 자신에게 〈안식을 위한 기도(해제불가)〉 (지속 무한 / 단일 대상 피해 감소 +10%, 피해 증가 +10%) {해제 불가, 최대 4중첩, 4회 부여}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "안식을 위한 기도(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER_02",
+      "ef": "[스킬 사용 후] 적 전체에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "공격력 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER_03",
+      "ef": "[스킬 사용 후] 적 전체에게 〈효과 저항 감소〉 (1턴 / 효과 저항 -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "효과 저항 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER_04",
+      "ef": "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "디버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×200%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "검은 여명",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 자신의 행동 게이지를 100% 증가시키고 [진혼제]의 쿨타임이 최대로 감소한 상태로 시작합니다.",
+    "ef": [
+     "[웨이브 시작 시] 자신에게 행동 게이지 100%p 증가",
+     "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE1_01",
+      "ef": "[웨이브 시작 시] 자신에게 행동 게이지 100%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE1_02",
+      "ef": "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "궁극기 쿨타임 초기화",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "cool_reset": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "심연에 지는 꽃",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "약화 효과 상태인 적에게 피격 시 자신이 [안식을 위한 기도(해제불가)] 상태이면 자신의 행동 게이지를 15% 증가시키고 [뒤틀린 염원(해제불가)]을 1회 발생시킵니다. 단일 공격에 피격 시 자신이 [안식을 위한 기도(해제불가)] 상태이면 자신에게 [위선의 가면(해제불가)]을 1회 발생시킵니다. 전체 공격에 피격 시 [안식을 위한 기도(해제불가)]를 1회 감소시킵니다. 전체 공격에 피격 후 자신이 [안식을 위한 기도(해제불가)] 상태가 아니라면 자신의 [뒤틀린 염원(해제불가)]과 [위선의 가면(해제불가)]을 모두 해제시키고 적 전체의 행동 게이지를 100% 증가시킨 후 자신에게 3턴 간 [운명 부정]을 발생시킵니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 안식을 위한 기도(해제불가); 적 약화효과 보유: 예]) 자신에게 행동 게이지 15%p 증가",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 안식을 위한 기도(해제불가); 적 약화효과 보유: 예]) 자신에게 〈뒤틀린 염원(해제불가)〉 (지속 무한 / 공격력% +10%) {해제 불가, 최대 5중첩}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 '뒤틀린 염원(해제불가)' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 적 전체에게 행동 게이지 100%p 증가",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 〈운명 부정〉 (3턴 / 방어력% -70%, 전체 대상 피해 감소 -200%)",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 '위선의 가면(해제불가)' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수 이상: 1]) 자신에게 '안식을 위한 기도(해제불가)' 1중첩 감소",
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 단일; 자신이 보유: 안식을 위한 기도(해제불가)]) 자신에게 〈위선의 가면(해제불가)〉 (지속 무한 / 속도% +5%) {해제 불가, 최대 99중첩}"
+    ],
+    "gl": [
+     {
+      "n": "뒤틀린 염원(해제불가)",
+      "k": "강화",
+      "d": "공격력이 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "공격력% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     },
+     {
+      "n": "운명 부정",
+      "k": "약화",
+      "d": "방어력이 70% 감소합니다. 전체 공격으로 피격 시 받는 피해량이 200% 증가합니다.",
+      "x": "방어력% -70%, 전체 대상 피해 감소 -200% / 3턴"
+     },
+     {
+      "n": "위선의 가면(해제불가)",
+      "k": "강화",
+      "d": "속도가 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+      "x": "속도% +5% / 지속 무한 / 최대 99중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 안식을 위한 기도(해제불가); 적 약화효과 보유: 예]) 자신에게 행동 게이지 15%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_02",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 안식을 위한 기도(해제불가); 적 약화효과 보유: 예]) 자신에게 〈뒤틀린 염원(해제불가)〉 (지속 무한 / 공격력% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "뒤틀린 염원(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_03",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 '뒤틀린 염원(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_04",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 적 전체에게 행동 게이지 100%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_05",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 〈운명 부정〉 (3턴 / 방어력% -70%, 전체 대상 피해 감소 -200%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "운명 부정",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_06",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수: 1]) 자신에게 '위선의 가면(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_07",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 안식을 위한 기도(해제불가); 중첩수 이상: 1]) 자신에게 '안식을 위한 기도(해제불가)' 1중첩 감소",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "안식을 위한 기도(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2_08",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 단일; 자신이 보유: 안식을 위한 기도(해제불가)]) 자신에게 〈위선의 가면(해제불가)〉 (지속 무한 / 속도% +5%) {해제 불가, 최대 99중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "위선의 가면(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "여로를 비추는 잔불",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "스킬 사용 후 피해량이 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈끝없는 저주〉 (지속 무한 / 피해 증가 +5%) {중첩 상한 없음}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE3_01",
+      "ef": "[스킬 사용 후] 자신에게 〈끝없는 저주〉 (지속 무한 / 피해 증가 +5%) {중첩 상한 없음}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "끝없는 저주",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [
+   [
+    "특수기",
+    "[스킬 사용 후] (조건: 내 공격 후 [대상 약화효과 보유: 예]) 자신에게 특수기 추가 발동 {발동 후 1턴 재발동 불가}",
+    {
+     "slot": "특수기",
+     "eat": 15,
+     "f": [
+      "high_hp_rate"
+     ],
+     "cool": 1,
+     "cond": 2007
+    }
+   ]
+  ],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "카넬리아",
+ "role": "캐스터",
+ "element": "혼돈"
+}

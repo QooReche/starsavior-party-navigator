@@ -12,7 +12,12 @@ assert.equal(original.split('postMessage(m){trace.push').length,2);
 const source=original.replace('return {out:plain(out),jobs:','return {trace:plain(trace),out:plain(out),jobs:')
  .replace('postMessage(m){trace.push','postMessage(m){m=alter(m);trace.push');
 const harness=vm.runInThisContext('(function(require,alter){'+source+'\nreturn {check};})',{filename});
-async function capture(mod,alter=m=>m){const {check}=harness(createRequire(filename),alter);const {trace,out}=await check(mod);return normalize({trace,out});}
+async function capture(mod,alter=m=>m){
+ const req=createRequire(filename),G=structuredClone(req('../data/cosmo_seasons/1023.json'));
+ G.search.steps=Object.fromEntries(G.bosses.map((b,i)=>[G.season.bossOrder[i],b.steps.at(-1).step]));
+ const {check}=harness(n=>n==='../data/cosmo_raid.json'?G:req(n),alter);
+ const {trace,out}=await check(mod);return normalize({trace,out});
+}
 (async()=>{
  if(process.argv.includes('--capture')){
   assert.equal(cp.execFileSync('git',['diff',ref,'--','data/cosmo_raid.json','data/guild_defense.json','ui_shared.js','party_placement.js','placement_search.js'],{cwd:root,encoding:'utf8'}),'','shared baseline dependencies changed');

@@ -304,7 +304,7 @@ COND_KEYS = set(['사용 스킬', '추가발동 스킬', '추가발동 스킬이
                  'TurnUnitNegativeBuff', 'NotTurnUnitNegativeBuff',
                  '자신 미보유 효과 중첩수', '시전자 턴', '자신이 보유', '자신이 미보유',
                  '중첩수', '효과 개수', '중첩수 이상', '효과 개수 이상', '효과 개수 미만', '효과 개수 이하', '대상이 보유', '대상이 미보유',
-                 '대상 강화효과 개수 이하',
+                 '대상 강화효과 개수 이하', '자신 약화효과 개수 이하',
                  '대상 효과 중첩수', '대상 약화효과 보유', '대상 강화효과 보유', '대상 강인도 없음', '대상 브레이크', '결과',
                  '대상 HP% 초과', '대상 HP% 미만', '대상 HP% 이상', '대상 HP% 이하', '적 처치', '적을 처치하지 못함', '내 턴', '자신 포함', '시전자 속성', '시전자가 보유',
                  '자신에게 약화효과 없음', '자신 약화효과 보유', '자신 강화효과 보유', '스킬 쿨타임 아님', '턴 유닛이 보유',
@@ -714,6 +714,13 @@ class Unit:
     def invincible(self):
         """〈무적〉: 모든 피해(지속 피해 포함) 0 — 클라 유닛 피해 함수 첫 검사(INVINCIBLE_NAMES 참고)"""
         return any(self.on(n) for n in INVINCIBLE_NAMES if n in self.eff)
+
+    def native_flag(self, flag):
+        if not self.b.mc.get('client_se_27103103'):
+            return False
+        return any(self.on(n) and e.src is not None and
+                   getattr(e.src.d, 'effect_info', {}).get(n, {}).get(flag)
+                   for n, e in self.eff.items())
 
     def spd(self):
         if any(e.speed_zero and e.stacks > 0 for e in self.eff.values()):
@@ -1912,6 +1919,8 @@ class Battle:
             rows = lines.get(owner.key, {}) if variants else (lines.get(owner.key) or lines.get(owner.key.split('@')[0], {}))
             spec = rows.get((ln.slot, ln.raw))
         if spec is not None:
+            if getattr(owner.d, 'native_se', False):
+                return spec
             hit = savior_rules.keep_native_selector(owner.key, ln)   # 표지 보유자 없어도 데이터 규칙 유지(스마일·길레)
             if hit:
                 self.rule_hits[hit] += 1
@@ -2943,6 +2952,19 @@ class Battle:
             if not v.dead and a.side != v.side:
                 v.last_damager = a
         self.rule_hits['last_damager_timing'] += 1
+        # NKM 27103103:15848-15869: collect ALL victims before DAMAGE_START.
+        # One SE per skill; an AoE must not reapply marks after an earlier hit.
+        if self.mc['client_se_27103103']:
+            for owner in self.alive(1 - a.side):
+                if not getattr(owner.d, 'native_se', False):
+                    continue
+                lines = [ln for ln in self.kind_lines(owner, 'prehit_ally')
+                         if any(v is not owner or dict(ln.params).get('자신 포함') == '예' for v in ctx.targets)]
+                if lines:
+                    probe = Ctx(owner, a, sk, ctx.extra)
+                    probe.targets, probe.target = list(ctx.targets), ctx.target
+                    self.run_batch(owner, lines, probe)
+                    self.rule_hits['client_se_damage_start'] += 1
         reactions = []
         for v in list(ctx.targets):
             if v.dead:
@@ -2997,6 +3019,8 @@ class Battle:
         self.fire(v, 'prehit_self', hctx)
         for w in self.alive(v.side):
             if w is not v:
+                if getattr(w.d, 'native_se', False) and self.mc['client_se_27103103']:
+                    continue
                 lines = self.kind_lines(w, 'prehit_ally')
                 if lines:
                     c2 = Ctx(w, a, sk, ctx.extra)
@@ -3348,6 +3372,8 @@ class Battle:
                         del v.eff[name]
                         self.dirty(v)
         real = min(rest, v.hp)
+        if v.native_flag('immortal'):
+            real = min(real, max(0, v.hp - 1))
         forced = None
         if real > 0 and (DAMAGE_LIMIT.keys() & v.eff.keys() or '불사' in v.eff):
             real, forced = self._limit_damage(v, real)
@@ -4219,6 +4245,10 @@ class Battle:
                 has = tgt is not None and tgt.n_harmful() > 0
                 if has != (v == '예'):
                     return False
+            elif k == '자신 약화효과 개수 이하':
+                if owner.n_harmful() > float(v):
+                    return False
+                last = ('SD', None)
             elif k == '대상 강화효과 개수 이하':
                 # 클라 TargetPositiveBuff + BuffCountLess N: 대상의 강화 효과 수 ≤ N(0개 포함) — NKM.Templets 42752·43328
                 if tgt is None or tgt.n_good() > float(v):
@@ -4253,7 +4283,7 @@ class Battle:
                 pool = [ctx.src] if (ctx.src is not None and ctx.src.side != owner.side) else self.alive(1 - owner.side)
                 if all(x.n_good() == 0 for x in pool) != (v == '예'):
                     return False
-            elif k == 'ExistAllySpecificBuff':   # 같은 편(나 포함)에 그 효과를 가진 유닛이 있음(assumed)
+            elif k == 'ExistAllySpecificBuff':   # PC 27103103 NKM:7487-7495, 같은 편(나 포함)의 버프 존재
                 names = [x.strip() for x in v.split(',')]
                 if not any(x.has(n) for x in self.alive(owner.side) for n in names):
                     return False
@@ -4392,6 +4422,8 @@ class Battle:
         self.run_batch(owner, [ln], ctx)
 
     def line_ok(self, owner, ln, ctx):
+        if getattr(owner.d, 'native_se', False) and not self.mc['client_se_27103103']:
+            return False
         rule = ln.eff.get('rule_key')
         if rule:
             self.rule_hits[rule] += 1
@@ -4546,6 +4578,8 @@ class Battle:
         if marker_se.apply_hidden(self, owner, ln, ctx):
             return
         eff = ln.eff
+        if getattr(owner.d, 'native_se', False):
+            self.rule_hits['client_se_27103103'] += 1
         kd = eff['kind']
         if kd == 'foe_change_skill':
             before = owner.d.client_named_skills[eff['before']]
@@ -4834,7 +4868,7 @@ class Battle:
                     continue
                 for sl in ([eff['slot']] if eff.get('slot') else list(x.cd)):
                     if sl in x.cd:
-                        x.cd[sl] = max(0.0, x.cd[sl] - eff['val'])
+                        x.cd[sl] = 0 if eff.get('reset') else max(0.0, x.cd[sl] - eff['val'])
             if tgt != '자신' or not eff.get('slot'):
                 self.rule_hits['skill_cool_change'] += 1
             return
@@ -5513,8 +5547,11 @@ class Battle:
         ln = self._cur_line
         khan_single = (boss_behavior(owner.d, 'certain_single_se', self.mc) and ln is not None
                        and getattr(owner.d,'se_meta',{}).get((ln.slot,ln.raw)) in ('NSETT_SELF','NSETT_TARGET'))
+        native_single = (getattr(owner.d, 'native_se', False) and self.mc['client_se_27103103']
+                         and ln is not None and eff['chance'] >= 1
+                         and getattr(owner.d, 'se_meta', {}).get((ln.slot, ln.raw)) in ('NSETT_SELF', 'NSETT_TARGET'))
         for x in tg:
-            if not khan_single and self.R(owner.side).random() >= eff['chance']:
+            if not (khan_single or native_single) and self.R(owner.side).random() >= eff['chance']:
                 continue
             self._fired(owner)
             if self.add_effect(owner, x, eff, ctx, hot=hot, fixed='해제 불가' in raw):
@@ -5647,7 +5684,7 @@ class Battle:
         """새 약화를 거부하는 상태(CantGetMoreDebuff)인가. table = BUFF_TEMPLET m_bDebuffBan 이름 전부(면역·면역(해제불가)·
         면역(영역 전개)·시엔 고유 버프(해제불가)·바스커빌의 역작(해제불가), data/buff_flags.json) — 클라는 이름이 아니라
         플래그로 본다(NKM:4394-4398). name = 이름 〈면역〉만 보던 옛 동작."""
-        if x.on('면역'):
+        if x.on('면역') or x.native_flag('debuff_ban'):
             return True
         if any(x.on(n) for n in buff_flags()['cant_more_debuff'] if n in x.eff):
             self.rule_hits['debuff_ban_flag'] += 1
@@ -5725,7 +5762,8 @@ class Battle:
         e = x.eff.get(name)
         independent_cap = None
         unlimited_dot = False
-        unique_cosmo = (boss_behavior(owner.d, 'unique_buff_instances', self.mc) and info.get('unique'))
+        unique_cosmo = (info.get('unique') and (boss_behavior(owner.d, 'unique_buff_instances', self.mc)
+                        or (getattr(owner.d, 'native_se', False) and self.mc['client_se_27103103'])))
         if unique_cosmo:
             # NKM:4505-4524,16396-16405: 반복 부여마다 독립 객체. 묶음 안에 개별 수명·순번 보존.
             independent_cap = math.inf
@@ -5802,7 +5840,7 @@ class Battle:
                     self.rule_hits['level_max_source'] += 1
             mx = independent_cap or (math.inf if unlimited_dot else cap or (5 if dot else 1))
             e = Eff(name, eff['props'], mx, dur, owner, harmful)
-            e.dead_keep = dead_keep_name(name)
+            e.dead_keep = dead_keep_name(name) or bool(info.get('dead_keep'))
             e.category = category
             e.fixed = fixed
             e.clock = clock
@@ -5948,6 +5986,7 @@ def _meaning_gap(ln, k, markers):
     if tail and not RX_HOT.search(ln.raw) and not e.get('dot') and '보호막 =' not in tail:
         return 'effect: 효과 뒤 문구 미해석 〈%s〉 %s' % (name, tail[:30])
     if (not props and not e.get('dot') and name not in _rules.KNOWN_DOT and name not in HANDLED_NAMES
+            and not e.get('native_flags')
             and not e.get('client_1121')
             and name not in buff_flags()['immune_gauge_up']
             and name not in no_preemptive()['buffs']
@@ -6037,6 +6076,7 @@ def _support_one(d, markers_all):
         tgt = rest.split('에게', 1)[0] if '에게' in rest else ''
         nm = ln.eff.get('name') or ''
         if (not reason and '자동 지정' in tgt and not tgt.startswith('적') and nm != '강제 협공' and ln.eff['kind'] not in ('remove', 'random_ally_basic')
+                and (ln.slot, ln.raw) not in getattr(d, 'auto_lines', {})
                 and not (CHECK_NAME.search(nm) or '판별용' in nm) and auto_rule(d, ln, None) is None):
             reason = 'selector: 자동 지정 대상 규칙을 설명문에서 못 찾음(기본 규칙 사용)'
         bad = [p for p, _ in ln.params if p not in COND_KEYS]

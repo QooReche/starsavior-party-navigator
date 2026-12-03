@@ -307,6 +307,7 @@ def test_index_uses_merged_opts():
 # 일부러 깨뜨리기: MC_NOTE_KEYS 를 빈 set() 로 바꾸면 note 키가 MC_OPTS 에 들어가 아래 test_mc_note_not_in_opts 가 실패한다.
 _EXPECTED_MC_OPTS_KEYS = frozenset([
     'guard_1203',
+    "client_se_27103103",
     'superarmor_damage_ban', 
     'fixed_true_formula', 'counter_slot_timing',
     'ally_init_cd', 'ally_variant_mapping', 
