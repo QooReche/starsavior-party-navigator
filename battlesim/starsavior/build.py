@@ -133,7 +133,8 @@ def guide_entry(db, key, u):
     gb = guide_builds(db.src).get(gkey)
     src = 'guide'
     if gb is None:
-        if gkey not in R['use_class_default']:
+        from .savior_ids import CLIENT_KEYS
+        if gkey not in R['use_class_default'] and gkey not in CLIENT_KEYS.values():
             raise BuildError('가이드 DB 에 PVE 세팅이 없는 구원자: %s (rules/builds.json use_class_default 에 넣거나 overrides 로 지정)' % key)
         grp = u['r'] if u['r'] in ('서포터', '디펜더') else 'dealer'
         gb, src = dict(R['class_default'][grp]), 'class_default'

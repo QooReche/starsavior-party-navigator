@@ -42,7 +42,7 @@ def build(static):
                 raise ValueError(f'{key}/{slot}: 연쇄 피해 유형이 혼합됨 — 줄별 매핑 필요')
             sk = next(s for s in bu['sk'] if s['sl'] == slot)
             lines = sk['ef'] + sk.get('L', {}).get('ln', [])
-            if not any('연쇄 피해 = 자신 ' in line for line in lines):
+            if not any(re.search(r'연쇄 (?:고정 )?피해 = 자신 ', line) for line in lines):
                 raise ValueError(f'{key}/{slot}: 능력치 연쇄 피해 줄 없음')
             out.setdefault(key, {})[slot] = types.pop()
     return dict(sorted(out.items()))

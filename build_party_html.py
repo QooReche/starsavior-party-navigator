@@ -93,8 +93,8 @@ def main(out=None):
     r = []
     for s in roster:
         g = growth.get(s["key"])
-        r.append({"key": s["key"], "uid": uid_of(s), "name": s["name"], "sub": s["subtitle"], "el": s["element"],
-                  "cls": s["className"], "tier": g["tier"] if g else None,
+        r.append({"key": s["key"], "uid": uid_of(s), "name": s['name'], "sub": s["subtitle"], "el": s["element"],
+                  "cls": s["className"], "guideStatus": s.get('guideStatus'), "tier": g["tier"] if g else None,
                   "mains": mains.get(s["key"]), "tags": tags.get(s["key"], []), "gt": grules["tags"].get(s["key"], []), "img": por.get(s["key"], ""), "art": art.get(s["key"], "")})
     contents = []
     bosses, bpos = [], {}

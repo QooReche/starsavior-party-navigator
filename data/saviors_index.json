@@ -1786,5 +1786,19 @@
       "portrait": "./data/savior-detail-assets/1061-portrait.webp",
       "illustration": "./data/savior-detail-assets/1061-illustration.webp"
     }
+  },
+  "1064": {
+    "key": "lacy-sun-assassin",
+    "id": 1064,
+    "slug": "lacy-sun-assassin",
+    "profile": {
+      "name": "레이시",
+      "subtitle": "버터플라이 드림",
+      "grade": "SSR",
+      "element": "태양",
+      "className": "어쌔신",
+      "portrait": "./data/savior-detail-assets/1064-portrait.webp"
+    },
+    "guideStatus": "DB 미반영"
   }
 }

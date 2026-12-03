@@ -138,7 +138,17 @@ class ClashBuildTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- 2) 옛 판 재현
     def test_old_edition_reproduction_rate(self):
-        c = self.cmp
+        # 27103103은 보호막 조건에 새 공허의 장막을 추가했음.
+        # 옛 데이터북 재현 시험에서는 그 ID만 제외한 표 사본을 사용한다.
+        # 현재 생성 자료는 test_committed_file_is_current/new_lines_pinned로 따로 검사함.
+        tb=copy.copy(self.out['tb'])
+        added='BI_NIGHT_DESPAIR_BLACK_BOSS_COSMO_3'
+        def historical(value):
+            if isinstance(value,dict):return {k:historical(v) for k,v in value.items()}
+            if isinstance(value,list):return [historical(v) for v in value if v!=added]
+            return value
+        tb.cond=historical(tb.cond)
+        c = self.B.compare_old(tb,self.raw,self.B.SeConverter(tb),self.out['shapes'])
         for k, v in RECORDED.items():
             self.assertGreaterEqual(c[k], v, '%s: %s < 기록값 %s' % (k, c[k], v))
         self.assertGreaterEqual(c['lines_exact'] / c['lines'], 0.99)
@@ -159,6 +169,7 @@ class ClashBuildTest(unittest.TestCase):
         version = next(l for l in efs.values() if '〈버전 업그레이드(해제불가)〉' in l)
         self.assertIn('피해 감소 +5%', version)  # SE Stats=500, BuffDesc @@3 is display only.
         self.assertIn('최대 5중첩', version)
+        self.assertIn('공허의 장막(해제불가)',version)
 
     def test_force_coop_converted_without_unmodeled(self):
         """퍼세스 강제 협공까지 변환됨. 빙결 조건(TargetPositiveBuff+BuffCountLess)은

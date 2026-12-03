@@ -841,7 +841,7 @@ class Ctx:
     __slots__ = ('owner', 'src', 'skill', 'extra', 'targets', 'target', 'inc', 'atkp', 'cr', 'cd', 'pen', 'eh', 'crit',
                  'kill', 'coop_used', 'heal_give', 'heal_recv', 'local', 'nb', 'hit_victim', 'acc', 'evaded', 'recv_by',
                  'local_by', 'inc_role', 'tough', 'tough_fixed', 'inc_break', 'force_crit', 'via', 'parent', 'hit_targets',
-                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism')
+                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism', 'shared_guard', 'shared_raw')
 
     def __init__(self, owner, src, skill, extra=False):
         self.owner, self.src, self.skill, self.extra = owner, src, skill, extra
@@ -1655,10 +1655,14 @@ class Battle:
             for v in targets:
                 if v.dead:
                     continue
-                raw = base + (pending if v is queued_guard else 0.0)
+                modern_guard = self.mc['guard_1203'] == 'client'
+                raw = base + (pending if v is queued_guard and not modern_guard else 0.0)
                 guard, shared = None, 0.0
                 if not v.invincible() and not v.on('스킬 피해 무효'):
                     guard, share = self._break_guard()
+                    if modern_guard:
+                        guard = queued_guard if queued_guard is not None and not queued_guard.dead and queued_guard.hp > 0 else None
+                        share = guard.mods()['guard'] if guard is not None else 0.0
                     if guard is not None and guard is not v:
                         # NKM:18157-18185: 누적 몫을 더한 뒤 방어 적용 전에 분리한다.
                         shared = raw * share
@@ -1675,8 +1679,15 @@ class Battle:
                     self._hit_wake(v, hit)
                     self.record_stat(None, v, hit)     # 통계는 무효 전 계산 피해(NKM:7993-7996), 오비탈 공격자 몫 없음(3290)
                     self.log(bskill_damage=self.break_skill_name, to=v.name, amount=0)
-                    continue
-                self.apply_damage(None, v, hit, 'bskill')
+                    if not modern_guard:
+                        continue
+                else:
+                    self.apply_damage(None, v, hit, 'bskill')
+                if modern_guard and v is queued_guard and pending >= 1:
+                    shared_hit = self._break_dmg(v, pending)
+                    self.apply_damage(None, v, shared_hit, 'guard_aoe')
+                    hit = min(2147483647, hit + shared_hit)
+                    self.rule_hits['guard_1203_shared'] += 1
                 # 오비탈(NSI_SKILL_ORBITAL, NKM:3234)도 공통 타격 경로(NKM:7997-8018)라 마지막 피해 > 0 이면 수면 해제(8335)
                 self._hit_wake(v, hit)
                 dmg = v.taken - before
@@ -2875,6 +2886,19 @@ class Battle:
 
     def deal(self, a, ctx):
         sk = ctx.skill
+        if self.mc['guard_1203'] == 'client':
+            ctx.shared_guard = None
+            ctx.shared_raw = 0.0
+            share = 0.0
+            if ctx.targets:
+                first = ctx.targets[0]
+                for w in self.alive(first.side):
+                    if (sk.all or w is not first) and self._guard_better(ctx.shared_guard, share, w, w.mods()['guard']):
+                        ctx.shared_guard, share = w, w.mods()['guard']
+                if len(ctx.targets) > 1 and ctx.shared_guard in ctx.targets:
+                    ctx.targets = [v for v in ctx.targets if v is not ctx.shared_guard] + [ctx.shared_guard]
+                if ctx.shared_guard is not None:
+                    self.rule_hits['guard_1203_selection'] += 1
         m = a.mods()
         d = a.d
         A = self.atk_stat(a, ctx)
@@ -2987,6 +3011,11 @@ class Battle:
             if self._guard_better(guard, share, w, s):
                 guard, share = w, s
         share = self.guard_share(share)
+        if self.mc['guard_1203'] == 'client':
+            guard = getattr(ctx, 'shared_guard', None)
+            if guard is v or guard is not None and (guard.dead or guard.hp <= 0):
+                guard = None
+            share = guard.mods()['guard'] if guard is not None else 0.0
         if (v.invincible() or v.on('스킬 피해 무효')):
             if guard is not None:
                 self.rule_hits['guard_skip_immune'] += 1
@@ -2998,7 +3027,8 @@ class Battle:
             self.log(nullify=v.name)
             # NKM:7841-7859: 피해 동기화 값은 무효·보호막·HP 차감 반환값과 별개.
             sync = self.final_dmg(a, v, base, ctx, crit, cdv, pen, r, hctx)
-            self._vampirism_hit(a, v, ctx, sync)
+            shared = self._shared_guard_hit(a, v, ctx, cdv, pen, hctx)
+            self._vampirism_hit(a, v, ctx, min(2147483647, sync + shared))
             self._hit_wake(v, sync)
             self.record_stat(a, v, sync)       # 통계는 무효 전 계산 피해(NKM:7993-7996)
             reactions.append((v, hctx))
@@ -3010,7 +3040,14 @@ class Battle:
             pieces = [(v, None, full * (1 - share)), (guard, None, full * share)]
         else:
             pieces = [(v, base * (1 - share)), (guard, base * share)]
+        if (self.mc['guard_1203'] == 'client' and guard is not None
+                and ctx.skill.all and len(ctx.targets) > 1 and guard in ctx.targets):
+            # 27103103 NKM:8129-8132: 수호자의 본 타격까지 원값을 합산.
+            if base * share >= 1:
+                ctx.shared_raw += base * share
+            pieces = pieces[:1]
         killed = False
+        sync_damage = 0
         if self.gb is not None:
             self.gb.pre_hit(a, v)
         for pc in pieces:
@@ -3029,8 +3066,15 @@ class Battle:
                 # 스킬 1회·대상별 총 피해를 한 strike로 모델링한다. 수호 분담은 별도 흡혈 대상이 아니다.
                 sync_damage = (self.final_dmg(a, v, base, ctx, crit, cdv, pen, r, hctx)
                                if v.invincible() and guard is not None else dmg)
-                self._vampirism_hit(a, v, ctx, sync_damage)
-                self._hit_wake(v, sync_damage)
+                if self.mc['guard_1203'] != 'client':
+                    self._vampirism_hit(a, v, ctx, sync_damage)
+                    self._hit_wake(v, sync_damage)
+        shared = self._shared_guard_hit(a, v, ctx, cdv, pen, hctx)
+        sync_damage = min(2147483647, sync_damage + shared)
+        if self.mc['guard_1203'] == 'client':
+            self._vampirism_hit(a, v, ctx, sync_damage)
+            self._hit_wake(v, sync_damage)
+        killed = killed or v.dead
         if killed and v.dead:
             ctx.kill = True
         if self.mc['toughness'] == 'on' and not evaded and not v.dead:
@@ -3041,6 +3085,22 @@ class Battle:
         if self.gb is not None:
             self.gb.post_hit(a, v)
         reactions.append((v, hctx))
+
+    def _shared_guard_hit(self, a, v, ctx, cdv, pen, hctx):
+        """27103103 NKM:8471-8483: 누적 수호 몫은 NormalHit, 무효 횟수 미소모.
+
+        별도 피해의 동기화 값은 본 타격에 합산한다. 본 타격의 회피 결과는 보존한다.
+        """
+        if (self.mc['guard_1203'] != 'client' or v is not getattr(ctx, 'shared_guard', None)
+                or getattr(ctx, 'shared_raw', 0) < 1):
+            return 0
+        pending, ctx.shared_raw = ctx.shared_raw, 0.0
+        normal = copy.copy(hctx)
+        normal.evaded = set()  # NormalHit만 강제; 현재 피격 직전 스탯은 유지(NKM:18099-18105).
+        shared = self.final_dmg(a, v, pending, ctx, False, cdv, pen, self.rand(a.side), normal)
+        self.apply_damage(a, v, shared, 'guard_aoe')
+        self.rule_hits['guard_1203_shared'] += 1
+        return shared
 
     def tough_hit(self, a, v, ctx):
         """타격별 강인도 피해(클라 NKM:16754-16769). 옛 toughness_elem(db·video·on) 경로는 엔진 다이어트 4단계에서 지움.

@@ -35,13 +35,42 @@ def jsonc(path):
 
 def rows(path):
     """표 파일 -> 행 목록. {"Data": [...]} 형태면 Data 를 벗기고, 목록이면 그대로."""
+    path = Path(path)
+    if path.name == 'CLIENT_BUFF_IMMUNE_TEMPLET.json' and (path.parent/'CLIENT_IMMUNE_GROUP_TEMPLET.json').exists():
+        path = path.parent/'CLIENT_IMMUNE_GROUP_TEMPLET.json'
     d = jsonc(path)
-    return d['Data'] if isinstance(d, dict) and 'Data' in d else d
+    result = d['Data'] if isinstance(d, dict) and 'Data' in d else d
+    return resolve_unit_immunity(path, result)
 
 
 def table(static, name):
     """<static>/tables/<name>.json 의 Data(주석 없는 JSON 그대로 json.loads — jsonc 의 쉼표 정리를 타지 않음)."""
-    return json.loads((Path(static) / 'tables' / (name + '.json')).read_text(encoding='utf-8'))['Data']
+    path = Path(static) / 'tables' / (name + '.json')
+    if name == 'BUFF_IMMUNE_TEMPLET' and (path.parent/'IMMUNE_GROUP_TEMPLET.json').exists():
+        path = path.parent/'IMMUNE_GROUP_TEMPLET.json'
+    return resolve_unit_immunity(path, json.loads(path.read_text(encoding='utf-8'))['Data'])
+
+
+def resolve_unit_immunity(path, data):
+    """27103103 Star.Templets:11270-11283,34342의 간접 참조를 기존 소비자에 전달.
+
+    새 표가 있으면 누락 ID를 옛 숫자로 추측하지 않는다. EffectGroupId는
+    별도 스폰 실행기의 책임이며 여기서는 면역 그룹만 연결한다.
+    """
+    path = Path(path)
+    if 'UNIT_TEMPLET_BASE' not in path.name:
+        return data
+    prefix = 'CLIENT_' if path.name.startswith('CLIENT_') else ''
+    info_path = path.parent/(prefix+'IMMUNE_INFO_TEMPLET.json')
+    if not info_path.exists():
+        return data
+    info = {r['ImmuneInfoId']:r for r in jsonc(info_path)['Data']}
+    for unit in data:
+        iid = unit.get('ImmuneInfoId', 0)
+        if iid and iid not in info:
+            raise ValueError('Unknown ImmuneInfoId: %s' % iid)
+        unit['ImmuneGroupId'] = info[iid].get('ImmuneGroupId', 0) if iid else 0
+    return data
 
 
 def strings(tables):

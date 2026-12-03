@@ -1,11 +1,7 @@
 {
  "guild_sim": {
-  "hash": "48c126562f260e1b",
+  "hash": "2c87c2e9c5b3687c",
   "history": [
-   {
-    "hash": "9cc5adb204c68bc2",
-    "reason": "엔진 다이어트 4단계 4묶음: legacy 스위치 28개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
-   },
    {
     "hash": "165e57256ba5f236",
     "reason": "엔진 다이어트 4단계 5묶음: legacy 스위치 23개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
@@ -41,16 +37,16 @@
    {
     "hash": "48c126562f260e1b",
     "reason": "build_guild_sim 재생성"
+   },
+   {
+    "hash": "2c87c2e9c5b3687c",
+    "reason": "build_guild_sim 재생성"
    }
   ]
  },
  "quick": {
-  "hash": "48c126562f260e1b",
+  "hash": "2c87c2e9c5b3687c",
   "history": [
-   {
-    "hash": "e35fccb6195e16cd",
-    "reason": "엔진 다이어트 4단계 1묶음: legacy 스위치 26개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
-   },
    {
     "hash": "39a2990e04b2f574",
     "reason": "엔진 다이어트 4단계 2묶음: legacy 스위치 24개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
@@ -86,6 +82,10 @@
    {
     "hash": "48c126562f260e1b",
     "reason": "calibrate_quick --write 재보정"
+   },
+   {
+    "hash": "2c87c2e9c5b3687c",
+    "reason": "27103103: quick 재료 재생성. 별도 기대값 모델은 guard_1203를 사용하지 않으며 calib_teams의 3655개 입력에서 legacy/client 결과 동일. 기존 보정계수 유지, 확률 보정 표본 재생성은 하지 않음."
    }
   ]
  }

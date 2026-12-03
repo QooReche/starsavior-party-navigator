@@ -16,9 +16,12 @@ def unwrap(s):
     for m in re.finditer(r"__SSD\.(\w+)\s*=\s*", s):
         if m.start() < pos:
             continue
-        val, end = dec.raw_decode(s[m.end():])
+        tail = s[m.end():]
+        assign = re.match(r'Object\.assign\(window\.__SSD\.\w+\|\|\{\},', tail)
+        offset = assign.end() if assign else 0
+        val, end = dec.raw_decode(tail[offset:])
         res[m.group(1)] = val
-        pos = m.end() + end
+        pos = m.end() + offset + end
     if not res or any(not isinstance(v, (dict, list)) or not v for v in res.values()):
         raise ValueError('비어 있거나 올바르지 않은 __SSD 자료')
     return res.get("main", res)

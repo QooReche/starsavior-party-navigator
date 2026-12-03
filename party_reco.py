@@ -37,6 +37,9 @@ def _json(path):
 
 def load():
     roster = _json(RECO)["saviors"]
+    for savior in roster:
+        if savior.get('guideStatus'):
+            savior['name'] += ' · ' + savior['subtitle']
     t = _json(TIER)
     tags = {a["key"]: a["tags"] for a in _json(TAGS)["saviors"] if "@" not in a["key"]}
     return roster, t["growth"], t["mainContents"], _json(CONT), tags

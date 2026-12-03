@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.tables import jsonc, strings as table_strings   # noqa: E402
+from tools.tables import jsonc, strings as table_strings, table   # noqa: E402
 from tools.runtime import static_path, low_priority   # noqa: E402
 from battlesim import datafile
 
@@ -91,11 +91,11 @@ class Tables:
         self.auto_target = {r['Id']: r['TargetCondition'] for r in jsonc(t / 'Plain' / 'AUTO_SKILL_TARGET_TEMPLET.json')['Data']}
         self.summon = {r['SummonGroupId']: r for r in jsonc(t / 'Plain' / 'SUMMON_TEMPLET.json')['Data']}
         self.immune = defaultdict(list)
-        for r in jsonc(t / 'BUFF_IMMUNE_TEMPLET.json')['Data']:
+        for r in table(static, 'BUFF_IMMUNE_TEMPLET'):
             self.immune[r['ImmuneGroupId']].append(r)
         self.units = {}
         for n in (1, 2, 3, 4):
-            for r in jsonc(t / ('UNIT_TEMPLET_BASE%d.json' % n))['Data']:
+            for r in table(static, 'UNIT_TEMPLET_BASE%d' % n):
                 self.units[r['m_UnitStrID']] = r
         self.stat = {r['m_StatStrID']: r for r in jsonc(t / 'UNIT_STAT_TEMPLET2.json')['Data']}
         self.per_level = {r['StatAddPerLevelStrID']: r['StatAddPerLevelData'] for r in jsonc(t / 'STAT_ADD_PER_LEVEL2.json')['Data']}
