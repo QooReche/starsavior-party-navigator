@@ -16,6 +16,8 @@ from battlesim.starsavior import cosmo_raid as C
 
 
 def setup(name='행성 정화', foes=None, **kw):
+    # 26752678 누적 원값의 옛 산수 고정. 27103103 별도 피해는 guard_1203_test.
+    kw['mc'] = dict(guard_1203='legacy', **kw.get('mc', {}))
     return battle([unit('ally%d' % i) for i in range(4)],
                   foes or [unit('guard', df=3000), unit('less', df=0), unit('target', df=0)],
                   break_skill={'name': name, 'level': 1}, **kw)

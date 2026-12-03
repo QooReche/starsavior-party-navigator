@@ -43,6 +43,7 @@ def _unit(name='u', role='스트라이커', hp=10000, atk=1000, df=500, spd=100,
 
 # 공식 상수 COOP_CAP 0.30 만 고정(옛 legacy 스위치 묶음 _KEEP 은 엔진 다이어트 4단계에서 지움 — 옛 해시 비교는 태그 engine-legacy-final)
 _KEEP_FORMULA = {'COOP_CAP': 0.30}
+_KEEP = {'guard_1203': 'legacy'}
 
 
 def _sig(r):
@@ -64,15 +65,15 @@ class CacheIdentityTest(unittest.TestCase):
     _H_GWEN_RNG_STREAMS_DEFAULT = '00505f6e67bc'
 
     def test_gwen_multiwave_hash_default(self):
-        r = simulate([{'key': 'gwen'}], _ENC, {'n_runs': 10, 'seed': 7, 'formula_override': _KEEP_FORMULA})
+        r = simulate([{'key': 'gwen'}], _ENC, {'n_runs': 10, 'seed': 7, 'formula_override': _KEEP_FORMULA, 'rules_override': _KEEP})
         self.assertEqual(_h(_sig(r)), self._H_GWEN_MULTIWAVE_DEFAULT)
 
     def test_pm_gwen_multiwave_hash_default(self):
-        r = simulate(['professor-m', 'gwen'], _ENC, {'n_runs': 10, 'seed': 7, 'formula_override': _KEEP_FORMULA})
+        r = simulate(['professor-m', 'gwen'], _ENC, {'n_runs': 10, 'seed': 7, 'formula_override': _KEEP_FORMULA, 'rules_override': _KEEP})
         self.assertEqual(_h(_sig(r)), self._H_PM_GWEN_MULTIWAVE_DEFAULT)
 
     def test_gwen_rng_streams_hash_default(self):
-        r = simulate([{'key': 'gwen'}], _ENC, {'n_runs': 10, 'seed': 7, 'rng_streams': True, 'formula_override': _KEEP_FORMULA})
+        r = simulate([{'key': 'gwen'}], _ENC, {'n_runs': 10, 'seed': 7, 'rng_streams': True, 'formula_override': _KEEP_FORMULA, 'rules_override': _KEEP})
         self.assertEqual(_h(_sig(r)), self._H_GWEN_RNG_STREAMS_DEFAULT)
 
 
