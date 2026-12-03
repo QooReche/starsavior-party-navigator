@@ -120,9 +120,15 @@ def open_fold(page, key):
 
 def choose(page, content, query):
     # Display titles include season/open-state suffixes; content.name is stable.
+    # Callers may also pass the display title prefix (e.g. '길드방어전' for '길드방어전(시즌5 …)').
     index = page.evaluate('name=>contents.findIndex(c=>c.name===name)', content)
-    assert index >= 0, content
-    page.select_option("#content", value=str(index))
+    if index >= 0:
+        page.select_option("#content", value=str(index))
+    else:
+        labels = page.eval_on_selector_all("#content option", "o => o.map(x => x.textContent)")
+        label = next((l for l in labels if l == content or l.startswith(content + "(")), None)
+        assert label is not None, content
+        page.select_option("#content", label=label)
     settle(page)
     # 스테이지 검색은 메뉴 밖 첫 줄에 있다(11/13 복원). 스테이지가 적은 콘텐츠는 검색창이 없으니 목록에서 고른다
     if page.locator("#q").is_visible():

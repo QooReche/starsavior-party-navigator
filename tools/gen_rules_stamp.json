@@ -3,10 +3,6 @@
   "hash": "2083a08ef49b5ba8",
   "history": [
    {
-    "hash": "c40b2a5d7a67eba9",
-    "reason": "엔진 다이어트 4단계 7묶음: legacy 스위치 18개 삭제(정규화 10개 포함, 값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
-   },
-   {
     "hash": "dc86f7253477fb01",
     "reason": "최종 리뷰 반영: 남긴 스위치 enemy_auto_target(weighted 경로·가정 규칙 target_row_weight·target_defender_mult·target_mode)과 auto_* 5개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선 바이트 일치"
    },
@@ -32,6 +28,10 @@
    },
    {
     "hash": "2c87c2e9c5b3687c",
+    "reason": "build_guild_sim 재생성"
+   },
+   {
+    "hash": "2083a08ef49b5ba8",
     "reason": "build_guild_sim 재생성"
    },
    {

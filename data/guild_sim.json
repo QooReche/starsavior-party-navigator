@@ -2,7 +2,7 @@
  "_note": "tools/build_guild_sim.py 가 만든 시뮬 추정(실측 대조 없음). rates[육성 배수] = levels 순서의 별의 도전 클리어율(0단계 = 별의 도전 없음, 알리시아 지원 안 고름), bySupport[지원][육성 배수] = 같은 값을 지원별로.",
  "asOf": "2026-12-03",
  "season": 30112,
- "dataVersion": "5568deaf780d04edfb9efd2aff954bbc8a411bf15d716a236cd9dd37f7dd941d",
+ "dataVersion": "0f0395541450018fec1a35457d8d95a1c3b7ad65a4aad802509514bf95d0e705",
  "runs": 20,
  "seed": 7,
  "recPower": 200075,
