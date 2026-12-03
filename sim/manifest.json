@@ -1,6 +1,6 @@
 {
  "_note": "브라우저 시뮬 파일 목록(tools/build_simpack.py). ver = 경로+내용 해시",
- "ver": "b289d838da94",
+ "ver": "98a78825d8b6",
  "files": [
   "battlesim/__init__.py",
   "battlesim/api.py",
@@ -41,6 +41,7 @@
   "rawdata/databook_main.json",
   "rawdata/foe.js",
   "data/foe_spawn.json",
+  "data/foe_immunity.json",
   "rawdata/guide_app-core.js",
   "data/synergy_tags.json",
   "data/myinfo_combat.json",
@@ -157,5 +158,5 @@
   "data/cosmo_seasons/1022.json",
   "data/cosmo_seasons/1023.json"
  ],
- "bytes": 8786357
+ "bytes": 8772775
 }

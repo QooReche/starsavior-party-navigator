@@ -252,6 +252,20 @@ def gloss(raw=None):
     return _GLOSS[key][1]
 
 
+def immunity_signature(raw, ui, xi):
+    u = raw['u'][ui]
+    return [u['n'], u['b'], [raw['s'][i]['n'] for i in u['sk']],
+            raw['x'][xi] if xi is not None else None]
+
+
+def immune_names(raw, ui, xi=None):
+    key = 'foe:%d' % ui + (':%d' % xi if xi is not None else '')
+    row = datafile.load('foe_immunity', SRC, {}).get('units', {}).get(key)
+    if row is not None and row['signature'] == immunity_signature(raw, ui, xi):
+        return list(row['names'])
+    return [i['n'] for i in raw['u'][ui].get('im', [])]
+
+
 class FoeDef:
     """적 1체 정의 — 구원자 UnitDef 와 같은 모양(stats/skills/lines/passive/nb/role/element)이라 같은 시전 경로를 탄다.
     stats 단위: hp/atk/def/spd 정수, cr/cd/eh/er/der 1/10000(구원자와 같음), sa = 강인도."""
@@ -280,7 +294,7 @@ class FoeDef:
         self.stats['hit'], self.stats['evade'] = rates(raw, u, x)
         if stats_override:
             self.stats.update(stats_override)
-        self.immune = set(i['n'] for i in u.get('im', []))
+        self.immune = set(immune_names(raw, ui, xi))
         self.skills, self.trigger_skills, self.lines, self.unmodeled = {}, {}, [], []
         self.desc = {}          # 스킬 칸 -> 설명문(자동 지정 대상 규칙을 읽을 때, mc.auto_rule)
         self.passive = defaultdict(float)

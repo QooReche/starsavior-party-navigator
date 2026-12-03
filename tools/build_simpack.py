@@ -24,7 +24,7 @@ from battlesim.fileio import atomic_open
 SLIM_RULES = 'battlesim/rules/default.min.json'
 # 브라우저 진입점이 import 하지 않는 파이썬(묶음 제외). cli.py·__main__.py 는 명령줄 전용
 EXCLUDE_PY = ('battlesim/cli.py', 'battlesim/__main__.py', 'battlesim/metrics.py', 'battlesim/quick.py')
-FIXED = [SLIM_RULES, 'battlesim/rules/builds.json', 'rawdata/databook_main.json', 'rawdata/foe.js', 'data/foe_spawn.json',
+FIXED = [SLIM_RULES, 'battlesim/rules/builds.json', 'rawdata/databook_main.json', 'rawdata/foe.js', 'data/foe_spawn.json', 'data/foe_immunity.json',
          'rawdata/guide_app-core.js', 'data/synergy_tags.json', 'data/myinfo_combat.json', 'data/auto_skill.json', 'data/foe_auto.json',
          'data/sudden_death.json', 'data/stage_fx.json', 'data/battle_end.json', 'data/chain_damage.json', 'data/hit_stats.json', 'data/chain_se.json',
          'data/break_skill_levels.json', 'data/buff_count.json', 'data/buff_step.json', 'data/buff_force.json', 'data/buff_immune_pass.json', 'data/buff_global_turn.json',

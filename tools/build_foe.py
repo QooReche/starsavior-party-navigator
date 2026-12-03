@@ -11,7 +11,7 @@ with open(os.path.join(ROOT, 'rawdata', 'foe.js'), encoding='utf8') as f:
 m = re.search(r'__SSD\.foe=', s)
 d, _ = json.JSONDecoder().raw_decode(s[m.end():])
 # 엔진 load_foe와 같은 격전 → 코스모 → 장비 순서. 데이터북의 같은 단계는 우선한다.
-from battlesim.starsavior.foe import load_extra, merge_extra
+from battlesim.starsavior.foe import load_extra, merge_extra, immune_names
 merge_extra(d, load_extra(os.path.abspath(ROOT)))
 from battlesim import datafile
 merge_extra(d, datafile.load('foe_cosmo_extra', os.path.abspath(ROOT), None))
@@ -66,7 +66,7 @@ def enemy(ui, xi, st):
     aoe, pas = UI[ui]
     return {'name': u['n'], 'title': u.get('ti'), 'element': EL.get(el, el), 'role': ROLE_EN.get(u['r'], u['r']), 'role_kr': u['r'],
             'attackType': u['k'], 'boss': boss, 'elite': elite, 'level': L, 'stats': stt, 'aoe': aoe,
-            'passives': pas, 'adjust': adj_text(x), 'immune': [i['n'] for i in u.get('im', [])]}
+            'passives': pas, 'adjust': adj_text(x), 'immune': immune_names(d, ui, xi)}
 
 def build_stage(st):
     ens = {}   # (ui,xi) -> record

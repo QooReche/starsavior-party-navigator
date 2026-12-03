@@ -16,6 +16,8 @@
 
 ## 현재 상태
 
+- **12/03 기존 콘텐츠 후속(27103103)**: 일반 적 면역은 클라 ImmuneInfo→ImmuneGroup 대조 보정표 `data/foe_immunity.json`을 화면·엔진에서 함께 사용함. 자동 표 재생성 차이 없음. 언어별 문자열 지원과 레이시 공용 카테고리 검증 완료. 코스모 1024·SET_15는 별도 작업에서 반영할 항목으로 확인만 했음. 근거·범위는 [후속 대조](docs/patch_1203_content.md).
+
 - **일반 추천 학습 선별 합집합 U360(11/28, 기본 켬)**: 빠른 계산이 전 팀 «못 깸»일 때 «후보 전체 훑기»(풀 24명 조합 전수 1판)는 그대로 두고, 보유 전원 표본 학습(`cosmo_learned.js` 재사용)으로 고른 풀 밖 예측 상위 360팀을 실제 1판 돌려 함께 승격. 설정 `party_contents.json` `recommendation.learnedUnion`(value false 면 옛 경로와 완전히 같음), 구현 `recommend_learned.js`·`recommend_runtime.js`. 근거(실계정 1개·3곳): 회랑 2곳은 F 와 같은 1위, 작전 44-6 은 풀 밖 팀으로 +20~+45%, 브라우저 시간 1.05~1.29배·메모리 약 +11%(`docs/learned_reco_measure.md`). 제품 경로가 측정과 같은 팀·판 수를 고름(`tools/learned_reco_product_check.py`). 다른 계정 자료가 생기면 같은 도구로 재측정.
 
 - **탐색 세션·전투 캐시 공통 부품(11/28)**: `SearchExecutor.createSession`(다시 찾기 때 풀 유지, 엔진 버전 = `sim/manifest.json` ver 확인, 공용 풀 작업자 생성 직전 놀던 세션 회수)·`ScoreSearch.battleCache`(육성 전후 전투 입력이 완전히 같은 작업 재사용)를 길드 «오늘 편성 찾기»·코스모 3보스 찾기가 같이 씀. 결과 불변. 기록 `docs/cosmo_common.md`·`docs/safe_perf_1127.md`.
@@ -30,7 +32,7 @@
   - 측정(1계정·30112, 각 600판 독립 재평가): 옛 방식 대비 상위 20% 같음·평균 1.017배[1.012,1.022]·상한 도달 +5.83%p[4.50,7.17], 브라우저 20분(작업 PC). 근거 `docs/guild_time.md`. 부품·조립 `docs/score_search.md`. 클라 규칙 근거(인장·지원 하루 1회·재도전·장비 잠금·점수 합산) `docs/score_search.md`·HISTORY 11/26.
   - 남은 것: 코스모 찾기와의 같은 PC 시간 비교(사용자: 나중에 리팩터링 때), 일반 스테이지(1~6) 점수의 실제 게임 대조, 여러 계정 측정. 서버 쪽 규칙(EX·단계 반복 제한 없음 등)은 클라 근거까지만.
 - **Node 회귀 기준**: main 에서 통과하던 시험은 «시작 HEAD 에서도 실패»여도 회귀로 추적함(11/26 회귀 8건 사례, AGENTS.md).
-- **11/26 패치 반영 완료(빌드 26935738)**: 길드 현재 시즌 30112(카본펑크 칸, 7단계·50턴·BM_BOSS_KILL·난이도 그룹 2001, 지원 4011202 발동률 10000). 장비 3탭 21·22단계(새 적 8종, 소환 9300872→1021·9300882→1022). 신규 구원자·전투 코드 변경 없음. 적 1,270행의 `ImmuneInfoId` 는 클라 코드 미사용이라 미반영(클라가 읽기 시작하면 재검토). 근거 `docs/patch_1126.md`·`docs/guild_display_1126.md`, 기록 HISTORY 11/26.
+- **11/26 콘텐츠(빌드 26935738)**: 길드 시즌·장비 탐사 반영 경과는 `docs/patch_1126.md`·`docs/guild_display_1126.md`에 기록했음. 11/26 당시 미사용이던 `ImmuneInfoId`는 12/03부터 클라 간접 참조를 적용함. 현재 일반 적 면역 경로는 위 후속 대조를 참조함.
 - **보스·몬스터 모듈(로테이션 대비)**: 보스·몬스터 정의는 `data/boss_modules/`(내용 해시 이름), 시즌은 `$module` 참조만(`data/guild_seasons/`·`data/cosmo_seasons/`). 동작 선택은 `data/boss_catalog.json` 등록표(코스모 배치 등록은 `data/cosmo_catalog.json`) → `battlesim/starsavior/boss_registry.py`(칸·벨그라스 이름 분기 제거). 재등장 보스는 시즌 데이터만 추가(PORTING 모듈 절). 보관 시즌 30101~30112 전부를 현재 시즌으로 임시 지정해 코드 수정 없이 전 단계 실행 확인(11/26, 미지원 0). 30105·30110 4단계는 클라에 배치 없음(실행 불가 표시, 유저 화면엔 과거 시즌 안 나옴).
 - **길드 자료 버전**: `tools/guild_version.py` 가 계산 입력만 해시 — 설명 문구·출처·날짜를 바꿔도 길드 결과표가 무효화되지 않음. 코스모 시즌 선택과 길드 의존 분리(11/26 리뷰 BLOCKING 수정).
 - **길드 «선택 효과»(소멸·불멸·쇠락·허무) 숨김**: 표(`DIFFICULTY_ADD_POINT_GROUP` 2001)엔 있으나 게임 길드 화면에 없고 클라 길드 요청이 선택 목록을 비워 보냄. `data/guild_defaults.json` 의 `sets.ui:false` 로 숨김(데이터·엔진 보존, true 로 재개).

@@ -75,6 +75,8 @@ def main():
     run("synergy_tags.py", src)
     run(os.path.join("tools", "build_synergy_pairs.py"), src)
     if os.path.exists(os.path.join(ROOT, "rawdata", "foe.js")):
+        if os.environ.get('STARSAVIOR_STATIC'):
+            run(os.path.join('tools', 'build_foe_immunity.py'))
         run(os.path.join("tools", "build_foe.py"))
         run(os.path.join("tools", "build_gimmicks.py"), "--savior", src)
         run(os.path.join("tools", "pack_gimmicks.py"))

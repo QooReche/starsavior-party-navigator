@@ -9,7 +9,13 @@ from pathlib import Path
 
 def jsonc(path):
     """주석(//) 달린 표. 문자열 안의 // 는 건드리지 않는다."""
-    s = Path(path).read_text(encoding='utf-8-sig')
+    path = Path(path)
+    # Legacy consumers (including the separate Cosmo work) keep their old path.
+    # Prefer the current Korean export even when an old merged file remains.
+    if path.name == 'STRING_COMMON.json':
+        root = path.parent.parent if path.parent.name.lower() == 'hard' else path.parent
+        path = client_string_path(root) or path
+    s = path.read_text(encoding='utf-8-sig')
     out, i, n, ins = [], 0, len(s), False
     while i < n:
         c = s[i]
@@ -31,6 +37,31 @@ def jsonc(path):
         out.append(c)
         i += 1
     return json.loads(re.sub(r',(\s*[\]}])', r'\1', ''.join(out)))
+
+
+def client_string_path(tables, language='KOR'):
+    tables = Path(tables)
+    for folder in (tables, tables / 'hard'):
+        path = folder / ('STRING_COMMON_%s.json' % language)
+        if path.exists():
+            return path
+    return None
+
+
+def client_strings(tables):
+    """Raw Korean/English exports, including Keys aliases and legacy files."""
+    tables = Path(tables)
+    ko = client_string_path(tables) or tables / 'hard/STRING_COMMON.json'
+    out = {}
+    for row in jsonc(ko)['Data']:
+        for key in ([row['Key']] if row.get('Key') else row.get('Keys', [])):
+            out[key] = {'ko': row.get('Value'), 'en': row.get('Value_ENG')}
+    en = client_string_path(tables, 'ENG')
+    if en:
+        for row in jsonc(en)['Data']:
+            for key in ([row['Key']] if row.get('Key') else row.get('Keys', [])):
+                out.setdefault(key, {'ko': None})['en'] = row.get('Value')
+    return out
 
 
 def rows(path):

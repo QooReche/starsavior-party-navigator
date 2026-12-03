@@ -94,7 +94,7 @@ def client_strings(rows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--static')
-    ap.add_argument('--tables', type=Path, help='CLIENT_* 추출본(번역은 hard/STRING_COMMON.json)')
+    ap.add_argument('--tables', type=Path, help='CLIENT_* 추출본(STRING_COMMON_KOR 또는 옛 hard/STRING_COMMON)')
     ap.add_argument('--out', default=str(ROOT / 'data/buff_flags.json'))
     ap.add_argument('--only', nargs='+', choices=['force_hit', 'force_evade', 'unique_id'],
                     help='선택한 신규 표식만 갱신하고 기존 공개 이름/표식은 유지')
