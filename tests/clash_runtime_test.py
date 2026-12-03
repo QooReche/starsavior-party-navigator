@@ -64,7 +64,10 @@ class ClashLoaderTest(unittest.TestCase):
                 (root / 'data').mkdir()
                 (root / 'rawdata').mkdir()
                 # 콘텐츠 키만으로 제외하지 않고 실제 스테이지가 모두 있을 때 조각 aux를 제외함.
-                raw = dict(u=[], s=[], x=[], ak=[], g=[] if mode != 'databook' else copy.deepcopy(F.load_extra()['g']))
+                raw = dict(u=[], s=[], x=[], ak=[], g=[])
+                if mode == 'databook':
+                    # 스테이지가 참조하는 유닛·스킬·변형도 갖춘 유효한 데이터북.
+                    raw.update({k: copy.deepcopy(F.load_extra()[k]) for k in ('u', 's', 'x', 'ak', 'g')})
                 (root / 'rawdata/foe.js').write_text('window.__SSD.foe='+json.dumps(raw), encoding='utf8')
                 if mode != 'missing':
                     (root / 'data/foe_clash.json').write_text(json.dumps(F.load_extra()), encoding='utf8')

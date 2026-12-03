@@ -39,7 +39,8 @@ class KhanTest(unittest.TestCase):
             b,boss=battle(mode)
             ln=next(ln for ln in b.lines_of(boss) if ln.eff['kind']=='extra_cast')
             self.assertEqual(b.self_enforce_spec(boss,ln) is not None,mode=='client')
-            boss.d=FoeDef(load_foe(),55,9)
+            boss.d=FoeDef(load_foe(),58,9)  # 카본펑크 칸(옛 55); 카지노 픽서와 혼동하지 않음.
+            self.assertEqual(boss.d.name, '카본펑크 칸')
             self.assertIsNotNone(b.self_enforce_spec(boss,ln),'기존 변형의 legacy 규칙은 유지함')
         # 패치에서 확정 SE가 확률형으로 바뀌면 추출을 중단해야 함.
         raw={'s':[{'ef':['[스킬 사용 후] 자신에게 〈속도 증가〉 (2턴)']}]}

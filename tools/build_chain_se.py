@@ -181,9 +181,10 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--tables', required=True, type=Path, help='<workspace>/_builds/26752678/rebuild/T (CLIENT_ 접두)')
     ap.add_argument('--view', required=True, type=Path, help='tools/client_view.py 출력 폴더(같은 T에서 만든 것)')
+    ap.add_argument('--build', default='26752678', help='입력 클라 표의 빌드 번호(생성물 출처 기록)')
     args = ap.parse_args()
     foes, report = build_foes(args.view)
-    data = {'_note': 'PC 26752678. units/foes: (칸, 원문, {buff: 원형 BuffId, retarget: 처리 도중 사망 시 재선택}). '
+    data = {'_note': f'PC {args.build}. units/foes: (칸, 원문, {{buff: 원형 BuffId, retarget: 처리 도중 사망 시 재선택}}). '
                      'fixed: 엔진 고정 피해·응징 예약의 원형 BuffId. tools/build_chain_se.py',
             'units': build(args.tables), 'foes': foes, 'fixed': build_fixed(args.tables), 'report': report}
     (ROOT / 'data/chain_se.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')

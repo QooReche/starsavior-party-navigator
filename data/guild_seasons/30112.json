@@ -5,7 +5,7 @@
  "dependencies": {
   "rawdata/databook_main.json": "json:84fefe4b2ffa9ff9bacfd4633db3271fc75144be80d1b7df13f74b6a8f089834",
   "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
-  "data/foe_spawn.json": "json:6e8af3c21444190be5b7b2bec1fd37f39b4fb478bdd33edc304182f1a8c162a1",
+  "data/foe_spawn.json": "json:e4f61e7a9641c2e8c777b66fd791217393304e9917be72cc5669fab72a35cc5a",
   "rawdata/guide_app-core.js": "100887b54d0e1a5ab43ccbefba0c4c51f03b7179885a65617a557b061c362f70",
   "data/synergy_tags.json": "json:742dd5fd91f175b792d8badc742979cd9b5de516ea1fd94b6b9d118b1499041d",
   "data/myinfo_combat.json": "json:684d9d55d1ef9f1eb3b5fdfd1c8c68dc07c909b237381765188bf8ab45812fc3",
@@ -13,10 +13,10 @@
   "data/foe_auto.json": "json:9e09efdc7636ef9d9d5f1b66a680fddd6d246c7576c9e280a1f23bf615351754",
   "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
-  "data/battle_end.json": "json:04aad26e2fec729b791be44cfac8612572625b2f95d31dc9fe7a96575ee42ca4",
+  "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
   "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
   "data/hit_stats.json": "json:78ab3a59165313cd11cb85636784d3ca95cd3faf53addfeab8612708d27badaf",
-  "data/chain_se.json": "json:fd274b296067a60dad51ec07bf9e66309fb20a1f657976b9b6de76877ee86e59",
+  "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
   "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
   "data/buff_count.json": "json:5a44dda21322fdcbaa290b40f5003cfd300202e1fb8d562f4cfac265dba70d71",
   "data/buff_step.json": "json:3165ad27c42e74adb2643ffc184fc32b86c35ef477a024fa1504690f171d2ada",
@@ -25,12 +25,12 @@
   "data/buff_global_turn.json": "json:75372f8eb3dc1cb29bbdd8325ef4d1c93318118c155cebf795d774ebfe152d06",
   "data/foe_react.json": "json:293928e5e589dbff164ce41b4b53957960929ef899cb85a078e74955fed7b0f2",
   "data/foe_client.json": "json:7e5321a5e37e7941912bdbfb97f7f0783e895a37c9dfab4c79a14e91e2819be2",
-  "data/foe_summon.json": "json:2899c7a4b495d869cb53a0ecc8cab521e1143212b09fdc208450e8594adda5be",
+  "data/foe_summon.json": "json:745f8243fdfe878cbfea61b70b633257ffe688d6265c6b2efc1d6d171b5b5271",
   "data/foe_clash.json": "json:577d552072973ebdda15b32d68303802e7b895503cbf6c12e446786f1817dbac",
   "data/buff_dead_keep.json": "json:b71f9fc86e9ad8313898c50f7987b42cfe982f59dbd47ef75099784da1e70fa1",
   "data/buff_flags.json": "json:231523c298390f95b43a7007721836ec111ee2f82771ae2c8201259bb3a7a248",
   "data/foe_cosmo_extra.json": "json:d1cb14d8ef7eb1df8732d15b37a3c124923e6e5512c3bc200334b2e10eefc495",
-  "data/foe_equip.json": "json:f1c7df512fb6ff5724599ff022a88386a55e41f2592b2fbaf7c3fc0def433b4b",
+  "data/foe_equip.json": "json:1de917f93c62b315d800381f28efd1e797c655606c678661bd4f7f8aaeb7c5bf",
   "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
  },
  "provenance": {
@@ -2676,5 +2676,5 @@
    "client"
   ]
  },
- "dataVersion": "86937a5cd6f95df9ab4b911be6f1026978ff91c1a97c298e982844474e9e116c"
+ "dataVersion": "0f0395541450018fec1a35457d8d95a1c3b7ad65a4aad802509514bf95d0e705"
 }

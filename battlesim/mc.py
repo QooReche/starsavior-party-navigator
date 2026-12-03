@@ -3039,7 +3039,9 @@ class Battle:
             guard = getattr(ctx, 'shared_guard', None)
             if guard is v or guard is not None and (guard.dead or guard.hp <= 0):
                 guard = None
-            share = guard.mods()['guard'] if guard is not None else 0.0
+            # 27103103 NKM:18392 reads the selected guardian's current stat,
+            # including DAMAGE_START modifiers, without selecting a new unit.
+            share = guard.mods()['guard'] + hctx.local[guard]['guard'] if guard is not None else 0.0
         if (v.invincible() or v.on('스킬 피해 무효')):
             if guard is not None:
                 self.rule_hits['guard_skip_immune'] += 1

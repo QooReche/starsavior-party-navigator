@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,7 +56,9 @@ def generate(tb, battles, tabs, script, auto, raw, *, all_stages=False):
     out = dict(_note='PC 클라 장비 던전 추가 조각. 데이터북의 같은 탭·단계를 우선함. tools/build_foe_equip.py로 재생성.',
                u=[], s=[], x=[], ak=[], g=[], aux={k: {} for k in ('spawn', 'slots', 'deck', 'summon_groups', 'summon_stages')},
                boss_kill=[])
-    existing = {(t['t'], s['n']) for g in raw['g'] if g['k'] == 'equip' for t in g['tabs'] for s in t['s']}
+    # 데이터북 XXⅠ/XXⅡ와 클라 XXI/XXII는 같은 단계. 기존 표시 이름을 유지함.
+    existing = {(t['t'], unicodedata.normalize('NFKC', s['n'])): s['n']
+                for g in raw['g'] if g['k'] == 'equip' for t in g['tabs'] for s in t['s']}
     conv = SeConverter(tb)
     sb = SkillBuilder(tb, conv, db_shapes(raw), False)
     bnames = {k: tb.buff_name(k) for k in tb.buff}
@@ -190,8 +193,10 @@ def generate(tb, battles, tabs, script, auto, raw, *, all_stages=False):
             raise ValueError('장비 전투 필드 미지원: ' + str(sorted(set(r) - BATTLE_FIELDS)))
         tab = ko(tab_rows[r['BattleTabId']]['BattleTabName'])
         name = ko(r['BattleName'])
-        if not all_stages and (tab, name) in existing:
+        previous = existing.get((tab, unicodedata.normalize('NFKC', name)))
+        if not all_stages and previous is not None:
             continue
+        name = previous or name
         if r['BattleMode'] not in ('BM_BOSS_KILL', 'BM_ALL_KILL'):
             raise ValueError('승리 조건 미지원: ' + r['BattleMode'])
         bs = script(r['BattleTempletFileName'])

@@ -48,12 +48,21 @@ def test_forced_passes_client():
 def test_bellwether_force_data():
     units = json.loads((ROOT / 'data' / 'foe_auto.json').read_text(encoding='utf-8'))['units']
     forced = {k: v['force'] for k, v in units.items() if v.get('force')}
-    assert len(forced) == 5 and all(v == ['502:2'] for v in forced.values()), forced
+    # 502→511은 같은 솟구치는 환영. 새 코스모 밤의 절망은 별도 강제 기절 SE.
+    assert {k: v for k, v in forced.items() if v == ['511:2']} == {
+        k: ['511:2'] for k in ('foe:788:170', 'foe:1189:318', 'foe:1566:302', 'foe:1566:305', 'foe:1566:310')}, forced
+    assert {k: v for k, v in forced.items() if v != ['511:2']} == {
+        k: ['686:2'] for k in ('foe:1779', 'foe:1780', 'foe:1781')}, forced
     raw = F.load_foe()
-    assert '〈착란 체크용 버프〉' in raw['s'][502]['ef'][2]
-    ui = int(next(iter(forced)).split(':')[1])
-    d = F.FoeDef(raw, ui, int(next(iter(forced)).split(':')[2]))
-    assert ('특수기', raw['s'][502]['ef'][2]) in d.force_lines
+    assert raw['s'][511]['n'] == '솟구치는 환영'
+    assert '〈착란 체크용 버프〉' in raw['s'][511]['ef'][2]
+    assert raw['s'][686]['n'] == '학살의 달밤'
+    assert '〈기절〉' in raw['s'][686]['ef'][2]
+    for key, links in forced.items():
+        ids = list(map(int, key.split(':')[1:]))
+        d = F.FoeDef(raw, ids[0], ids[1] if len(ids) > 1 else None)
+        si, li = map(int, links[0].split(':'))
+        assert (raw['s'][si]['sl'], raw['s'][si]['ef'][li]) in d.force_lines
 
 
 

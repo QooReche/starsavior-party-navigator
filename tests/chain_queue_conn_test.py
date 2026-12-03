@@ -20,7 +20,8 @@ from battlesim.starsavior import chain_se   # noqa: E402
 from battlesim.starsavior import cosmo_raid as C   # noqa: E402
 from battlesim.starsavior.parser import Line   # noqa: E402
 
-FOE_KEY, FOE_SLOT = 'foe:106:0', '기본기'
+# 같은 레타르기아의 마술사: rawdata 갱신으로 106→109, 스킬 179→186.
+FOE_KEY, FOE_SLOT = 'foe:109:0', '기본기'
 FOE_RAW = '[스킬 사용 후] 스킬 대상에게 연쇄 피해 = 자신 공격력×50% (×1.85, 방어력 적용)'
 
 
@@ -66,6 +67,27 @@ class ChainQueueTest(unittest.TestCase):
         self.assertGreater(a.taken, 0)
         self.assertEqual(b.rule_hits['chain_timing_applied'], 1)
         self.assertFalse(b._chain_damage or b._add_order)
+
+    def test_target_hp_chain_is_queued_then_applied(self):
+        # 27103103 SE_TEMPLET_SKILL_2:8872,8912 / BUFF_TEMPLET:40522.
+        # target_hp 파서 도입 뒤 맵 재생성이 빠지면 즉시 피해로 떨어졌음.
+        from battlesim.starsavior.foe import FoeDef, load_foe
+        definition = FoeDef(load_foe(), 1093, 4)
+        self.assertEqual(definition.name, '공허초월자')
+        ln = next(x for x in definition.lines if x.slot == '기본기' and x.eff['kind'] == 'chain')
+        self.assertEqual((ln.eff['stat'], ln.eff['coef']), ('target_hp', .03))
+        for hp, damage in ((100000, 5550), (200000, 11100)):
+            with self.subTest(hp=hp):
+                b, target, owner, _, ctx = self.setup_foe()
+                owner.key = owner.d.key = definition.key
+                target.hp = target.maxhp = hp
+                b.run_line(owner, ln, ctx)
+                self.assertEqual(target.taken, 0)
+                self.assertEqual([r[0] for r in b._chain_damage], [300424])
+                b.flush_add_damage()
+                self.assertEqual(target.taken, damage)
+                self.assertEqual(b.rule_hits['chain_timing_applied'], 1)
+                self.assertFalse(b._chain_damage or b._add_order)
 
     def test_one_queue_orders_fixed_and_chain_groups(self):
         b = battle([unit('a')], [unit('boss', hp=10**6), unit('two', hp=10**6)])
@@ -217,6 +239,7 @@ def mutations():
         (Battle, 'flush_add_damage', 'amount = self._chain_amount(owner, target, val, coef, None, owner.mods(), true)', 'pass',
          'test_retarget_recomputes_with_new_target'),
         (Battle, 'chain', "foe=True", 'foe=False', 'test_foe_chain_is_queued_then_applied'),
+        (Battle, 'chain', "foe=True", 'foe=False', 'test_target_hp_chain_is_queued_then_applied'),
         (Battle, '_add_entries', "out.append((kind, e, chain_se.fixed('belgras_hyper'), e[0]))",
          "out.append((kind, e, 99999, e[0]))", 'test_cosmo_fixed_damage_joins_queue'),
         (C.Controller, 'skill_start', 'self.b.queue_punish(', 'None and self.b.queue_punish(', 'test_cosmo_punish_uses_shared_queue'),

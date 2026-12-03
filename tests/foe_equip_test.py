@@ -38,6 +38,9 @@ class EquipTest(unittest.TestCase):
         for name, rows in cls.fixture['scripts'].items():
             write_json(cls.static / 'tables/BattleScript' / name.replace('.txt', '.json'), {'Data': rows})
         cls.raw = B.databook()
+        # 1~20단계만 있는 옛 데이터북에 21·22단계를 추가하는 합성 회귀 입력.
+        for tab in next(g for g in cls.raw['g'] if g['k'] == 'equip')['tabs']:
+            tab['s'] = tab['s'][:20]
         cls.frag = B.build(cls.static, cls.raw)
         write_json(cls.root / 'data/foe_equip.json', cls.frag)
         for name in ('foe_clash', 'foe_cosmo_extra'):
@@ -238,6 +241,17 @@ process.stdout.write(JSON.stringify(result));
             self.assertEqual(len(tab['s']), 22)
             self.assertEqual([s['n'] for s in tab['s'][-2:]], [title + ' XXI', title + ' XXII'])
 
+    def test_roman_alias_does_not_add_duplicate(self):
+        merged = copy.deepcopy(self.raw)
+        self.assertTrue(foe.merge_extra(merged, self.frag))
+        for tab in next(g for g in merged['g'] if g['k'] == 'equip')['tabs']:
+            tab['s'][-2]['n'] = tab['t'] + ' XXⅠ'
+            tab['s'][-1]['n'] = tab['t'] + ' XXⅡ'
+        self.assertEqual(B.build(self.static, merged)['g'], [])
+        all_stages = B.build(self.static, merged, all_stages=True)
+        for tab in all_stages['g'][0]['tabs']:
+            self.assertEqual([s['n'] for s in tab['s'][-2:]], [tab['t'] + ' XXⅠ', tab['t'] + ' XXⅡ'])
+
 
 @unittest.skipIf(static_path_or_none(ROOT) is None, '비공개 클라 표 없음')
 class EquipClientTest(unittest.TestCase):
@@ -264,16 +278,31 @@ class EquipClientTest(unittest.TestCase):
                 self.assertTrue(all(w['MapPosType'] == script['Waves'][0]['MapPosType']
                                     for w in fixture['scripts'][row['BattleTempletFileName']]['Waves']))
 
-    def test_existing_twenty_stages_match_client(self):
+    def test_existing_twenty_two_stages_match_client(self):
         from tools.compare_foe_equip import compare
         raw = B.databook()
         frag = B.build(static_path_or_none(ROOT), raw, all_stages=True)
         result = compare(raw, frag)
-        self.assertEqual(result['stages'], 60)
-        self.assertEqual(result['units'], 100)
-        self.assertEqual(result['summons'], 40)
+        self.assertEqual(result['stages'], 66)
+        self.assertEqual(result['units'], 110)
+        self.assertEqual(result['summons'], 44)
         self.assertGreater(result['lines'], 900)
-        self.assertEqual(result['differences'], {}, result['examples'])
+        # 27103103 SKILL_CONDITION_TEMPLET:3430 등의 SelfBuffStrId에
+        # BI_NIGHT_DESPAIR_BLACK_BOSS_COSMO_3(공허의 장막)가 추가됐음.
+        # 장비 적은 이 보호막을 부여하지 않음. 이 한정된 표 변경 외 차이는 거부함.
+        self.assertEqual(result['differences'], {'unit.lines': 22})
+        old = '보호막, 보호막(해제불가), 공허 방패(해제불가), 저항 장막(해제불가), 파프닐의 강림(해제불가)'
+        new = old + ', 공허의 장막(해제불가)'
+        changed = 0
+        for skill in frag['s']:
+            for i, line in enumerate(skill.get('ef', [])):
+                self.assertNotIn('〈공허의 장막(해제불가)〉', line)
+                if '[자신이 보유: ' + new + ']' in line:
+                    skill['ef'][i] = line.replace('[자신이 보유: ' + new + ']', '[자신이 보유: ' + old + ']')
+                    changed += 1
+        self.assertEqual(changed, 13)  # 일반/강화 스킬의 13줄, 모티베이터 22단계에서 쓰임.
+        checked = compare(raw, frag)
+        self.assertEqual(checked['differences'], {}, checked['examples'])
 
 
 class Equip1126Test(unittest.TestCase):
@@ -283,10 +312,12 @@ class Equip1126Test(unittest.TestCase):
         sys.path.insert(0, str(ROOT / 'tests'))
         from simkit import unit
         frag = json.loads((ROOT / 'data/foe_equip.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(frag['u']), 8)
-        self.assertEqual(len(frag['s']), 22)
-        for tab in frag['g'][0]['tabs']:
-            for n, st in zip((21, 22), tab['s']):
+        self.assertEqual(frag['g'], [])  # 데이터북에 추가된 21·22단계를 중복 보충하지 않음.
+        tabs = next(g for g in foe.load_foe()['g'] if g['k'] == 'equip')['tabs']
+        self.assertEqual(len(tabs), 3)
+        for tab in tabs:
+            self.assertEqual(len(tab['s']), 22)
+            for n, st in zip((21, 22), tab['s'][-2:]):
                 with self.subTest(tab=tab['t'], stage=n):
                     self.assertEqual((st['lv'], st['bp']),
                                      (3549, 552545) if n == 21 else (3777, 587885))

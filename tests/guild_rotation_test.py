@@ -48,7 +48,7 @@ class GuildRotationTest(unittest.TestCase):
         for sid in range(30101,30113):
             g=load(sid)
             self.assertEqual(g['season']['id'],sid)
-            self.assertEqual(g['provenance']['build'],'26935738')
+            self.assertEqual(g['provenance']['build'],'27103103')
             self.assertEqual(gd.validate(g),[])
             self.assertIn('dataVersion',gd.page_payload(g))
         self.assertEqual(load()['season']['id'],30112)
