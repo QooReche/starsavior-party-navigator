@@ -1,6 +1,6 @@
 # 인수인계
 
-갱신 2026-11-27(일반 추천 학습 선별 측정). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
+갱신 2026-12-03(12/03 게임 패치 반영 — 빌드 27103103). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
 
 ## 다시 꺼낼 때 (11/24 마무리 — 신규 구원자·잠재력·콘텐츠·보스 패치 대응)
 
@@ -16,7 +16,11 @@
 
 ## 현재 상태
 
-- **12/03 기존 콘텐츠 후속(27103103)**: 일반 적 면역은 클라 ImmuneInfo→ImmuneGroup 대조 보정표 `data/foe_immunity.json`을 화면·엔진에서 함께 사용함. 자동 표 재생성 차이 없음. 언어별 문자열 지원과 레이시 공용 카테고리 검증 완료. 코스모 1024·SET_15는 별도 작업에서 반영할 항목으로 확인만 했음. 근거·범위는 [후속 대조](docs/patch_1203_content.md).
+- **12/03 패치(빌드 27103103)**: static-data `decompiled/`·표 27103103 으로 갱신(언어별 문자열 `hard/STRING_*_KOR` 등). 반영 범위·근거는 [패치 반영](docs/patch_1203.md)·[기존 콘텐츠 후속 대조](docs/patch_1203_content.md)·HISTORY 2026-12-03.
+  - 코스모 기본 시즌 = 1024(데모라이기스 : 알파·밤의 절망·카넬리아). 보스마다 단계 행 수가 가변(`steps[]` 의 `step`=표 Step, `stage`=전투 스크립트 번호, `difficultyGroup`), 1024 는 Step 1 하나·난이도 그룹 배율·별의 도전 EX 해금 필요(화면 «EX 해금 가정»). 세 보스 모두 클라 표 직행 `client` 어댑터(`battlesim/starsavior/client_members.py`, 스위치 `client_se_27103103`), 밤의 절망 SE 35개 구현. 보관 시즌 1022·1023 은 legacy 결과 그대로. 상세 `docs/cosmo_raid.md`.
+  - 신규 구원자 «버터플라이 드림 : 레이시»(1064, 키 `lacy-sun-assassin`) = 클라 표 직행 빌더 `tools/build_savior_client.py`. 기존 레이시(`lacy`, 1049)와 키·unit id·부제로 구분, 전용 아르카나·고유 잠재력은 클라가 카테고리 1049 기준이라 습득 잠재력 11064 는 두 레이시 모두에 적용. 가이드 DB 미등록 → 추천 세팅만 «DB 미반영».
+  - 엔진: 광역 공격 수호 분배(`guard_1203`), 적 면역 클라 ImmuneInfo 간접 참조(`data/foe_immunity.json`, 회랑 공허절멸자).
+  - 미공개 1065 카넬리아(나이트 폴 이브, 배너 없음)는 넣지 않았음 — 별도 브랜치에서 미리 만들고 픽업 배너 확인 전엔 main 에 넣지 않음.
 
 - **일반 추천 학습 선별 합집합 U360(11/28, 기본 켬)**: 빠른 계산이 전 팀 «못 깸»일 때 «후보 전체 훑기»(풀 24명 조합 전수 1판)는 그대로 두고, 보유 전원 표본 학습(`cosmo_learned.js` 재사용)으로 고른 풀 밖 예측 상위 360팀을 실제 1판 돌려 함께 승격. 설정 `party_contents.json` `recommendation.learnedUnion`(value false 면 옛 경로와 완전히 같음), 구현 `recommend_learned.js`·`recommend_runtime.js`. 근거(실계정 1개·3곳): 회랑 2곳은 F 와 같은 1위, 작전 44-6 은 풀 밖 팀으로 +20~+45%, 브라우저 시간 1.05~1.29배·메모리 약 +11%(`docs/learned_reco_measure.md`). 제품 경로가 측정과 같은 팀·판 수를 고름(`tools/learned_reco_product_check.py`). 다른 계정 자료가 생기면 같은 도구로 재측정.
 
