@@ -1,4 +1,37 @@
-# 코스모 게이트(RANKING_RAID) 시즌 시뮬 — 1단계(데이터+엔진)
+# 코스모 게이트(RANKING_RAID) 시즌 시뮬
+
+## 시즌 1024 — PC 27103103 (2026-12-03)
+
+정본은 `data/cosmo_seasons/1024.json`, 현재 사본은 `data/cosmo_raid.json`임. 데모라이기스 : 알파·카넬리아는 계산 가능, 밤의 절망은 `sim=false`로 차단했음. 두 보스의 직접 편성 계산은 가능하며 3보스 탐색은 지원 완료 전 열리지 않음. 1022·1023 보관 JSON과 기존 모듈은 재작성하지 않았음.
+
+- 세 그룹 모두 API `step=1` 한 행이며 배치/데이터북 `stage=3`임. `steps`는 가변 목록이고 `step`, `stage`, `battleId`, `difficultyGroup`을 보관함. 위치로 찾지 않으며 없는 step은 오류임. 기본은 `defaultStep`, 옛 자료는 마지막 행의 step임. 옛 행의 stage만 읽을 때 step으로 보완함.
+- 난이도 배율·달성 점수는 해당 행에 difficultyGroup이 있고 유효한 비제로 레벨일 때 적용함. 1022·1023의 Step 1·2 결과는 그대로임. 보스당 난이도 그룹 하나를 검증하고 첫 레벨에만 있는 `IsStarChallengeLock`을 그룹 전체에서 합쳐 `requiresStarChallengeUnlock`으로 보관함. 화면은 «EX 해금 가정» 칩을 표시하고 받은 레벨을 그대로 계산함.
+- 데모라이기스 : 알파·카넬리아는 실제 UnitStrId가 가리키는 스킬 목록·설명·계수·대상·쿨·강인도 피해와 보스 여부·게임 슬롯·시작 쿨을 데이터북 3단계와 대조했음. `steps[].clientEvidence`에 유닛·스킬·근거 줄을 남김. step/stage 연결이 불일치하면 client 추출로 전환하고 미해석 효과가 있으면 차단함.
+- 공지 기준 플레이 기간은 12/03 점검 종료 후~12/10 04:00, 결산 종료는 12/17 04:00임. 시작 14:00은 예정 시각이며 실제 점검 종료는 미확인임(`season.src=notice`, `startNote`).
+- API·검색·직접 편성은 데이터의 기본 step을 사용함. 기존 `cd`는 해당 시즌 기본 step으로 복원하며 시즌이 다르면 기존 차단을 유지함. 검색 세션은 자료·엔진 버전·step·level, 전투 캐시는 실제 요청 옵션을 포함함. `csSig`에도 시즌·자료 버전·기본 step을 넣었음. 장기 Python 프로세스에서 같은 파일을 교체하면 `api.clear_engine_caches()`가 필요함.
+
+### 밤의 절망: client 어댑터와 미지원 대조
+
+`tools/client_members.py`의 member/definition과 `battlesim/starsavior/client_members.py`의 유닛 생성을 길드와 공용화했음. 코스모 `client`는 길드 설정·컨트롤러를 붙이지 않음. IsBoss로 보스를 구별함: 좌 그림자 슬롯 0 → 보스 슬롯 2 → 우 그림자 슬롯 4. 지원된 부분의 가공 정의는 monster 모듈에 보관하지만 현재 정의로 전투를 실행하지 않음.
+
+변환기가 거절한 SE 35개의 ID·사유·표 줄은 시즌 `unsupported`에 있음. 기존 엔진과의 대조는 다음과 같으며 연결 완료나 동등성을 주장하지 않음.
+
+| 항목 | 기존 기능과 남은 연결 |
+|---|---|
+| 전투/웨이브 시작 | battle_start/wave_start는 있으나 NSEAT_WAVE_START 변환과 시작 버프 연결 미완료 |
+| 아군 행동 후·피격 직전/후 | ally_post/prehit_ally/hit_ally는 있으나 IncludeSelf·ExistAllySpecificBuff·브레이크 조건과 횟수 대조 미완료 |
+| IsBoss·IsNotSuperArmorBreak | build_foe_auto와 엔진 필터는 지원함. SE 변환기의 대상 문구·실행 메타 연결 미완료 |
+| 대상 최대 HP 보호막·방어 관통 | 공용 보호막·시전 로컬 pen은 있으나 스탯 출처와 지속 0 수명 연결 미완료 |
+| HP 비례 고정 연쇄 피해 | chain의 target_hp·ADT_STAT_TRUE는 있음. 같은 편 대상은 chain_se 명세가 필요하며 새 유닛의 큐/타깃 명세 연결·횟수 검증 미완료 |
+| 광역 피해 감소 | 해당 버프 스탯의 변환기 어휘 연결 미완료 |
+
+**«그림자 격파» 조건 정정:** `CLIENT_SE_TEMPLET_SKILL_2.json:37046`·`:37149`의 조건 5007은 `SKILL_CONDITION_TEMPLET`의 `MyEffectiveHit.TargetSuperArmorBreak=true`임. 사망이 아니라 강인도 브레이크 상태에서 피격 조건이며 같은 편 IsBoss 대상의 최대 HP 3% 고정 피해를 선언함(`AddTrueDamageByStat`, `NSETT_TARGET`, `NST_HP`, `AddDamageRate=300`). 보스 자신의 대응 줄은 `:37574`의 자기 HP 3%임. 브레이크 발생 타격과 이후 브레이크 중 피격의 구별·다중 타격 횟수는 실행 시점 대조가 더 필요함. 사망 시험으로 대체하지 않았음.
+
+AllyEffectiveDie 일괄 처리는 NKM:16487–16524·11209–11225에서 확인했음. 밤의 절망 세 유닛의 연결 조건에는 AllyEffectiveDie가 없으므로 새 사망 규칙은 추가하지 않았음. 스폰 면역 효과는 NKM:1959·3117–3127이며, 세 유닛의 ImmuneInfoId 1001은 ImmuneGroupId 1001만 참조하고 `CLIENT_IMMUNE_EFFECT_GROUP_TEMPLET`은 비어 있음. 기존 면역 그룹 연결만 새 ImmuneInfo 경유로 읽었음.
+
+시험 `cosmo1024_test.py/js`: 실제 Step 1 배율·진행도>0, 없는 step 거절, Python/JS 0·.5·1/사사오입, 공유·요청, 세 슬롯·보스 선택, 차단 사유를 검사함. 배율 제거·점수 레벨 제거·직접 요청 Step 3 복원·클라 배치 슬롯/스킬 계수 변이를 검출했음. **밤의 절망 실제 진행도·브레이크 반응 횟수·보스 처치 종료는 미검증**임. 배치/컨트롤러 선택 시험을 전투 검증으로 세지 않음. 미지원 관문은 실행 차단과 SE 35개를 기록하고 전투 표본에서 제외된 보스를 별도 보고함.
+
+아래는 1022부터 이어진 구현·근사 기록임. 시즌별 값은 해당 보관 파일이 정본임.
 
 시즌 1022(표 빌드 26429597): 벨그라스·티리아·카넬리아, 각 Step 1~3, 단일 웨이브·제한 50턴(전역 행동 수, CountEnemyTurnOnly=false), 전투 모드 BM_BOSS_KILL.
 Step 3 에서만 난이도 레벨 1~18(레벨 3·6·9·12·15·18 에서 챌린지 효과가 하나씩 해금·누적).

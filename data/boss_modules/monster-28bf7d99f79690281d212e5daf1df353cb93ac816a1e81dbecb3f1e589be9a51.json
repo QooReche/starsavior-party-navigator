@@ -1,0 +1,214 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     7
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "절망의 그림자",
+    "r": "스트라이커",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "공허",
+    "sk": [
+     0,
+     1,
+     2
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ]
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "쇄성",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 0,
+    "ab": 1,
+    "d1": "절망의 그림자가 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 1턴 간 [공격력 감소]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "공격력 감소",
+      "k": "약화",
+      "d": "공격력이 30% 감소합니다.",
+      "x": "공격력% -30% / 1턴"
+     }
+    ],
+    "dm": "공격력×220%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "영겁의 서막",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 자신에게 [끝을 잃은 밤(해제불가)]을 발생시킵니다.",
+    "ef": [],
+    "gl": []
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "역류하는 절망",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "자신의 강인도 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 1턴 간 [종말의 유예]를 발생시킵니다. 밤의 절망에게 [일그러진 위상(해제불가)]을 발생시키고 밤의 절망의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈종말의 유예〉 (1턴 / 피해 증가 -50%)"
+    ],
+    "gl": [
+     {
+      "n": "종말의 유예",
+      "k": "약화",
+      "d": "주는 피해량이 50% 감소합니다.",
+      "x": "피해 증가 -50% / 1턴"
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ]
+  ],
+  "unmodeled": [
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK",
+    "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK_02",
+    "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1",
+    "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1_01",
+    "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_01",
+    "reason": "보호막 크기 형식",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_03",
+    "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_04",
+    "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+    "kind": "변환 불가"
+   }
+  ]
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "절망의 그림자",
+ "role": "스트라이커",
+ "element": "혼돈"
+}

@@ -1,29 +1,30 @@
 {
  "_note": "코스모 게이트(RANKING_RAID) 시즌 자료. 시즌이 바뀌면 tools/build_cosmo_raid.py 로 이 파일을 다시 만든다(절차: docs/PORTING.md 「코스모 게이트 시즌 갱신」). 값은 게임 표에서 뽑은 것(src=client), 해석·합산식은 conf=추정.",
- "asOf": "2026-11-06",
- "gameBuild": "26752678",
+ "asOf": "2026-12-03",
+ "gameBuild": "27103103",
  "sources": {
   "client": {
-   "name": "게임 클라이언트 표(빌드 26752678): RANKING_RAID 전투·시즌·난이도·전투효과·버프·유닛·스킬 표",
+   "name": "게임 클라이언트 표(빌드 27103103): RANKING_RAID 전투·시즌·난이도·전투효과·버프·유닛·스킬 표",
    "url": ""
   }
  },
  "season": {
-  "id": 1023,
-  "playableInterval": "DATE_RANKING_RAID_SEASON_23",
-  "rewardInterval": "DATE_RANKING_RAID_REWARD_SEASON_23",
+  "id": 1024,
+  "playableInterval": "DATE_RANKING_RAID_SEASON_24",
+  "rewardInterval": "DATE_RANKING_RAID_REWARD_SEASON_24",
   "contentsTag": "MAIN_OPEN",
   "bossOrder": [
-   "mogulus",
-   "baskerville",
-   "disparity"
+   "demoraigis_alpha",
+   "night_despair",
+   "carnelia"
   ],
-  "start": "2026-11-19T12:00:00+09:00",
-  "end": "2026-11-26T04:00:00+09:00",
-  "settleEnd": "2026-12-03T04:00:00+09:00",
+  "start": "2026-12-03T14:00:00+09:00",
+  "end": "2026-12-10T04:00:00+09:00",
+  "settleEnd": "2026-12-17T04:00:00+09:00",
   "src": [
-   "notice arca 189523458(점검 종료 12:00)"
-  ]
+   "notice"
+  ],
+  "startNote": "점검 종료 후 시작. 14:00은 공지 예정 시각이며 실제 종료 시각 미확인."
  },
  "fixed": {
   "unitLevel": 200,
@@ -33,97 +34,34 @@
  },
  "bosses": [
   {
-   "key": "mogulus",
-   "name": "불사왕 모굴루스",
-   "element": "혼돈",
-   "role": "스트라이커",
-   "title": "공허체",
-   "attackKind": "참격",
-   "unitId": 110023,
-   "immuneGroup": 1001,
+   "key": "demoraigis_alpha",
+   "name": "데모라이기스 : 알파",
    "sim": true,
    "simNote": null,
-   "raidGroupId": 10558,
-   "map": "MAP_BATTLE_ANCIENT_SITE_RAID_DAY",
-   "difficultyGroupId": 1011,
+   "raidGroupId": 10561,
+   "element": "혼돈",
+   "role": "디펜더",
+   "title": "공허체",
+   "attackKind": "공허",
+   "unitId": 110003,
+   "immuneGroup": 1001,
+   "map": "MAP_BATTLE_STELLAR_ARCHIVE_2_TYPE_A",
+   "difficultyGroupId": 1004,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
    "steps": [
     {
      "step": 1,
-     "battleId": 1055801,
-     "unit": "NKM_UNIT_MON_MOGULUS_CROWN_BLACK_BOSS_COSMO_01",
-     "turnLimit": 50,
-     "battlePower": 33450,
-     "base": 0,
-     "maxDamage": 100000,
-     "remainTurn": 1000,
-     "survivor": 2000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 56000,
-      "atk": 2060,
-      "def": 700,
-      "spd": 140,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 12000,
-      "er": 2000,
-      "der": 0
-     }
-    },
-    {
-     "step": 2,
-     "battleId": 1055802,
-     "unit": "NKM_UNIT_MON_MOGULUS_CROWN_BLACK_BOSS_COSMO_02",
-     "turnLimit": 50,
-     "battlePower": 48950,
-     "base": 158000,
-     "maxDamage": 250000,
-     "remainTurn": 2500,
-     "survivor": 5000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 84000,
-      "atk": 2940,
-      "def": 1400,
-      "spd": 160,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 14000,
-      "er": 4000,
-      "der": 0
-     }
-    },
-    {
-     "step": 3,
-     "battleId": 1055803,
-     "unit": "NKM_UNIT_MON_MOGULUS_CROWN_BLACK_BOSS_COSMO_03",
+     "stage": 3,
+     "battleId": 1056101,
+     "unit": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03",
      "turnLimit": 50,
      "battlePower": 64450,
-     "base": 553000,
-     "maxDamage": 2500000,
+     "base": 0,
+     "maxDamage": 3053000,
      "remainTurn": 2500,
      "survivor": 50000,
-     "difficultyGroup": 1011,
+     "difficultyGroup": 1004,
      "fixLevel": 200,
      "fixRes": 10,
      "statScale": 10000,
@@ -135,16 +73,31 @@
      "bossHyper": false,
      "stats": {
       "hp": 1000000,
-      "atk": 5255,
+      "atk": 3820,
       "def": 3000,
-      "spd": 180,
+      "spd": 150,
       "sa": 15,
       "cr": 1500,
       "cd": 3000,
       "eh": 16000,
       "er": 6000,
       "der": 0
-     }
+     },
+     "clientEvidence": [
+      {
+       "unit": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03",
+       "skills": [
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_ATTACK",
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL",
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_HYPER",
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE1",
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE2",
+        "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE3"
+       ],
+       "slot": 2,
+       "source": "CLIENT_UNIT_TEMPLET_BASE2.json:112037"
+      }
+     ]
     }
    ],
    "levels": [
@@ -179,7 +132,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011
+      940001
      ],
      "unlock": true
     },
@@ -192,7 +145,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011
+      940001
      ],
      "unlock": false
     },
@@ -205,7 +158,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011
+      940001
      ],
      "unlock": false
     },
@@ -218,8 +171,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011,
-      940231
+      940001,
+      940011
      ],
      "unlock": true
     },
@@ -232,8 +185,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011,
-      940231
+      940001,
+      940011
      ],
      "unlock": false
     },
@@ -246,8 +199,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940011,
-      940231
+      940001,
+      940011
      ],
      "unlock": false
     },
@@ -260,8 +213,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021
      ],
      "unlock": true
@@ -275,8 +228,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021
      ],
      "unlock": false
@@ -290,8 +243,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021
      ],
      "unlock": false
@@ -305,10 +258,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031
+      940141
      ],
      "unlock": true
     },
@@ -321,10 +274,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031
+      940141
      ],
      "unlock": false
     },
@@ -337,10 +290,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031
+      940141
      ],
      "unlock": false
     },
@@ -353,11 +306,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031,
-      940241
+      940141,
+      940131
      ],
      "unlock": true
     },
@@ -370,11 +323,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031,
-      940241
+      940141,
+      940131
      ],
      "unlock": false
     },
@@ -387,11 +340,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031,
-      940241
+      940141,
+      940131
      ],
      "unlock": false
     },
@@ -404,45 +357,45 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
+      940001,
       940011,
-      940231,
       940021,
-      940031,
-      940241,
-      940271
+      940141,
+      940131,
+      940331
      ],
      "unlock": true
     }
    ],
    "seasonBuffs": [
     {
-     "id": 8066,
-     "target": "BCT_ORDER",
+     "id": 8067,
+     "target": "BCT_SUN",
      "filter": {
-      "element": "질서"
+      "element": "태양"
      },
-     "name": "코스모 게이트 속도 증가",
-     "desc": "속도가 30% 증가합니다.",
+     "name": "코스모 게이트 효과 적중 증가",
+     "desc": "효과 적중이 50% 증가합니다.",
      "props": [
       {
-       "stat": "NST_NV_RATE_TURN_SPEED",
-       "prop": "속도%",
-       "value": 30.0
+       "stat": "NST_RATE_EFFECT_HIT",
+       "prop": "효과 적중",
+       "value": 50.0
       }
      ]
     },
     {
-     "id": 8060,
-     "target": "BCT_STRIKER",
+     "id": 8059,
+     "target": "BCT_ASSASSIN",
      "filter": {
-      "role": "스트라이커"
+      "role": "어쌔신"
      },
-     "name": "코스모 게이트 전체 공격 버프",
-     "desc": "전체 공격으로 주는 피해량이 50% 증가합니다.",
+     "name": "코스모 게이트 궁극기 버프",
+     "desc": "궁극기로 주는 피해량이 50% 증가합니다.",
      "props": [
       {
-       "stat": "NST_RATE_DAMAGE_UP_SKILL_ENEMY_ALL",
-       "prop": "전체 대상 피해 증가",
+       "stat": "NST_RATE_DAMAGE_UP_SKILL_HYPER",
+       "prop": "궁극기 피해 증가",
        "value": 50.0
       }
      ]
@@ -450,104 +403,41 @@
    ],
    "spawn": [
     {
-     "unit": "NKM_UNIT_MON_MOGULUS_CROWN_BLACK_BOSS_COSMO_03",
+     "unit": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03",
      "pos": 2,
      "boss": true
     }
    ]
   },
   {
-   "key": "baskerville",
-   "name": "바스커빌의 괴수",
-   "element": "질서",
+   "key": "night_despair",
+   "name": "밤의 절망",
+   "sim": false,
+   "simNote": "밤의 절망: 클라 효과 지원 미완료",
+   "raidGroupId": 10562,
+   "element": "혼돈",
    "role": "스트라이커",
-   "title": "마수",
-   "attackKind": "원소",
-   "unitId": 110103,
+   "title": "공허의 별",
+   "attackKind": "공허",
+   "unitId": 110163,
    "immuneGroup": 1001,
-   "sim": true,
-   "simNote": null,
-   "raidGroupId": 10559,
-   "map": "MAP_BATTLE_THEATER_ROOFTOP_RAIN",
-   "difficultyGroupId": 1002,
+   "map": "MAP_BATTLE_DIRAC_WELL_STAR",
+   "difficultyGroupId": 1014,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
    "steps": [
     {
      "step": 1,
-     "battleId": 1055901,
-     "unit": "NKM_UNIT_MON_DOOMSDAY_BEAST_BLACK_BOSS_COSMO_01",
-     "turnLimit": 50,
-     "battlePower": 33450,
-     "base": 0,
-     "maxDamage": 100000,
-     "remainTurn": 1000,
-     "survivor": 2000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 56000,
-      "atk": 2060,
-      "def": 700,
-      "spd": 140,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 12000,
-      "er": 2000,
-      "der": 0
-     }
-    },
-    {
-     "step": 2,
-     "battleId": 1055902,
-     "unit": "NKM_UNIT_MON_DOOMSDAY_BEAST_BLACK_BOSS_COSMO_02",
-     "turnLimit": 50,
-     "battlePower": 48950,
-     "base": 158000,
-     "maxDamage": 250000,
-     "remainTurn": 2500,
-     "survivor": 5000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 84000,
-      "atk": 2940,
-      "def": 1400,
-      "spd": 160,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 14000,
-      "er": 4000,
-      "der": 0
-     }
-    },
-    {
-     "step": 3,
-     "battleId": 1055903,
-     "unit": "NKM_UNIT_MON_DOOMSDAY_BEAST_BLACK_BOSS_COSMO_03",
+     "stage": 3,
+     "battleId": 1056201,
+     "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_03",
      "turnLimit": 50,
      "battlePower": 64450,
-     "base": 553000,
-     "maxDamage": 2500000,
+     "base": 0,
+     "maxDamage": 3053000,
      "remainTurn": 2500,
      "survivor": 50000,
-     "difficultyGroup": 1002,
+     "difficultyGroup": 1014,
      "fixLevel": 200,
      "fixRes": 10,
      "statScale": 10000,
@@ -562,13 +452,914 @@
       "atk": 5255,
       "def": 3000,
       "spd": 180,
-      "sa": 15,
+      "sa": 20,
       "cr": 1500,
       "cd": 3000,
       "eh": 16000,
       "er": 6000,
       "der": 0
-     }
+     },
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_03",
+        "foe": null,
+        "skills": [
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 7
+        },
+        "level": 1,
+        "element": "혼돈",
+        "role": "스트라이커",
+        "name": "절망의 그림자",
+        "boss": false,
+        "elite": false,
+        "slot": 0,
+        "spawn": "S",
+        "hitStats": {
+         "NST_RATE_HIT": 10000,
+         "NST_RATE_EVADE": 0
+        },
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113315",
+        "definition": {
+         "u": [
+          {
+           "b": [
+            1000000,
+            5255,
+            3000,
+            180,
+            1500,
+            3000,
+            16000,
+            6000,
+            0,
+            7
+           ],
+           "gw": [
+            0,
+            0,
+            0
+           ],
+           "n": "절망의 그림자",
+           "r": "스트라이커",
+           "el": "혼돈",
+           "g": "보스",
+           "k": "공허",
+           "sk": [
+            0,
+            1,
+            2
+           ],
+           "im": [
+            {
+             "n": "도발"
+            },
+            {
+             "n": "기절"
+            },
+            {
+             "n": "수면"
+            },
+            {
+             "n": "침묵"
+            },
+            {
+             "n": "강화 불가"
+            },
+            {
+             "n": "스킬 쿨타임 증가"
+            }
+           ]
+          }
+         ],
+         "s": [
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK",
+           "sl": "기본기",
+           "n": "쇄성",
+           "ty": "액티브",
+           "tg": "적 전체",
+           "cd": 0,
+           "ab": 1,
+           "d1": "절망의 그림자가 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 1턴 간 [공격력 감소]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+           "ef": [
+            "[스킬 사용 후] 적 전체에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}"
+           ],
+           "gl": [
+            {
+             "n": "공격력 감소",
+             "k": "약화",
+             "d": "공격력이 30% 감소합니다.",
+             "x": "공격력% -30% / 1턴"
+            }
+           ],
+           "dm": "공격력×220%",
+           "all": 1
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1",
+           "sl": "패시브",
+           "n": "영겁의 서막",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "전투 시작 시 자신에게 [끝을 잃은 밤(해제불가)]을 발생시킵니다.",
+           "ef": [],
+           "gl": []
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+           "sl": "패시브",
+           "n": "역류하는 절망",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "자신의 강인도 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 1턴 간 [종말의 유예]를 발생시킵니다. 밤의 절망에게 [일그러진 위상(해제불가)]을 발생시키고 밤의 절망의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+           "ef": [
+            "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈종말의 유예〉 (1턴 / 피해 증가 -50%)"
+           ],
+           "gl": [
+            {
+             "n": "종말의 유예",
+             "k": "약화",
+             "d": "주는 피해량이 50% 감소합니다.",
+             "x": "피해 증가 -50% / 1턴"
+            }
+           ]
+          }
+         ],
+         "x": [],
+         "ak": [
+          [
+           "공격력%",
+           "NST_NV_RATE_ATK",
+           1
+          ],
+          [
+           "속도",
+           "NST_TURN_SPEED",
+           0
+          ],
+          [
+           "생명력%",
+           "NST_NV_RATE_HP",
+           1
+          ],
+          [
+           "효과 적중",
+           "NST_RATE_EFFECT_HIT",
+           1
+          ],
+          [
+           "공격력",
+           "NST_ATK",
+           0
+          ],
+          [
+           "생명력",
+           "NST_HP",
+           0
+          ],
+          [
+           "방어력%",
+           "NST_NV_RATE_DEF",
+           1
+          ],
+          [
+           "속도%",
+           "NST_NV_RATE_TURN_SPEED",
+           1
+          ],
+          [
+           "치명타 확률",
+           "NST_RATE_CRITICAL",
+           1
+          ],
+          [
+           "강인도",
+           "NST_SUPER_ARMOR",
+           0
+          ]
+         ],
+         "unmodeled": [
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK_02",
+           "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1_01",
+           "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_01",
+           "reason": "보호막 크기 형식",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_03",
+           "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_04",
+           "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+           "kind": "변환 불가"
+          }
+         ]
+        },
+        "clientRules": {
+         "skills": {},
+         "order": [],
+         "lines": [],
+         "enforceSelf": [],
+         "force": [],
+         "se": []
+        }
+       },
+       {
+        "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_03",
+        "foe": null,
+        "skills": [
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 20
+        },
+        "level": 1,
+        "element": "혼돈",
+        "role": "스트라이커",
+        "name": "밤의 절망",
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "hitStats": {
+         "NST_RATE_HIT": 10000,
+         "NST_RATE_EVADE": 0
+        },
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113507",
+        "definition": {
+         "u": [
+          {
+           "b": [
+            1000000,
+            5255,
+            3000,
+            180,
+            1500,
+            3000,
+            16000,
+            6000,
+            0,
+            20
+           ],
+           "gw": [
+            0,
+            0,
+            0
+           ],
+           "n": "밤의 절망",
+           "r": "스트라이커",
+           "el": "혼돈",
+           "g": "보스",
+           "k": "공허",
+           "sk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+           ],
+           "im": [
+            {
+             "n": "도발"
+            },
+            {
+             "n": "기절"
+            },
+            {
+             "n": "수면"
+            },
+            {
+             "n": "침묵"
+            },
+            {
+             "n": "강화 불가"
+            },
+            {
+             "n": "스킬 쿨타임 증가"
+            }
+           ]
+          }
+         ],
+         "s": [
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+           "sl": "기본기",
+           "n": "거시공동",
+           "ty": "액티브",
+           "tg": "적 전체",
+           "cd": 0,
+           "ab": 1,
+           "d1": "밤의 절망이 공허의 힘으로 적 전체를 공격합니다. 강인도 격파 상태가 아닌 아군 전체의 강인도를 1 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+           "ef": [],
+           "gl": [],
+           "dm": "공격력×220%",
+           "all": 1
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+           "sl": "특수기",
+           "n": "멸성",
+           "ty": "액티브",
+           "tg": "적 전체",
+           "cd": 2,
+           "ab": 1,
+           "d1": "밤의 절망이 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 강인도 격파 상태가 아닌 아군 전체의 강인도를 2 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+           "ef": [
+            "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}"
+           ],
+           "gl": [
+            {
+             "n": "회복 불가",
+             "k": "약화",
+             "d": "모든 회복효과를 받을 수 없게 됩니다.",
+             "x": "받는 회복량 -1000% / 2턴"
+            }
+           ],
+           "dm": "공격력×300%",
+           "all": 1
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+           "sl": "궁극기",
+           "n": "편애의 폭정",
+           "ty": "액티브",
+           "tg": "적 전체",
+           "cd": 3,
+           "ab": 2,
+           "d1": "밤의 절망이 공허의 힘을 개방해 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 자신을 제외한 아군 전체에게 3턴 간 [속도 증가]와 [공격력 증가]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+           "ef": [
+            "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+            "[스킬 사용 후] 자신 제외 아군 전체에게 〈속도 증가〉 (3턴 / 속도% +20%)",
+            "[스킬 사용 후] 자신 제외 아군 전체에게 〈공격력 증가〉 (3턴 / 공격력% +30%)"
+           ],
+           "gl": [
+            {
+             "n": "회복 불가",
+             "k": "약화",
+             "d": "모든 회복효과를 받을 수 없게 됩니다.",
+             "x": "받는 회복량 -1000% / 2턴"
+            },
+            {
+             "n": "속도 증가",
+             "k": "강화",
+             "d": "속도가 20% 증가합니다.",
+             "x": "속도% +20% / 3턴"
+            },
+            {
+             "n": "공격력 증가",
+             "k": "강화",
+             "d": "공격력이 30% 증가합니다.",
+             "x": "공격력% +30% / 3턴"
+            }
+           ],
+           "dm": "공격력×380%",
+           "all": 1
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+           "sl": "패시브",
+           "n": "인과의 반향",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "전투 시작 시 속도가 0으로 고정되고 자신에게 [불길한 가호(해제불가)]를 발생시킨 후 [편애의 폭정]의 쿨타임이 최대로 감소한 상태로 시작합니다. 적 누군가 턴 시작 시 혹은 자신을 제외한 아군 누군가 스킬 사용 후 자신의 행동 게이지를 10% 증가시킵니다.",
+           "ef": [
+            "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 10%p 증가"
+           ],
+           "gl": []
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "sl": "패시브",
+           "n": "기울어진 저울",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "아군의 강인도가 격파 시 격파된 대상의 수에 비례하여 자신을 제외한 아군 전체에게 [종언의 발걸음(해제불가)]을 발생시킵니다.",
+           "ef": [],
+           "gl": []
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+           "sl": "패시브",
+           "n": "영겁의 귀결",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "자신의 강인도가 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 [일그러진 위상(해제불가)]을 발생시킨 후 자신에게 자신의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+           "ef": [],
+           "gl": []
+          }
+         ],
+         "x": [],
+         "ak": [
+          [
+           "공격력%",
+           "NST_NV_RATE_ATK",
+           1
+          ],
+          [
+           "속도",
+           "NST_TURN_SPEED",
+           0
+          ],
+          [
+           "생명력%",
+           "NST_NV_RATE_HP",
+           1
+          ],
+          [
+           "효과 적중",
+           "NST_RATE_EFFECT_HIT",
+           1
+          ],
+          [
+           "공격력",
+           "NST_ATK",
+           0
+          ],
+          [
+           "생명력",
+           "NST_HP",
+           0
+          ],
+          [
+           "방어력%",
+           "NST_NV_RATE_DEF",
+           1
+          ],
+          [
+           "속도%",
+           "NST_NV_RATE_TURN_SPEED",
+           1
+          ],
+          [
+           "치명타 확률",
+           "NST_RATE_CRITICAL",
+           1
+          ],
+          [
+           "강인도",
+           "NST_SUPER_ARMOR",
+           0
+          ]
+         ],
+         "unmodeled": [
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_01",
+           "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_02",
+           "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_02",
+           "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_03",
+           "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_04",
+           "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+           "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_02",
+           "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_03",
+           "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_05",
+           "reason": "조건 8400 머리 AfterAllyAction 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+           "reason": "조건 56500 머리 AllyEffectiveDamageStart 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+           "reason": "조건 56012 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_10",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_11",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_12",
+           "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_13",
+           "reason": "조건 6008 머리 AllyEffectiveHit 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+           "reason": "보호막 크기 형식",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_02",
+           "reason": "속성 NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL 의 데이터북 이름을 모름",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+           "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_03",
+           "reason": "추가 피해 형식",
+           "kind": "변환 불가"
+          }
+         ]
+        },
+        "clientRules": {
+         "skills": {},
+         "order": [],
+         "lines": [],
+         "enforceSelf": [],
+         "force": [],
+         "se": []
+        }
+       },
+       {
+        "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_03",
+        "foe": null,
+        "skills": [
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 7
+        },
+        "level": 1,
+        "element": "혼돈",
+        "role": "스트라이커",
+        "name": "절망의 그림자",
+        "boss": false,
+        "elite": false,
+        "slot": 4,
+        "spawn": "S",
+        "hitStats": {
+         "NST_RATE_HIT": 10000,
+         "NST_RATE_EVADE": 0
+        },
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113411",
+        "definition": {
+         "u": [
+          {
+           "b": [
+            1000000,
+            5255,
+            3000,
+            180,
+            1500,
+            3000,
+            16000,
+            6000,
+            0,
+            7
+           ],
+           "gw": [
+            0,
+            0,
+            0
+           ],
+           "n": "절망의 그림자",
+           "r": "스트라이커",
+           "el": "혼돈",
+           "g": "보스",
+           "k": "공허",
+           "sk": [
+            0,
+            1,
+            2
+           ],
+           "im": [
+            {
+             "n": "도발"
+            },
+            {
+             "n": "기절"
+            },
+            {
+             "n": "수면"
+            },
+            {
+             "n": "침묵"
+            },
+            {
+             "n": "강화 불가"
+            },
+            {
+             "n": "스킬 쿨타임 증가"
+            }
+           ]
+          }
+         ],
+         "s": [
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK",
+           "sl": "기본기",
+           "n": "쇄성",
+           "ty": "액티브",
+           "tg": "적 전체",
+           "cd": 0,
+           "ab": 1,
+           "d1": "절망의 그림자가 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 1턴 간 [공격력 감소]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+           "ef": [
+            "[스킬 사용 후] 적 전체에게 〈공격력 감소〉 (1턴 / 공격력% -30%) {효과 적중 판정}"
+           ],
+           "gl": [
+            {
+             "n": "공격력 감소",
+             "k": "약화",
+             "d": "공격력이 30% 감소합니다.",
+             "x": "공격력% -30% / 1턴"
+            }
+           ],
+           "dm": "공격력×220%",
+           "all": 1
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1",
+           "sl": "패시브",
+           "n": "영겁의 서막",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "전투 시작 시 자신에게 [끝을 잃은 밤(해제불가)]을 발생시킵니다.",
+           "ef": [],
+           "gl": []
+          },
+          {
+           "id": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2",
+           "sl": "패시브",
+           "n": "역류하는 절망",
+           "ty": "패시브",
+           "tg": "-",
+           "cd": 0,
+           "ab": 0,
+           "d1": "자신의 강인도 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 1턴 간 [종말의 유예]를 발생시킵니다. 밤의 절망에게 [일그러진 위상(해제불가)]을 발생시키고 밤의 절망의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+           "ef": [
+            "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈종말의 유예〉 (1턴 / 피해 증가 -50%)"
+           ],
+           "gl": [
+            {
+             "n": "종말의 유예",
+             "k": "약화",
+             "d": "주는 피해량이 50% 감소합니다.",
+             "x": "피해 증가 -50% / 1턴"
+            }
+           ]
+          }
+         ],
+         "x": [],
+         "ak": [
+          [
+           "공격력%",
+           "NST_NV_RATE_ATK",
+           1
+          ],
+          [
+           "속도",
+           "NST_TURN_SPEED",
+           0
+          ],
+          [
+           "생명력%",
+           "NST_NV_RATE_HP",
+           1
+          ],
+          [
+           "효과 적중",
+           "NST_RATE_EFFECT_HIT",
+           1
+          ],
+          [
+           "공격력",
+           "NST_ATK",
+           0
+          ],
+          [
+           "생명력",
+           "NST_HP",
+           0
+          ],
+          [
+           "방어력%",
+           "NST_NV_RATE_DEF",
+           1
+          ],
+          [
+           "속도%",
+           "NST_NV_RATE_TURN_SPEED",
+           1
+          ],
+          [
+           "치명타 확률",
+           "NST_RATE_CRITICAL",
+           1
+          ],
+          [
+           "강인도",
+           "NST_SUPER_ARMOR",
+           0
+          ]
+         ],
+         "unmodeled": [
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK_02",
+           "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1_01",
+           "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_01",
+           "reason": "보호막 크기 형식",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_03",
+           "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+           "kind": "변환 불가"
+          },
+          {
+           "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2",
+           "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_04",
+           "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+           "kind": "변환 불가"
+          }
+         ]
+        },
+        "clientRules": {
+         "skills": {},
+         "order": [],
+         "lines": [],
+         "enforceSelf": [],
+         "force": [],
+         "se": []
+        }
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
     }
    ],
    "levels": [
@@ -603,7 +1394,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001
+      940281
      ],
      "unlock": true
     },
@@ -616,7 +1407,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001
+      940281
      ],
      "unlock": false
     },
@@ -629,7 +1420,7 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001
+      940281
      ],
      "unlock": false
     },
@@ -642,8 +1433,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021
+      940281,
+      940031
      ],
      "unlock": true
     },
@@ -656,8 +1447,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021
+      940281,
+      940031
      ],
      "unlock": false
     },
@@ -670,8 +1461,8 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021
+      940281,
+      940031
      ],
      "unlock": false
     },
@@ -684,9 +1475,9 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
-      940031
+      940281,
+      940031,
+      940141
      ],
      "unlock": true
     },
@@ -699,9 +1490,9 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
-      940031
+      940281,
+      940031,
+      940141
      ],
      "unlock": false
     },
@@ -714,9 +1505,9 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
-      940031
+      940281,
+      940031,
+      940141
      ],
      "unlock": false
     },
@@ -729,10 +1520,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101
+      940141,
+      940211
      ],
      "unlock": true
     },
@@ -745,10 +1536,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101
+      940141,
+      940211
      ],
      "unlock": false
     },
@@ -761,10 +1552,10 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101
+      940141,
+      940211
      ],
      "unlock": false
     },
@@ -777,11 +1568,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101,
-      940091
+      940141,
+      940211,
+      940341
      ],
      "unlock": true
     },
@@ -794,11 +1585,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101,
-      940091
+      940141,
+      940211,
+      940341
      ],
      "unlock": false
     },
@@ -811,11 +1602,11 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101,
-      940091
+      940141,
+      940211,
+      940341
      ],
      "unlock": false
     },
@@ -828,38 +1619,38 @@
      "half": 300000,
      "kill": 600000,
      "effects": [
-      940001,
-      940021,
+      940281,
       940031,
-      940101,
-      940091,
-      940321
+      940141,
+      940211,
+      940341,
+      940082
      ],
      "unlock": true
     }
    ],
    "seasonBuffs": [
     {
-     "id": 8063,
-     "target": "BCT_SUN",
+     "id": 8057,
+     "target": "BCT_ORDER",
      "filter": {
-      "element": "태양"
+      "element": "질서"
      },
-     "name": "코스모 게이트 방어력 증가",
-     "desc": "방어력이 50% 증가합니다.",
+     "name": "코스모 게이트 공격 버프",
+     "desc": "공격력이 30% 증가합니다.",
      "props": [
       {
-       "stat": "NST_NV_RATE_DEF",
-       "prop": "방어력%",
-       "value": 50.0
+       "stat": "NST_NV_RATE_ATK",
+       "prop": "공격력%",
+       "value": 30.0
       }
      ]
     },
     {
      "id": 8058,
-     "target": "BCT_RANGER",
+     "target": "BCT_CASTER",
      "filter": {
-      "role": "레인저"
+      "role": "캐스터"
      },
      "name": "코스모 게이트 특수기 버프",
      "desc": "특수기로 주는 피해량이 50% 증가합니다.",
@@ -874,104 +1665,228 @@
    ],
    "spawn": [
     {
-     "unit": "NKM_UNIT_MON_DOOMSDAY_BEAST_BLACK_BOSS_COSMO_03",
+     "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_03",
+     "pos": 0,
+     "boss": false
+    },
+    {
+     "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_03",
      "pos": 2,
      "boss": true
+    },
+    {
+     "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_03",
+     "pos": 4,
+     "boss": false
+    }
+   ],
+   "unsupported": [
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK_02",
+     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:36973"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1_01",
+     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:36991"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_01",
+     "reason": "보호막 크기 형식",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37003"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_03",
+     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37032"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_04",
+     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37046"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_01",
+     "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37167"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_02",
+     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37181"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_02",
+     "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37211"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_03",
+     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37225"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_04",
+     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37279"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37297"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_02",
+     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37309"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_03",
+     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37322"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_05",
+     "reason": "조건 8400 머리 AfterAllyAction 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37348"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+     "reason": "조건 56500 머리 AllyEffectiveDamageStart 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37362"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+     "reason": "조건 56012 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37376"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37391"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37404"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37419"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37432"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37447"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37460"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37475"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_10",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37488"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_11",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37503"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_12",
+     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37516"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_13",
+     "reason": "조건 6008 머리 AllyEffectiveHit 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37531"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+     "reason": "보호막 크기 형식",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37545"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_02",
+     "reason": "속성 NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL 의 데이터북 이름을 모름",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37561"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_03",
+     "reason": "추가 피해 형식",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37574"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK_02",
+     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37076"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1_01",
+     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37094"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_01",
+     "reason": "보호막 크기 형식",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37106"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_03",
+     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37135"
+    },
+    {
+     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_04",
+     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
+     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37149"
     }
    ]
   },
   {
-   "key": "disparity",
-   "name": "괴리의 표상",
-   "element": "질서",
-   "role": "스트라이커",
-   "title": "환상체",
-   "attackKind": "정신",
-   "unitId": 110093,
-   "immuneGroup": 1001,
+   "key": "carnelia",
+   "name": "카넬리아",
    "sim": true,
    "simNote": null,
-   "raidGroupId": 10560,
-   "map": "MAP_BATTLE_LANTERN_VOID_SPACE_CLIFF",
-   "difficultyGroupId": 1009,
+   "raidGroupId": 10563,
+   "element": "혼돈",
+   "role": "캐스터",
+   "title": "방랑자",
+   "attackKind": "정신",
+   "unitId": 110133,
+   "immuneGroup": 1001,
+   "map": "MAP_BATTLE_ANCIENT_SITE_DAY",
+   "difficultyGroupId": 1012,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
    "steps": [
     {
      "step": 1,
-     "battleId": 1056001,
-     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01",
-     "turnLimit": 50,
-     "battlePower": 33450,
-     "base": 0,
-     "maxDamage": 100000,
-     "remainTurn": 1000,
-     "survivor": 2000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 56000,
-      "atk": 2060,
-      "def": 700,
-      "spd": 140,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 12000,
-      "er": 2000,
-      "der": 0
-     }
-    },
-    {
-     "step": 2,
-     "battleId": 1056002,
-     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_02",
-     "turnLimit": 50,
-     "battlePower": 48950,
-     "base": 158000,
-     "maxDamage": 250000,
-     "remainTurn": 2500,
-     "survivor": 5000,
-     "difficultyGroup": null,
-     "fixLevel": 200,
-     "fixRes": 10,
-     "statScale": 10000,
-     "tacticsScale": 10000,
-     "starLinkScale": 0,
-     "countEnemyTurnOnly": false,
-     "battleMode": "BM_BOSS_KILL",
-     "bossSpecial": true,
-     "bossHyper": false,
-     "stats": {
-      "hp": 84000,
-      "atk": 2940,
-      "def": 1400,
-      "spd": 160,
-      "sa": 15,
-      "cr": 1500,
-      "cd": 3000,
-      "eh": 14000,
-      "er": 4000,
-      "der": 0
-     }
-    },
-    {
-     "step": 3,
-     "battleId": 1056003,
-     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_03",
+     "stage": 3,
+     "battleId": 1056301,
+     "unit": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_03",
      "turnLimit": 50,
      "battlePower": 64450,
-     "base": 553000,
-     "maxDamage": 2500000,
+     "base": 0,
+     "maxDamage": 3053000,
      "remainTurn": 2500,
      "survivor": 50000,
-     "difficultyGroup": 1009,
+     "difficultyGroup": 1012,
      "fixLevel": 200,
      "fixRes": 10,
      "statScale": 10000,
@@ -992,7 +1907,22 @@
       "eh": 16000,
       "er": 6000,
       "der": 0
-     }
+     },
+     "clientEvidence": [
+      {
+       "unit": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_03",
+       "skills": [
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_ATTACK",
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL",
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER",
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE1",
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2",
+        "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE3"
+       ],
+       "slot": 2,
+       "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113217"
+      }
+     ]
     }
    ],
    "levels": [
@@ -1067,7 +1997,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201
+      940101
      ],
      "unlock": true
     },
@@ -1081,7 +2011,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201
+      940101
      ],
      "unlock": false
     },
@@ -1095,7 +2025,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201
+      940101
      ],
      "unlock": false
     },
@@ -1109,7 +2039,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021
      ],
      "unlock": true
@@ -1124,7 +2054,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021
      ],
      "unlock": false
@@ -1139,7 +2069,7 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021
      ],
      "unlock": false
@@ -1154,9 +2084,9 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031
+      940301
      ],
      "unlock": true
     },
@@ -1170,9 +2100,9 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031
+      940301
      ],
      "unlock": false
     },
@@ -1186,9 +2116,9 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031
+      940301
      ],
      "unlock": false
     },
@@ -1202,10 +2132,10 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031,
-      940211
+      940301,
+      940091
      ],
      "unlock": true
     },
@@ -1219,10 +2149,10 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031,
-      940211
+      940301,
+      940091
      ],
      "unlock": false
     },
@@ -1236,10 +2166,10 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031,
-      940211
+      940301,
+      940091
      ],
      "unlock": false
     },
@@ -1253,52 +2183,52 @@
      "kill": 600000,
      "effects": [
       940011,
-      940201,
+      940101,
       940021,
-      940031,
-      940211,
-      940061
+      940301,
+      940091,
+      940191
      ],
      "unlock": true
     }
    ],
    "seasonBuffs": [
     {
-     "id": 8057,
+     "id": 8068,
      "target": "BCT_CHAOS",
      "filter": {
       "element": "혼돈"
      },
-     "name": "코스모 게이트 공격 버프",
-     "desc": "공격력이 30% 증가합니다.",
+     "name": "코스모 게이트 효과 저항 증가",
+     "desc": "효과 저항이 50% 증가합니다.",
      "props": [
       {
-       "stat": "NST_NV_RATE_ATK",
-       "prop": "공격력%",
-       "value": 30.0
+       "stat": "NST_RATE_EFFECT_EVADE",
+       "prop": "효과 저항",
+       "value": 50.0
       }
      ]
     },
     {
-     "id": 8062,
-     "target": "BCT_CASTER",
+     "id": 8060,
+     "target": "BCT_RANGER",
      "filter": {
-      "role": "캐스터"
+      "role": "레인저"
      },
-     "name": "코스모 게이트 받는 피해량 감소",
-     "desc": "받는 피해량이 15% 감소합니다.",
+     "name": "코스모 게이트 전체 공격 버프",
+     "desc": "전체 공격으로 주는 피해량이 50% 증가합니다.",
      "props": [
       {
-       "stat": "NST_RATE_DAMAGE_REDUCE",
-       "prop": "받는 피해 감소",
-       "value": 15.0
+       "stat": "NST_RATE_DAMAGE_UP_SKILL_ENEMY_ALL",
+       "prop": "전체 대상 피해 증가",
+       "value": 50.0
       }
      ]
     }
    ],
    "spawn": [
     {
-     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_03",
+     "unit": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_03",
      "pos": 2,
      "boss": true
     }
@@ -1357,16 +2287,14 @@
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940061,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_07",
-   "num": 7,
-   "name": "폭주 : 질주",
-   "desc": "적 보스가 피격 후 행동 게이지가 5% 증가합니다.",
-   "kind": "hit_gauge",
-   "params": {
-    "pct": 5
-   },
-   "target": "MONSTER_BOSS"
+   "id": 940082,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09_02",
+   "num": null,
+   "name": "폭주 : 탈진",
+   "desc": "모든 적이 타격 후 대상의 행동 게이지를 10% 감소시킵니다.",
+   "kind": null,
+   "params": {},
+   "target": "ALL"
   },
   {
    "id": 940091,
@@ -1394,15 +2322,34 @@
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940201,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_21",
-   "num": 21,
-   "name": "폭주 : 격화",
-   "desc": "적 보스가 자신이 보유한 약화 효과 개수당 주는 피해량이 10% 증가합니다. 최대 10회 중첩합니다.",
-   "kind": "debuff_amp",
+   "id": 940131,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_14",
+   "num": 14,
+   "name": "폭주 : 저항",
+   "desc": "적 보스가 스킬 사용 후 자신의 약화 효과를 2개 해제합니다.",
+   "kind": null,
+   "params": {},
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940141,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_15",
+   "num": 15,
+   "name": "폭주 : 억제",
+   "desc": "적 보스가 스킬 사용 후 아군의 노바 포스를 2 감소시킵니다.",
+   "kind": null,
+   "params": {},
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940191,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_20",
+   "num": 20,
+   "name": "폭주 : 역류",
+   "desc": "적 보스가 피격 시 타격자가 약화 효과 상태이면 자신의 행동 게이지를 10% 증가시킵니다.",
+   "kind": "backflow",
    "params": {
-    "pct": 10,
-    "max": 10
+    "pct": 10
    },
    "target": "MONSTER_BOSS"
   },
@@ -1419,66 +2366,47 @@
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940231,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_24",
-   "num": 24,
-   "name": "폭주 : 강타",
-   "desc": "적 보스가 타격 시 대상이 보호막 상태가 아니면 피해량이 20% 증가합니다.",
-   "kind": "no_shield_amp",
+   "id": 940281,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_29",
+   "num": 29,
+   "name": "폭주 : 분산",
+   "desc": "적 보스가 단일 공격으로 받는 피해량이 20% 감소합니다.",
+   "kind": "single_red",
    "params": {
-    "pct": 20,
-    "names": [
-     "보호막",
-     "보호막(해제불가)",
-     "공허 방패(해제불가)",
-     "저항 장막(해제불가)",
-     "파프닐의 강림(해제불가)"
-    ]
+    "pct": 20
    },
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940241,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_25",
-   "num": 25,
-   "name": "폭주 : 연쇄",
-   "desc": "적 보스가 기본기 타격 후 대상이 보호막 상태가 아니면 적 전체에게 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다.",
-   "kind": "no_shield_chain",
+   "id": 940301,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_31",
+   "num": 31,
+   "name": "폭주 : 응징",
+   "desc": "적 보스가 궁극기 타격 시 대상이 약화 효과 상태이면 대상에게 100% 확률로 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다.",
+   "kind": "punish",
    "params": {
-    "atkRate": 30.0,
-    "names": [
-     "보호막",
-     "보호막(해제불가)",
-     "공허 방패(해제불가)",
-     "저항 장막(해제불가)",
-     "파프닐의 강림(해제불가)"
-    ]
+    "atkRate": 30.0
    },
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940271,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_28",
-   "num": 28,
-   "name": "폭주 : 소거",
-   "desc": "적 보스가 타격 후 100% 확률로 적의 강화 효과를 1개 해제합니다. 해당 효과는 효과 저항을 무시합니다.",
-   "kind": "strip",
-   "params": {
-    "count": 1
-   },
+   "id": 940331,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_34",
+   "num": 34,
+   "name": "폭주 : 보복",
+   "desc": "적 보스가 한 턴에 2번 이상 피격 후 적 전체에게 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다. ",
+   "kind": null,
+   "params": {},
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940321,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_33",
-   "num": 33,
-   "name": "폭주 : 장벽",
-   "desc": "적 보스가 피격 시 타격자가 보유한 강화 효과가 1개 이하이면 받는 피해량이 30% 감소합니다.",
-   "kind": "few_buff_guard",
-   "params": {
-    "pct": 30,
-    "maxBuffs": 1
-   },
+   "id": 940341,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_35",
+   "num": 35,
+   "name": "폭주 : 소멸",
+   "desc": "적 보스의 주는 피해량이 75% 증가합니다.",
+   "kind": null,
+   "params": {},
    "target": "MONSTER_BOSS"
   }
  ],
@@ -1489,7 +2417,7 @@
   ],
   "formula": "(BasePoint + MaxDamagePoint×(깎은 HP 비율) + RemainTurnPoint×남은 턴 + RemainingSaviorPoint×생존 구원자 수) × (1 + DifficultyValue/10000) + 달성 점수",
   "achievement": "HalfHPScore(보스 HP 50% 이상 깎음) + KillScore(처치). 난이도 배율은 적용하지 않음.",
-  "note": "HUD(전투 중 점수) 식은 클라 코드 기준, 합산식(남은 턴·생존 구원자 항, 배율 순서, 반올림, 달성 점수 합산)은 서버 계산이라 «추정»입니다. Step 1·2 는 난이도 레벨이 없어 배율 0, 달성 점수 없음으로 둡니다(미확인).",
+  "note": "HUD(전투 중 점수) 식은 클라 코드 기준, 합산식(남은 턴·생존 구원자 항, 배율 순서, 반올림, 달성 점수 합산)은 서버 계산이라 «추정»입니다. 난이도 그룹이 있는 단계의 비제로 레벨에만 난이도 배율·달성 점수를 적용합니다.",
   "rounding": "floor"
  },
  "belgras": null,
@@ -1584,7 +2512,7 @@
  "howToUpdate": [
   "새 시즌 표를 추출한 폴더로: python -X utf8 -I tools/build_cosmo_raid.py --tables <폴더> --season <RankingRaidSeasonId> --build <빌드>",
   "Changed 오류가 나면 표 구조(벨그라스 스킬/버프/SE)가 바뀐 것이니 battlesim/starsavior/cosmo_raid.py 의 상태 기계를 사람이 다시 확인한다",
-  "보스가 벨그라스가 아닌 시즌은 bosses 의 key 가 다르므로 build() 의 key 매핑과 엔진 보스 정의를 추가한다",
+  "새 보스는 data/cosmo_catalog.json에 등록하고 재등장은 보관 모듈을 시즌 파일에서 선택한다",
   "python -X utf8 -I tests/cosmo_raid_test.py 로 일관성 확인"
  ]
 }

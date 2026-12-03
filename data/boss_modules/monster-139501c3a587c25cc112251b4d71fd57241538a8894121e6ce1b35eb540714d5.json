@@ -1,0 +1,393 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     20
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "밤의 절망",
+    "r": "스트라이커",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "공허",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ]
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "거시공동",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 0,
+    "ab": 1,
+    "d1": "밤의 절망이 공허의 힘으로 적 전체를 공격합니다. 강인도 격파 상태가 아닌 아군 전체의 강인도를 1 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [],
+    "gl": [],
+    "dm": "공격력×220%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "멸성",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 2,
+    "ab": 1,
+    "d1": "밤의 절망이 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 강인도 격파 상태가 아닌 아군 전체의 강인도를 2 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "회복 불가",
+      "k": "약화",
+      "d": "모든 회복효과를 받을 수 없게 됩니다.",
+      "x": "받는 회복량 -1000% / 2턴"
+     }
+    ],
+    "dm": "공격력×300%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "편애의 폭정",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 3,
+    "ab": 2,
+    "d1": "밤의 절망이 공허의 힘을 개방해 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 자신을 제외한 아군 전체에게 3턴 간 [속도 증가]와 [공격력 증가]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+     "[스킬 사용 후] 자신 제외 아군 전체에게 〈속도 증가〉 (3턴 / 속도% +20%)",
+     "[스킬 사용 후] 자신 제외 아군 전체에게 〈공격력 증가〉 (3턴 / 공격력% +30%)"
+    ],
+    "gl": [
+     {
+      "n": "회복 불가",
+      "k": "약화",
+      "d": "모든 회복효과를 받을 수 없게 됩니다.",
+      "x": "받는 회복량 -1000% / 2턴"
+     },
+     {
+      "n": "속도 증가",
+      "k": "강화",
+      "d": "속도가 20% 증가합니다.",
+      "x": "속도% +20% / 3턴"
+     },
+     {
+      "n": "공격력 증가",
+      "k": "강화",
+      "d": "공격력이 30% 증가합니다.",
+      "x": "공격력% +30% / 3턴"
+     }
+    ],
+    "dm": "공격력×380%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "인과의 반향",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 속도가 0으로 고정되고 자신에게 [불길한 가호(해제불가)]를 발생시킨 후 [편애의 폭정]의 쿨타임이 최대로 감소한 상태로 시작합니다. 적 누군가 턴 시작 시 혹은 자신을 제외한 아군 누군가 스킬 사용 후 자신의 행동 게이지를 10% 증가시킵니다.",
+    "ef": [
+     "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 10%p 증가"
+    ],
+    "gl": []
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "기울어진 저울",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "아군의 강인도가 격파 시 격파된 대상의 수에 비례하여 자신을 제외한 아군 전체에게 [종언의 발걸음(해제불가)]을 발생시킵니다.",
+    "ef": [],
+    "gl": []
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "영겁의 귀결",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "자신의 강인도가 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 [일그러진 위상(해제불가)]을 발생시킨 후 자신에게 자신의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+    "ef": [],
+    "gl": []
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ]
+  ],
+  "unmodeled": [
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_01",
+    "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_02",
+    "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_02",
+    "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_03",
+    "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_04",
+    "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+    "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_02",
+    "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_03",
+    "reason": "발동 시점 NSEAT_WAVE_START 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_05",
+    "reason": "조건 8400 머리 AfterAllyAction 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+    "reason": "조건 56500 머리 AllyEffectiveDamageStart 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+    "reason": "조건 56012 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_10",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_11",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_12",
+    "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_13",
+    "reason": "조건 6008 머리 AllyEffectiveHit 미지원",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+    "reason": "보호막 크기 형식",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_02",
+    "reason": "속성 NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL 의 데이터북 이름을 모름",
+    "kind": "변환 불가"
+   },
+   {
+    "skill": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_03",
+    "reason": "추가 피해 형식",
+    "kind": "변환 불가"
+   }
+  ]
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "밤의 절망",
+ "role": "스트라이커",
+ "element": "혼돈"
+}
