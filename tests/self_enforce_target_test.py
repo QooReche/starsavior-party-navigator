@@ -31,9 +31,9 @@ def _data():
 
 
 def test_spotter_data():
-    """감시자(foe:1108:279) 비틀린 시선: COND_MON_SPOTTER_RING_PASSIVE_01 = EnforceAutoTargetId 17·SkillConditionId 5002·SeCoolTurn 3"""
+    """감시자(foe:1119:287) 비틀린 시선: COND_MON_SPOTTER_RING_PASSIVE_01 = EnforceAutoTargetId 17·SkillConditionId 5002·SeCoolTurn 3"""
     foe, _ = _data()
-    got = foe['foe:1108:279']['enforce_self']['186:0']
+    got = foe['foe:1119:287']['enforce_self']['193:0']
     assert got == {'slot': '기본기', 'eat': 17, 'f': ['last_damager'], 'cool': 3, 'cond': 5002}, got
 
 
@@ -86,10 +86,11 @@ def test_spotter_counter_hits_last_damager():
 
 
 def _spotter_battle(mode):
-    """감시자 1기(데이터북 foe:1108:279, 성간 회랑 485 배치) vs 아모라(궁극기 = 적 전체)·프로페서M. 표준 판에선 감시자가
+    """감시자 1기(데이터북 foe:1119:287, 성간 회랑 485 배치) vs 아모라(궁극기 = 적 전체)·프로페서M. 표준 판에선 감시자가
     한 번 반격하고 곧 끝나 재발동 제한을 못 보므로, 행동 시점을 직접 조종하는 전투 하나로 본다."""
     defs = [unit_def(k) for k in ('amora', 'professor-m')]
-    spotter = F.FoeDef(F.load_foe(ROOT), 1108, 279)
+    spotter = F.FoeDef(F.load_foe(ROOT), 1119, 287)
+    assert spotter.name == '감시자'
     b = Battle(defs, [[spotter]], random.Random(7), opts=dict(nova_policy='auto', coop=False))
     b.spawn_wave()
     s = b.foes[0]
@@ -174,7 +175,8 @@ def test_ally_unit_rule_vs_legacy():
     from battlesim.mc import Ctx
     raw = F.load_foe(ROOT)
     for key, mode in (('ceres-sun-supporter', 'client'),):
-        boss, minion = F.FoeDef(raw, 1157, 281), F.FoeDef(raw, 1108, 279)
+        boss, minion = F.FoeDef(raw, 1168, 289), F.FoeDef(raw, 1119, 287)
+        assert (boss.name, minion.name) == ('공허절멸자', '감시자')
         b = Battle([unit_def(key)], [[minion, boss]], random.Random(3), opts=dict(nova_policy='auto', coop=False))
         b.spawn_wave()
         me = b.allies[0]
@@ -207,12 +209,12 @@ def _counters_of_ally(b, fn):
 
 
 def test_foe_probabilistic_random():
-    """확률 자신 추가 발동도 같은 경로: 살육의 포식자(foe:309:4) «내 공격 후 50% 확률로 기본기 추가 발동» = EnforceAutoTargetId 4(무작위).
+    """확률 자신 추가 발동도 같은 경로: 살육의 포식자(foe:320:4) «내 공격 후 50% 확률로 기본기 추가 발동» = EnforceAutoTargetId 4(무작위).
     client 는 실행할 때 무작위로 정해 대상을 넘기고(두 아군 모두 나옴), 옛 동작은 대상 없이 넘겨 시전 쪽 기본 규칙에 맡김."""
     from battlesim.mc import Ctx
     raw = F.load_foe(ROOT)
     for mode in ('client',):
-        b = Battle([unit_def(k) for k in ('amora', 'professor-m')], [[F.FoeDef(raw, 309, 4)]], random.Random(11),
+        b = Battle([unit_def(k) for k in ('amora', 'professor-m')], [[F.FoeDef(raw, 320, 4)]], random.Random(11),
                    opts=dict(nova_policy='auto', coop=False))
         b.spawn_wave()
         foe = b.foes[0]

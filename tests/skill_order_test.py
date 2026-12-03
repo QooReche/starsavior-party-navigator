@@ -65,7 +65,7 @@ class FoeSkillOrderTest(unittest.TestCase):
         for mode, slot in (('data', '특수기'),):
             with self.subTest(mode=mode):
                 b, f = self.setup()
-                self.assertEqual(f.key, 'foe:1563:388')
+                self.assertEqual(f.key, 'foe:1574:396')  # 같은 복제체 샤를, 27103103 데이터북 인덱스.
                 self.assertEqual(f.d.skill_order, ['특수기', '궁극기', '기본기'])
                 self.assertEqual(b.choose_skill(f)[0].slot, slot)
                 b.act(f)

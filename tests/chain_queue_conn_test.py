@@ -20,7 +20,8 @@ from battlesim.starsavior import chain_se   # noqa: E402
 from battlesim.starsavior import cosmo_raid as C   # noqa: E402
 from battlesim.starsavior.parser import Line   # noqa: E402
 
-FOE_KEY, FOE_SLOT = 'foe:106:0', '기본기'
+# 같은 레타르기아의 마술사: rawdata 갱신으로 106→109, 스킬 179→186.
+FOE_KEY, FOE_SLOT = 'foe:109:0', '기본기'
 FOE_RAW = '[스킬 사용 후] 스킬 대상에게 연쇄 피해 = 자신 공격력×50% (×1.85, 방어력 적용)'
 
 

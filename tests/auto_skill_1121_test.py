@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """오토 스킬 사용 교정(2026-11-21, docs/auto_skill_1121.md). python -X utf8 -I tests/auto_skill_1121_test.py
 
-1. 오토 회복 조건 AllyHpRateLessThan의 float32 경계·임계 0(PC 26935738 NKM:7484-7500,2191-2198).
+1. 오토 회복 조건 AllyHpRateLessThan의 float32 경계·임계 0(PC 27103103 NKM:7581-7598,2192-2200).
 2. 오토(nova_policy=auto)는 노바 버스트를 쓰지 않음 — 클라 확정이라 assumptions_used에서 빠지고,
    사람 운영 대체 정책(manual/heal)을 고르면 assumed로 보고함.
 3. 비공개 디컴파일이 있으면 근거 줄의 핵심 표지를 확인함(없으면 그 시험만 건너뜀).
@@ -104,19 +104,19 @@ class ClientEvidenceTest(unittest.TestCase):
 
     def test_nkm_lines(self):
         nkm = self._lines('NKM')
-        self.assertIn('AllyHpRateLessThan', nkm[7491 - 1])
-        self.assertIn('10000f', nkm[7495 - 1])
-        self.assertIn('NST_ACTIVE', nkm[7107 - 1])
-        level_up = [i + 1 for i, s in enumerate(nkm) if s.strip().endswith('.OBF_21608.OBF_22416();')]
-        self.assertEqual(level_up, [14456])   # 노바 버스트 레벨 증가는 요청 처리기 한 곳뿐
-        self.assertIn('OBF_33134(OBF_3346, OBF_0173: true)', nkm[13088 - 1])
+        self.assertIn('AllyHpRateLessThan', nkm[7587 - 1])
+        self.assertIn('10000f', nkm[7591 - 1])
+        self.assertIn('NST_ACTIVE', nkm[7202 - 1])
+        level_up = [i + 1 for i, s in enumerate(nkm) if s.strip().endswith('.OBF_11159.OBF_0966();')]
+        self.assertEqual(level_up, [14644])   # 노바 버스트 레벨 증가는 요청 처리기 한 곳뿐
+        self.assertIn('OBF_8193(OBF_1740, OBF_8118: true)', nkm[13264 - 1])
 
     def test_nkc_lines(self):
         nkc = self._lines('NKC')
-        self.assertIn('NBIT_NOVA_BURST', nkc[153985 - 1])
-        self.assertIn('TS_WAIT_SKILL_INPUT', nkc[153985 - 1])
-        self.assertIn('new OBF_33043()', nkc[27288 - 1])
-        self.assertIn('TS_IDLE', nkc[27009 - 1])
+        self.assertIn('NBIT_NOVA_BURST', nkc[154869 - 1])
+        self.assertIn('TS_WAIT_SKILL_INPUT', nkc[154869 - 1])
+        self.assertIn('new OBF_33928()', nkc[27317 - 1])
+        self.assertIn('TS_IDLE', nkc[27038 - 1])
 
 
 if __name__ == '__main__':
