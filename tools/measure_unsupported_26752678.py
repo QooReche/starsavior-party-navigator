@@ -5,12 +5,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.baseline_season import cosmo_season
 from battlesim.api import simulate
 
 KEYS = ('sunshine-cat-smile', 'gille', 'bunny-claire@개화(SSR)',
         'scarlet', 'vera', 'vera@개화(SSR)')
 
 
+@cosmo_season(1023)
 def main():
     mode = sys.argv[1]
     out = ROOT / 'local' / 'unsup'

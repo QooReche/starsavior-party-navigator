@@ -1,7 +1,7 @@
 """Real Chromium/Pyodide worker lifecycle and 1/2/4/8 throughput curve.
 
 Run with the Playwright Python. Fixed public-standard battles; no account input.
-This is a four-phase workload, not the full large-pool search.
+This is a four-phase workload on archived season 1022, not the full large-pool search.
 """
 import argparse
 import hashlib
@@ -88,6 +88,11 @@ def main():
     assert source.count(old) == 1
     observed = source.replace(old, 'postMessage({type:"done",id:m.id,heapBytes:p._module.HEAPU8.length})')
     observed = observed.replace('new URL("lib/pyodide/",self.location.href)', 'new URL("/lib/pyodide/",self.location.href)')
+    # Keep the fixed public-standard workload on the season it was measured on.
+    boot = 'from battlesim.web import run_auto, AutoBatch'
+    assert observed.count(boot) == 1
+    observed = observed.replace(boot, boot + '\nfrom battlesim.starsavior import cosmo_raid\n'
+                                "cosmo_raid.use_data('/repo/data/cosmo_seasons/1022.json')")
     (ROOT / 'local').mkdir(exist_ok=True)
     (ROOT / 'local/cosmo-worker-observe.js').write_text(observed, encoding='utf-8')
     (ROOT / 'local/cosmo-workers.html').write_text('<!doctype html><meta charset="utf-8"><title>Cosmo worker benchmark</title>', encoding='utf-8')

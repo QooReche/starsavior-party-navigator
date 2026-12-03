@@ -9,6 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.baseline_season import cosmo_season
 from battlesim import simulate
 from battlesim.starsavior import cosmo_raid as C
 
@@ -16,6 +17,7 @@ TEAM = ['asherah-order-striker', 'gille', 'haydee', 'ceres']
 HEAL = ['asherah-order-striker', 'gille', 'amora', 'wedding-carmen']
 
 
+@cosmo_season(1023)
 def main():
     rows = []
     scenarios = [(f'mogulus-{step}-{level}', TEAM,

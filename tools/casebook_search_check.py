@@ -35,6 +35,7 @@ PRIVATE_OUT = Path('E:/AI_mk2/_private/role-private/casebook_myinfo')
 MYINFO = os.environ.get('CASEBOOK_MYINFO') or ''
 if MYINFO:
     OUT = Path(os.environ['CASEBOOK_MYINFO_OUT'])
+FIX1023 = ROOT / 'data/cosmo_seasons/1023.json'
 FIX1022 = ROOT / 'tests' / 'fixtures' / 'cosmo_raid_1022.json'
 SEED = 20261122          # 재평가 시드(탐색 시드 1·2·3·5·13·20261119.. 와 다름)
 TOP_Q = 0.2
@@ -158,7 +159,12 @@ def search(kind, workers, level=18):
             make_profile()
     elif not (OUT / 'catalog.json').exists():
         catalog()
-    data = ''
+    # Archived files use module references; the JS planner needs their expanded bosses.
+    from battlesim.starsavior.boss_registry import expand
+    archive = OUT / 'cosmo-season-1023.json'
+    archive.write_text(json.dumps(expand(json.loads(FIX1023.read_text(encoding='utf-8')), str(ROOT)),
+                                  ensure_ascii=False), encoding='utf-8')
+    data = str(archive)
     if kind == COSMO7:
         data = str(FIX1022)
     level = str(level)
@@ -214,7 +220,7 @@ def battle(task):
     from battlesim.web import _enc
     from battlesim.starsavior import cosmo_raid
     label, kind, target, level, order, leader, brk, sup, runs, *extra = task
-    cosmo_raid.use_data(str(FIX1022) if kind == COSMO7 else None)
+    cosmo_raid.use_data(str(FIX1022) if kind == COSMO7 else str(FIX1023))
     party = party_spec(order, leader, extra[0] if extra else None, kind)
     lv = {b['name']: b['level'] for b in break_max()}
     op = {'n_runs': runs, 'seed': SEED}

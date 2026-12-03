@@ -23,6 +23,8 @@ import subprocess
 import sys
 import time
 from unittest.mock import patch
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from baseline_season import cosmo_season, KEEP_RULES
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -76,6 +78,7 @@ def speed_effect(e):
     return e.speed_zero or any(e.props.get(k) for k in ('속도%', '속도'))
 
 
+@cosmo_season(1023)
 def observe(case):
     """Count actual events, never change combat state or consume RNG.
 
@@ -147,7 +150,8 @@ def observe(case):
             stack.enter_context(patch.object(Battle, name, method))
         response = api.simulate(case['party'], case['encounter'],
                                 {'build': 'standard', 'seed': case['seed'], 'n_runs': 1,
-                                 'per_run': True, 'raw_runs': True, **case.get('options', {})})
+                                 'per_run': True, 'raw_runs': True, **case.get('options', {}),
+                                 'rules_override': {**KEEP_RULES, **case.get('options', {}).get('rules_override', {})}})
     assert len(observations) == 1, response
     response.pop('runtime_ms_per_run', None)
     return {'sha256': digest(response), 'raw': response.get('raw_runs'), 'coverage': observations[0]}

@@ -11,6 +11,7 @@ from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.baseline_season import cosmo_season
 from battlesim.api import simulate
 from battlesim.mc import Battle
 
@@ -26,6 +27,7 @@ CASES = [
 ]
 
 
+@cosmo_season(1023)
 def main():
     rows = []
     original = Battle.run

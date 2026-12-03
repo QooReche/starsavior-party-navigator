@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from baseline_season import cosmo_season, KEEP_RULES
 from bench_safe_boundary import (Battle, CASES, api, check_row, digest,
                                  observe, read_oracle, snapshot)
 
@@ -31,6 +32,7 @@ class SafeBoundary(unittest.TestCase):
             with self.subTest(case=case['name']):
                 check_row(case, observe(case), expected[case['name']])
 
+    @cosmo_season(1023)
     def test_observation_preserves_response(self):
         # Extra spd() calls populate caches; prove instrumentation itself does
         # not perturb RNG, ordering, the response, or any raw floating bits.
@@ -39,7 +41,7 @@ class SafeBoundary(unittest.TestCase):
                 observed = observe(case)
                 response = api.simulate(case['party'], case['encounter'],
                                         {'build': 'standard', 'seed': case['seed'],
-                                         'n_runs': 1, 'per_run': True, 'raw_runs': True})
+                                         'n_runs': 1, 'per_run': True, 'raw_runs': True, 'rules_override': KEEP_RULES})
                 response.pop('runtime_ms_per_run', None)
                 self.assertEqual(digest(response), observed['sha256'])
 
