@@ -295,6 +295,46 @@
     }
    ]
   },
+  "1021": {
+   "slots": [
+    {
+     "pos": 0,
+     "flag": "S",
+     "stats": {
+      "NST_NV_RATE_ATK": 5000,
+      "NST_SUPER_ARMOR": 1
+     }
+    },
+    {
+     "pos": 4,
+     "flag": "S",
+     "stats": {
+      "NST_NV_RATE_ATK": 5000,
+      "NST_SUPER_ARMOR": 1
+     }
+    }
+   ]
+  },
+  "1022": {
+   "slots": [
+    {
+     "pos": 0,
+     "flag": "S",
+     "stats": {
+      "NST_NV_RATE_ATK": 5000,
+      "NST_SUPER_ARMOR": 2
+     }
+    },
+    {
+     "pos": 4,
+     "flag": "S",
+     "stats": {
+      "NST_NV_RATE_ATK": 5000,
+      "NST_SUPER_ARMOR": 2
+     }
+    }
+   ]
+  },
   "1301": {
    "slots": [
     {
@@ -799,6 +839,50 @@
      "element": "혼돈"
     }
    ]
+  },
+  "1222": {
+   "slots": [
+    {
+     "pos": 0,
+     "flag": "N",
+     "element": "질서",
+     "stats": {
+      "NST_NV_RATE_ATK": -6000,
+      "NST_NV_RATE_HP": -5000,
+      "NST_SUPER_ARMOR": -1
+     }
+    },
+    {
+     "pos": 1,
+     "flag": "N",
+     "element": "태양",
+     "stats": {
+      "NST_NV_RATE_ATK": -6000,
+      "NST_NV_RATE_HP": -5000,
+      "NST_SUPER_ARMOR": -1
+     }
+    },
+    {
+     "pos": 3,
+     "flag": "N",
+     "element": "별",
+     "stats": {
+      "NST_NV_RATE_ATK": -6000,
+      "NST_NV_RATE_HP": -5000,
+      "NST_SUPER_ARMOR": -1
+     }
+    },
+    {
+     "pos": 4,
+     "flag": "N",
+     "element": "혼돈",
+     "stats": {
+      "NST_NV_RATE_ATK": -6000,
+      "NST_NV_RATE_HP": -5000,
+      "NST_SUPER_ARMOR": -1
+     }
+    }
+   ]
   }
  },
  "stages": {
@@ -936,6 +1020,20 @@
    ]
   },
   "equip|잊혀진 맹세|잊혀진 맹세 XX": {
+   "wave_slots": [
+    [
+     2
+    ]
+   ]
+  },
+  "equip|잊혀진 맹세|잊혀진 맹세 XXⅠ": {
+   "wave_slots": [
+    [
+     2
+    ]
+   ]
+  },
+  "equip|잊혀진 맹세|잊혀진 맹세 XXⅡ": {
    "wave_slots": [
     [
      2
