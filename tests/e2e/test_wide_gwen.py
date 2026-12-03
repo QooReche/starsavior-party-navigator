@@ -147,7 +147,7 @@ def exercise(page, base, width, shots):
     for kind,state,renderer in [('guild','GSR','renderGuildSearch(true)'),('cosmo','CSR','renderCosmoSearch()')]:
         page.evaluate(f'''() => {{MI.info={{units:[]}};growthControlPlace(true);$('out').innerHTML='';$('content').value=contents.findIndex(c=>c.key==='{kind}');
           if('{kind}'==='guild')guildGwenClaim('guildSearch');
-          Object.assign({state},{{phase:'run',phaseSerial:1,msg:'3단계: 상위 팀 확인 중',done:68,total:80,sig:{'gsSig()' if kind=='guild' else 'csSig()'}}});{renderer};}}''')
+          D.guild.search.preset='legacy';Object.assign({state},{{phase:'run',phaseSerial:1,msg:'3단계: 상위 팀 확인 중',done:68,total:80,sig:{'gsSig()' if kind=='guild' else 'csSig()'}}});{renderer};}}''')
         loading_audit(page,scope='#'+kind+'-search')
         if width==1280:
             mutation(page,f'#{kind}-search .gwen-lane-actor{{transform:translateX(-999px)!important}}',lambda:loading_audit(page,scope='#'+kind+'-search'))

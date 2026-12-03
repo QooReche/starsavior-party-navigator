@@ -20,17 +20,22 @@ def owner(p, mode):
         assert not p.locator('#reco-gwen-stage').is_visible(), 'inactive reco wrapper leaves space'
 
 
-def recommendation(p):
-    # Exercise the real button entry and result updater; only worker delivery is controlled.
-    p.evaluate('showReco()')
+def recommendation(p, pending=False):
+    # A pending result can arrive after search starts. New button requests cannot.
+    if not pending:
+        p.evaluate('showReco()')
     p.evaluate('''() => {
       SIMQ.busy=null;SIMQ.screening=false;SIMQ.kick=false;
       const st=cur[$('stage').value];
-      for(const box of Object.values(LASTQ))for(const t of box.rows)
-        SIMQ.res[simSig(st,t)]={n:100,clear:.8,ci:[.7,.9],ta:35,frac:1,u:{}};
+      for(const [party,box] of Object.entries(LASTQ)){
+        SIMQ.scr[scrKey(st,party)]={done:true,order:box.rows.map(t=>UiShared.teamKey(t.keys)),short:false};
+        for(const t of box.rows)
+          SIMQ.res[simSig(st,t)]={n:100,clear:.8,ci:[.7,.9],ta:35,frac:1,u:{}};
+      }
       run(true);
     }''')
     owner(p, 'reco')
+    assert p.locator('#reco-gwen-stage').get_attribute('data-phase')=='result', 'recommendation result was not delivered'
 
 
 def flow(browser, base, width, variant=None):
@@ -42,6 +47,8 @@ def flow(browser, base, width, variant=None):
             page.route('**/'+file+'*',lambda r:r.fulfill(body=source.replace(old,new),content_type='text/html' if file.endswith('html') else 'application/javascript'))
     p=ready(browser,base,width,info=FULL,query='?pm=reco&season=force',setup=setup)
     try:
+        # This contract is the legacy EX/recommendation shared screen.
+        p.evaluate('D.guild.search.preset="legacy"')
         p.select_option('#content',p.evaluate('String(contents.findIndex(c=>c.key==="guild"))'))
         assert 'EX' in p.locator('#stage option:checked').inner_text()
         p.evaluate(FAKE)
@@ -66,14 +73,16 @@ def flow(browser, base, width, variant=None):
         recommendation(p)
         p.evaluate("directNavigate('direct');directNavigate('reco')")
         owner(p,'reco')
-        # Opposite order: recommendation -> a new search, then recommendation mid-search.
+        # Opposite order: recommendation -> search, then a pending recommendation result.
         p.evaluate('stageAuto=false')
         p.locator('#guild-search [data-gs=start]').click()
         p.wait_for_function('stageQueue.length>0')
         owner(p,'guildSearch')
         p.evaluate("directNavigate('direct');directNavigate('reco')")
         owner(p,'guildSearch')
-        recommendation(p)
+        p.evaluate('showReco()')
+        owner(p,'guildSearch')  # Concurrent new recommendations are blocked.
+        recommendation(p,pending=True)
         p.evaluate('stageStep();stageRepeatPhase()')
         owner(p,'reco')
         p.evaluate('stageFlush()')

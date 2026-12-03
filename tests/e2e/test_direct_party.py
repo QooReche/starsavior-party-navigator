@@ -247,7 +247,7 @@ def background_recommendation(browser,base):
 
 
 def no_info_and_restrictions(browser,base):
-    page=ready(browser,base,360,info=None,touch=True)
+    page=ready(browser,base,360,info=None,touch=True,query='?season=force')
     assert page.locator('#start-screen [data-miopen]').is_visible()
     page.locator('#start-screen [data-miopen]').tap();assert page.locator('#drawer').is_visible();page.locator('#dclose').click()
     enter(page);pick_four(page,True)
@@ -259,7 +259,9 @@ def no_info_and_restrictions(browser,base):
     assert '속 '+speed in page.locator('.direct-stats').first.inner_text()
     assert 'dp=' in page.evaluate('shareUrl()')
     page.select_option('#content',page.evaluate("String(contents.findIndex(c=>c.key==='guild'))"))
-    page.wait_for_function("$('direct-state').textContent.includes('아직 안 됨')")
+    assert page.locator('#direct-guild-controls').is_visible()
+    assert '아직 안 됨' not in page.locator('#direct-state').inner_text()
+    assert page.locator('#direct-run').is_enabled()
     assert page.evaluate('DIRECT.draft.slots.every(Boolean)')
     page.close()
 

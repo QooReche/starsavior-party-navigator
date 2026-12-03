@@ -149,7 +149,7 @@ def exercise(page, base, width, shots):
       simProgressSync(document.querySelector('[data-k="progress"]'),__loadSt);
     }''')
     assert page.evaluate('__cancel===document.querySelector("[data-simcancel]") && __face===document.querySelector("#reco-board-lane .gwen-lane-actor")')
-    assert page.locator('[role=progressbar]').get_attribute('aria-valuenow') == '3'
+    assert page.locator('[data-k=progress] .pbar[role=progressbar]').get_attribute('aria-valuenow') == '3'
     # 본선으로 전환해도 공용 진행 레인과 취소 단추를 유지함.
     page.evaluate('''() => {
       LASTQ[1].rows=[];SIMQ.screening=false;SIMQ.loaded=false;
@@ -224,7 +224,7 @@ def exercise(page, base, width, shots):
     for kind, state, renderer in [('guild', 'GSR', 'renderGuildSearch(true)'), ('cosmo', 'CSR', 'renderCosmoSearch()')]:
         page.evaluate(f'''() => {{
           MI.info={{units:[]}};$('content').value=contents.findIndex(c=>c.key==='{kind}');
-          Object.assign({state},{{phase:'run',phaseSerial:1,msg:'1단계: 후보 훑는 중',done:2,total:80,sig:{'gsSig()' if kind=='guild' else 'csSig()'}}});
+          D.guild.search.preset='legacy';Object.assign({state},{{phase:'run',phaseSerial:1,msg:'1단계: 후보 훑는 중',done:2,total:80,sig:{'gsSig()' if kind=='guild' else 'csSig()'}}});
           if('{kind}'==='guild')guildGwenClaim('guildSearch');
           {renderer};
         }}''')
@@ -300,7 +300,7 @@ def search_progress_mutation(browser,base):
             page.evaluate('''() => {
               recoClearTimer();clearTimeout(_rt);MI.info={units:[]};
               $('content').value=contents.findIndex(c=>c.key==='guild');guildGwenClaim('guildSearch');
-              Object.assign(GSR,{phase:'run',phaseSerial:1,msg:'progress fixture',done:2,total:80,sig:gsSig()});
+              D.guild.search.preset='legacy';Object.assign(GSR,{phase:'run',phaseSerial:1,msg:'progress fixture',done:2,total:80,sig:gsSig()});
               renderGuildSearch(true);
             }''')
             try:check_search_lane(page,'guild')

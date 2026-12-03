@@ -14,7 +14,7 @@ window.Worker=class {
  send({type:'stage',msg:'준비 끝'});
  setTimeout(()=>send({type:'stage',msg:'계산 중',completed:50,total:m.n_runs}),40);
  setTimeout(async()=>{const ver=(await fetch('sim/manifest.json').then(r=>r.json())).ver;
- const index=['mogulus','baskerville','disparity'].indexOf(m.teams[0].key);
+ const index=D.cosmoRaid.bosses.findIndex(b=>b.key===m.teams[0].key);if(index<0)throw new Error('unknown boss in direct request');
  send({type:'team',key:m.teams[0].key,result:{ver,n:m.n_runs,clear:.8,ta:35,cosmo:{mean:10000+index*1000,top:12000+index*1000,clear:.8,frac:1},progs:[1],via:{},u:{}}});send({type:'done'});
  },cdDelay);
  }
