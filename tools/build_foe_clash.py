@@ -35,18 +35,21 @@ SLOT = {'ATTACK': '기본기', 'SPECIAL': '특수기', 'HYPER': '궁극기'}
 TARGET_TG = {'NSTT_ENEMY_ONE': '적 단일', 'NSTT_ENEMY_ALL': '적 전체', 'NSTT_MYSELF': '자신', 'NSTT_INVALID': '-'}
 SKILL_TY = {'NST_ACTIVE': '액티브', 'NST_PASSIVE': '패시브', 'NST_REACT': '트리거'}
 PHASE = {'NSEAT_SKILL_START': '스킬 사용 시작 시', 'NSEAT_SKILL_END': '스킬 사용 후', 'NSEAT_DAMAGE_END': '피해 처리 후',
+         'NSEAT_BATTLE_START': '전투 시작 시', 'NSEAT_WAVE_START': '웨이브 시작 시', 'NSEAT_AFTER_SPAWN': '등장 후',
          'NSEAT_DAMAGE_START': '피해 처리 직전', 'NSEAT_DIE': '사망 시', 'NSEAT_TURN_START': '턴 시작 시'}
 TARGET_HEAD = {'NSETT_SELF': '자신', 'NSETT_TARGET': '스킬 대상', 'NSETT_ENEMY_ALL': '적 전체', 'NSETT_MYTEAM_ALL': '아군 전체',
                'NSETT_MYTEAM_ALL_NOT_SELF': '자신 제외 아군 전체'}
 ALL_TARGETS = {'NSETT_ENEMY_ALL', 'NSETT_MYTEAM_ALL', 'NSETT_MYTEAM_ALL_NOT_SELF'}
 # NST -> 데이터북 속성 이름(상태 효과 설명 괄호 안). 표에 없는 NST 는 변환 거절.
 STAT_LABEL = {'NST_NV_RATE_ATK': '공격력%', 'NST_NV_RATE_DEF': '방어력%', 'NST_NV_RATE_HP': '생명력%', 'NST_NV_RATE_TURN_SPEED': '속도%',
+              'NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL': '전체 대상 피해 감소', 'NST_RATE_DAMAGE_SHARE': '피해 분담(수호)',
               'NST_RATE_EFFECT_EVADE': '효과 저항', 'NST_RATE_EFFECT_HIT': '효과 적중', 'NST_RATE_DAMAGE_REDUCE': '피해 감소',
               'NST_RATE_HIT': '명중률', 'NST_RATE_CRITICAL': '치명타 확률', 'NST_RATE_DAMAGE_UP': '피해 증가',
               'NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ONE': '단일 대상 피해 감소',
               'NST_RATE_HEAL_RECEIVE': '받는 회복량', 'NST_RATE_CRITICAL_DAMAGE': '치명타 피해'}
 # 이번 스킬 한정 «능력치 보정» 버프(BI_STAT_*) -> 라벨, 값 종류(RATE=만분율 %, VALUE=정수)
 LOCAL_STAT = {'BI_STAT_NST_RATE_DAMAGE_UP': '피해 증가', 'BI_STAT_NST_RATE_DAMAGE_REDUCE': '피해 감소',
+              'BI_STAT_NST_RATE_PENETRATE_DEF': '방어 관통',
               'BI_STAT_NST_SUPER_ARMOR_DAMAGE': '강인도 피해',
               'BI_STAT_NST_RATE_DAMAGE_UP_ADJUST_MOON': 'vs 달 속성 피해 증가',
               'BI_STAT_NST_RATE_DAMAGE_UP_ADJUST_STAR': 'vs 별 속성 피해 증가',
@@ -169,6 +172,8 @@ class SeConverter:
             raise Unconvertible('조건 %s 형식(키 %s)' % (cid, keys))
         head, body = keys[0], dict(row[keys[0]])
         heads = {'OnMyAttack': '내 공격 시', 'AfterMyAttack': '내 공격 후', 'MyEffectiveHit': '내가 피격될 때',
+                 'AfterAllyAction': '아군 행동 후', 'AllyEffectiveHit': '아군이 피격될 때',
+                 'AllyEffectiveDamageStart': '아군이 피해 받기 직전',
                  'MyEffectiveDamageStart': '내가 피해를 받기 직전', 'MyEffectiveDie': '내가 사망할 때',
                  'OnEnemyNonAttack': '적 비공격 스킬 시', 'AfterEnemyNonAttack': '적 비공격 스킬 후',
                  'OnMyTurnStart': '내 턴 시작 시', 'OnEnemyTurnStart': '적 턴 시작 시'}
@@ -180,11 +185,22 @@ class SeConverter:
             title = '적 비공격 스킬 후'
         parts = []
         self.cond_buffs = []
+        if 'IncludeSelf' in body:
+            parts.append('자신 포함: ' + ('예' if body.pop('IncludeSelf') else '아니오'))
+        if 'ExistAllySpecificBuff' in body:
+            ids = body.pop('ExistAllySpecificBuff')
+            parts.append('ExistAllySpecificBuff: ' + ', '.join(tb.buff_name(b) for b in ids))
+            self.cond_buffs.extend(ids)
         if 'SkillIndex' in body:
             si = {'NSI_SKILL_1_ATTACK': '기본기', 'NSI_SKILL_2_SPECIAL': '특수기', 'NSI_SKILL_3_HYPER': '궁극기'}.get(body.pop('SkillIndex'))
             if si is None:
                 raise Unconvertible('조건 %s SkillIndex 미지원' % cid)
             parts.append('사용 스킬: ' + si)
+        if 'SkillTargetType' in body:
+            target = body.pop('SkillTargetType')
+            if target not in ('NSTT_ENEMY_ALL', 'NSTT_ENEMY_ONE'):
+                raise Unconvertible('조건 %s SkillTargetType 미지원' % cid)
+            parts.append('스킬 대상 유형: ' + ('적 전체' if target == 'NSTT_ENEMY_ALL' else '적 단일'))
         if 'SelfBuffStrId' in body:
             names = []
             for b in body.pop('SelfBuffStrId'):
@@ -199,6 +215,8 @@ class SeConverter:
             parts.append('자신이 보유: ' + ', '.join(names))
             if 'SelfBuffLevelCount' in body:
                 parts.append('중첩수: %d' % body.pop('SelfBuffLevelCount'))
+            if 'SelfBuffLevelCountOver' in body:
+                parts.append('중첩수 이상: %d' % body.pop('SelfBuffLevelCountOver'))
         if 'CasterBuffStrId' in body:
             ids = body.pop('CasterBuffStrId')
             parts.append('시전자가 보유: ' + ', '.join(tb.buff_name(b) for b in ids))
@@ -212,7 +230,11 @@ class SeConverter:
             # «대상 강화효과 보유: 예»(≥1) 와 합치면 0개가 빠지므로 엔진 전용 키 «대상 강화효과 개수 이하»(mc.line_ok)를 쓴다.
             body.pop('TargetPositiveBuff')
             parts.append('대상 강화효과 개수 이하: %d' % body.pop('BuffCountLess'))
-        for key, label in (('TargetNegativeBuff', '대상 약화효과 보유'), ('TargetPositiveBuff', '대상 강화효과 보유'),
+        if body.get('SelfNegativeBuff') is True and body.get('BuffCountLess', 0) > 0:
+            # PC 27103103 NKM.Templets:42785–42816,43520–43538: upper bound includes zero.
+            body.pop('SelfNegativeBuff')
+            parts.append('자신 약화효과 개수 이하: %d' % body.pop('BuffCountLess'))
+        for key, label in (('SelfNegativeBuff', '자신 약화효과 보유'), ('TargetNegativeBuff', '대상 약화효과 보유'), ('TargetPositiveBuff', '대상 강화효과 보유'),
                            ('EnemyPositiveBuff', '적 강화효과 보유'), ('EnemyNegativeBuff', '적 약화효과 보유')):
             if body.get(key) is True:
                 body.pop(key)
@@ -223,6 +245,10 @@ class SeConverter:
             parts.append('대상 브레이크: 예')
         if 'BuffCountLess' in body:
             parts.append('효과 개수 이하: %d' % body.pop('BuffCountLess'))
+        if 'BuffCountOver' in body:
+            parts.append('효과 개수 이상: %d' % body.pop('BuffCountOver'))
+        if 'BuffCount' in body:
+            parts.append('효과 개수: %d' % body.pop('BuffCount'))
         for key, label in (('EnemyAdjustType', 'EnemyAdjustType'), ('NotEnemyAdjustType', 'NotEnemyAdjustType')):
             if key in body:
                 v = ELEM.get(body.pop(key))
@@ -243,6 +269,12 @@ class SeConverter:
             if cond is None:
                 raise Unconvertible('자동 대상 %s 의 조건 행 없음(AutoTargetId=%s)' % (tt, row.get('AutoTargetId')))
             c = dict(cond)
+            if getattr(self, 'native', False) and tt in ('NSETT_AUTO_ENEMY', 'NSETT_AUTO_ENEMY_ONE') and c in ({}, {'FollowSkillTargetType': True}):
+                return '적' + (' 1명' if tt.endswith('_ONE') else ' 전체') + '(자동 지정)'
+            if tt in ('NSETT_AUTO_ALLY', 'NSETT_AUTO_ALLY_ONE') and (
+                    c in ({'IsBoss': True}, {'IsNotSuperArmorBreak': True}) or
+                    set(c) == {'IsSpecificBuff'}):
+                return '아군' + (' 1명' if tt.endswith('_ONE') else ' 전체') + '(자동 지정)'
             if c == {'IsLastDamageTarget': True}:
                 return '적 1명(자동 지정)'
             if set(c) == {'IsSpecificBuff'} and len(c['IsSpecificBuff']) == 1:
@@ -408,6 +440,15 @@ class SeConverter:
             return dict(line='%s 자신에게 능력치 보정 %s %s {이번 스킬에만 적용}' % (head, LOCAL_STAT[bid], val), gl=None, collapse='none', kind='local', se=se_id)
         th = self.target_head(row)
         who = th + '에게'
+        if buff.get('NovaForceDown'):
+            return dict(line='%s %s 노바 포스 -%d' % (head, who, row['NovaForceValue']),
+                        gl=None, collapse='none', kind='nova', se=se_id)
+        if buff.get('EnforceSkill'):
+            slot = {'NSI_SKILL_1_ATTACK': '기본기', 'NSI_SKILL_2_SPECIAL': '특수기', 'NSI_SKILL_3_HYPER': '궁극기'}.get(row.get('EnforceSkillIndex'))
+            if not slot:
+                raise Unconvertible('추가 발동 스킬 칸 미지원')
+            cool = ' {발동 후 %d턴 재발동 불가}' % row['SeCoolTurn'] if row.get('SeCoolTurn') else ''
+            return dict(line='%s %s %s 추가 발동%s' % (head, who, slot, cool), gl=None, collapse='none', kind='extra_cast', se=se_id)
         # 26752678 NKM:2922-2933,3084-3090: 교체는 슬롯 상태를 바꾸는 즉시 효과.
         # 실행은 코스모 Controller만 맡으며 일반 버프를 중복 부여하지 않는다.
         if buff.get('ChangeSkill'):
@@ -441,9 +482,9 @@ class SeConverter:
                         gl=None, collapse='none', kind='cdup', se=se_id,
                         meta=dict(op='cool_up', slot=slot, value=row['SkillCoolturnUpValue']))
         if buff.get('SuperArmorUp'):
-            if row.get('m_BuffTargetType') != 'NSETT_SELF' or 'SuperArmorUpValue' not in row:
+            if 'SuperArmorUpValue' not in row:
                 raise Unconvertible('강인도 회복 형식')
-            return dict(line='%s 자신에게 강인도 %d 회복' % (head, row['SuperArmorUpValue']), gl=None, collapse='none', kind='armor', se=se_id)
+            return dict(line='%s %s 강인도 %d 회복' % (head, who, row['SuperArmorUpValue']), gl=None, collapse='none', kind='armor', se=se_id)
         if buff.get('SpeedGaugeUp') or buff.get('SpeedGaugeDown'):
             if 'SpeedGaugeRate' not in row:
                 raise Unconvertible('행동 게이지 값(SpeedGaugeRate) 없음')
@@ -462,6 +503,9 @@ class SeConverter:
             what = '(강화효과 해제)' if buff.get('DeleteBuff') else '(약화효과 해제)'
             ch = self.chance_prefix(row)
             fl = ' {효과 적중 판정}' if buff.get('EffectHitCheck') else ''
+            if n == 0:
+                return dict(line='%s %s %s〈%s〉 %s%s' % (head, who, ch, '버프 해제' if buff.get('DeleteBuff') else '디버프 해제', what, fl),
+                            gl=None, collapse='none', kind='delete', se=se_id)
             return dict(line='%s %s %s%s 효과 %d개 해제%s' % (head, who, ch, what, n, fl), gl=None, collapse='mul', kind='delete', se=se_id)
         if buff.get('DeleteSpecificBuff'):
             tgt = row.get('DeleteSpecificBuffStrId')
@@ -473,6 +517,11 @@ class SeConverter:
                         gl=None, collapse='none', kind='remove', se=se_id,
                         **({'meta': dict(op='delete_count', name=nm, count=count)} if count else {}))
         if buff.get('AddDamage'):
+            if (row.get('AddTrueDamageByStat') and row.get('AddDamageStatType') == 'NST_HP'
+                    and row.get('AddDamageTargetType') in ('NSETT_SELF', 'NSETT_TARGET')):
+                basis = '자신' if row['AddDamageTargetType'] == 'NSETT_SELF' else '대상'
+                return dict(line='%s %s 연쇄 피해 = %s 생명력×%s%%' % (head, who, basis, fnum(row['AddDamageRate']/100)),
+                            gl=None, collapse='none', kind='chain', se=se_id)
             if row.get('AddDamageStatType') != 'NST_ATK' or row.get('AddDamageTargetType') != 'NSETT_SELF' or 'AddDamageRate' not in row:
                 raise Unconvertible('추가 피해 형식')
             return dict(line='%s %s 연쇄 피해 = 자신 공격력×%s%% (×%s, 방어력 적용)' % (head, who, fnum(row['AddDamageRate'] / 100.0), fnum(tb.damage_scale)),
@@ -488,20 +537,20 @@ class SeConverter:
         life = 'TurnInfinite' in buff and buff.get('TurnInfinite')
         dur = '지속 무한' if life else '%d턴' % row['m_BuffLifeTurn']
         extraction = datafile.load('boss_catalog')['effectExtraction']
-        if not life and row['m_BuffLifeTurn'] <= 0 and not bid.startswith(tuple(extraction['zeroTurnPrefixes'])):
+        if not life and row['m_BuffLifeTurn'] <= 0 and not bid.startswith(tuple(extraction['zeroTurnPrefixes'])) and not getattr(self, 'native', False):
             raise Unconvertible('버프 %s 지속 턴 0' % bid)
         props = self.props_text(stats) if stats else ''
         dot = self.dot_text(buff)
         paren = ' / '.join(x for x in (dur, props) if x)
         barrier = ''
         if buff.get('Barrier'):
-            if row.get('BarrierStatType') != 'NST_HP' or row.get('BarrierTargetType') != 'NSETT_SELF' or 'BarrierRate' not in row:
+            if row.get('BarrierStatType') != 'NST_HP' or row.get('BarrierTargetType') not in ('NSETT_SELF', 'NSETT_TARGET') or 'BarrierRate' not in row:
                 raise Unconvertible('보호막 크기 형식')
-            barrier = ' 보호막 = 자신 생명력×%s%%' % fnum(row['BarrierRate'] / 100.0)
+            barrier = ' 보호막 = %s 생명력×%s%%' % ('대상' if row['BarrierTargetType'] == 'NSETT_TARGET' else '자신', fnum(row['BarrierRate'] / 100.0))
         if buff.get('CanNotDispel'):
             flags.append('해제 불가')
         if buff.get('IsLevel'):
-            if not buff.get('BuffLevelMax') and bid not in extraction['unlimitedStacks']:
+            if not buff.get('BuffLevelMax') and bid not in extraction['unlimitedStacks'] and not getattr(self, 'native', False):
                 raise Unconvertible('버프 %s IsLevel 인데 BuffLevelMax 없음' % bid)
             flags.append('최대 %d중첩' % buff['BuffLevelMax'] if buff.get('BuffLevelMax') else '중첩 상한 없음')
         if row.get('EffectHitCheck', buff.get('EffectHitCheck')):

@@ -23,11 +23,16 @@ const jobs=S.bossJobs(settings,'carnelia',6,[keys],results,cls);
 assert.equal(jobs[0].options.cosmo_raid.step,1);
 assert.equal(jobs[0].options.cosmo_raid.level,6);
 for(const b of G.bosses){
+ assert.equal(b.sim,true);
  assert.equal(C.stepRow(b).step,1);assert.equal(C.stepRow(b).stage,3);
  assert.throws(()=>C.stepRow(b,3));
  assert.throws(()=>C.cosmoScore(G,6,.5,0,4,false,b.key,3));
  assert(C.cosmoScore(G,6,.5,0,4,false,b.key,1)>C.cosmoScore(G,0,.5,0,4,false,b.key,1));
 }
+assert.deepEqual(G.bosses.filter(b=>b.sim===false),[]);
+const allBossJobs=G.bosses.flatMap(b=>S.bossJobs(settings,b.key,18,[keys],results,cls));
+assert.deepEqual(new Set(allBossJobs.map(j=>j.options.cosmo_raid.boss)),new Set(G.season.bossOrder));
+assert(allBossJobs.every(j=>j.options.cosmo_raid.step===1&&j.options.cosmo_raid.level===18));
 // Old explicit step IDs survive order changes and sparse IDs.
 const sparse={key:'sparse',steps:[{step:7},{step:11}]};
 assert.equal(C.stepRow(sparse,7).step,7);assert.equal(C.stepRow(sparse).step,11);

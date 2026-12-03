@@ -39,6 +39,17 @@ def client_member_waves(st, cfg, scale, namespace, src):
                 d.enforce_self = {(sl,text):spec for sl,text,spec in rules['enforceSelf']}
                 d.force_lines = {tuple(row) for row in rules['force']}
                 d.se_meta = {(sl,text):target_type for sl,text,target_type in rules['se']}
+            # Native metadata is paired directly with SE IDs; do not replace it
+            # with the optional databook text matcher (repeated SEs are valid).
+            for key, meta in d.client_se.items():
+                if meta.get('auto'):
+                    d.auto_lines[key] = meta['auto']
+                if meta.get('force'):
+                    d.force_lines.add(key)
+                if meta.get('target'):
+                    d.se_meta[key] = meta['target']
+                if meta.get('enforce_self'):
+                    d.enforce_self[key] = meta['enforce_self']
             d.name, d.role, d.element = member['name'], member['role'], member['element']
             if 'hitStats' in member:
                 d.stats.update(hit=member['hitStats']['NST_RATE_HIT'], evade=member['hitStats']['NST_RATE_EVADE'])

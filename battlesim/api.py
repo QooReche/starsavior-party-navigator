@@ -236,7 +236,7 @@ def _norm_encounter_raw(enc):
         # — starsavior/cosmo_raid.py. boss 생략 = 시즌 자료의 첫 보스(bossOrder[0], 시즌마다 다름)
         from .starsavior.cosmo_raid import build_waves as cosmo_waves, load as cosmo_load
         c = enc['cosmo_raid'] or {}
-        waves, meta = cosmo_waves(c.get('boss') or cosmo_load()['season']['bossOrder'][0], c.get('step'), int(c.get('level', 0)))
+        waves, meta = cosmo_waves(c.get('boss') or cosmo_load()['season']['bossOrder'][0], c.get('step'), int(c.get('level', 0)), adapter=c.get('adapter'))
         if turn_limit is None:
             turn_limit = meta['turn_limit']
         fx, unknown = parse_fx(fx_texts or [])
@@ -480,6 +480,12 @@ def _simulate(party_spec, encounter_spec, o, seed, n_runs, mc, opts, shared=None
         raise ValueError('party_spec 이 비어 있음')
     if o.get('cosmo_raid') and 'cosmo_raid' not in encounter_spec:
         encounter_spec = dict(encounter_spec, cosmo_raid=o['cosmo_raid'])     # options.cosmo_raid 로도 받음(encounter 가 우선)
+    if not mc['client_se_27103103'] and encounter_spec.get('cosmo_raid'):
+        from .starsavior import cosmo_raid as cosmo_client
+        c = encounter_spec['cosmo_raid']
+        boss = cosmo_client.boss_data(c.get('boss') or cosmo_client.load()['season']['bossOrder'][0])
+        if cosmo_client.step_row(boss, c.get('step')).get('clientEvidence'):
+            encounter_spec = dict(encounter_spec, cosmo_raid=dict(c, adapter='stage'))
     waves, turn_limit, fx, fx_unknown, meta = _shared_encounter(encounter_spec, shared)
     if meta.get('guild') and 'guild_boss' not in (o.get('rules_override') or {}):
         mc = dict(mc, guild_boss='on')     # 길방 전투에서만 BFB 상태 기계를 켠다(명시하면 그 값)

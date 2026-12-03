@@ -89,7 +89,42 @@
        "slot": 2,
        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:112037"
       }
-     ]
+     ],
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03",
+        "skills": [
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_ATTACK",
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL",
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_HYPER",
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE1",
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE2",
+         "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 3820,
+         "def": 3000,
+         "spd": 150,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 15
+        },
+        "level": 1,
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:112037",
+        "$module": "monster-18924d51f57815c534ece863ec586b6911721a2775a1fc633f82549cbb58f58c"
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
     }
    ],
    "levels": [
@@ -400,11 +435,12 @@
      "boss": true
     }
    ],
+   "adapter": "client",
    "$module": "cosmo-7cb3e808440d4e6198ebcf6f42e031a8036152e8a9f5507161195c40d4709c4d"
   },
   {
-   "sim": false,
-   "simNote": "밤의 절망: 클라 효과 지원 미완료",
+   "sim": true,
+   "simNote": null,
    "raidGroupId": 10562,
    "map": "MAP_BATTLE_DIRAC_WELL_STAR",
    "difficultyGroupId": 1014,
@@ -471,7 +507,7 @@
         "slot": 0,
         "spawn": "S",
         "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113315",
-        "$module": "monster-28bf7d99f79690281d212e5daf1df353cb93ac816a1e81dbecb3f1e589be9a51"
+        "$module": "monster-547a9704c7840bf86f853fea9ec882435d399f0365692831f53ae55da6d10f12"
        },
        {
         "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_03",
@@ -501,7 +537,7 @@
         "slot": 2,
         "spawn": "S",
         "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113507",
-        "$module": "monster-139501c3a587c25cc112251b4d71fd57241538a8894121e6ce1b35eb540714d5"
+        "$module": "monster-12e1795a4eeb634703cc982faee7d5ce73b7a0ad5dbbc15ebf92d8a85be8c86e"
        },
        {
         "unit": "NKM_UNIT_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_03",
@@ -528,7 +564,7 @@
         "slot": 4,
         "spawn": "S",
         "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113411",
-        "$module": "monster-0964923636537dafcc236e729b9a2e4789da31f951e4d9c0dd9e38e407ef6982"
+        "$module": "monster-d03c57575f8503d0aa613e945af50c49ee71eaba1b4c579d2ceefae2b4881e8b"
        }
       ]
      ],
@@ -853,183 +889,6 @@
      "boss": false
     }
    ],
-   "unsupported": [
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_ATTACK_02",
-     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:36973"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE1_01",
-     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:36991"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_01",
-     "reason": "보호막 크기 형식",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37003"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_03",
-     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37032"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_LEFT_COSMO_01_PASSIVE2_04",
-     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37046"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_01",
-     "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37167"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_02",
-     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37181"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_02",
-     "reason": "자동 대상 조건 {'IsNotSuperArmorBreak': True} 문구 미정(AutoTargetId=46)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37211"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_03",
-     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37225"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_04",
-     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37279"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_01",
-     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37297"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_02",
-     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37309"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_03",
-     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37322"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_05",
-     "reason": "조건 8400 머리 AfterAllyAction 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37348"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_01",
-     "reason": "조건 56500 머리 AllyEffectiveDamageStart 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37362"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_02",
-     "reason": "조건 56012 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37376"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_03",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37391"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_04",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37404"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_05",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37419"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_06",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37432"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_07",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37447"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_08",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37460"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_09",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37475"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_10",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37488"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_11",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37503"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_12",
-     "reason": "조건 56013 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37516"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_13",
-     "reason": "조건 6008 머리 AllyEffectiveHit 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37531"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_01",
-     "reason": "보호막 크기 형식",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37545"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_02",
-     "reason": "속성 NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL 의 데이터북 이름을 모름",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37561"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_03",
-     "reason": "추가 피해 형식",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37574"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_ATTACK_02",
-     "reason": "버프 BI_STAT_NST_RATE_PENETRATE_DEF 지속 턴 0",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37076"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE1_01",
-     "reason": "발동 시점 NSEAT_WAVE_START 미지원",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37094"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_01",
-     "reason": "보호막 크기 형식",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37106"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_03",
-     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37135"
-    },
-    {
-     "se": "COND_MON_NIGHT_DESPAIR_WHITE_RIGHT_COSMO_01_PASSIVE2_04",
-     "reason": "자동 대상 조건 {'IsBoss': True} 문구 미정(AutoTargetId=50)",
-     "source": "CLIENT_SE_TEMPLET_SKILL_2.json:37149"
-    }
-   ],
    "$module": "cosmo-ace1fc0009600a1937800cff7b06eaf113a55a7ea2e379104625f63bea3a38a1"
   },
   {
@@ -1088,7 +947,42 @@
        "slot": 2,
        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113217"
       }
-     ]
+     ],
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_03",
+        "skills": [
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_SPECIAL",
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_HYPER",
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE2",
+         "NKM_UNIT_MON_MAID_LANTERN_DARK_BOSS_COSMO_01_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 15
+        },
+        "level": 1,
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:113217",
+        "$module": "monster-1bbc0633cba7be3846e370a83f103898af5ffd00096ec8b51033d2df0ae87faa"
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
     }
    ],
    "levels": [
@@ -1399,6 +1293,7 @@
      "boss": true
     }
    ],
+   "adapter": "client",
    "$module": "cosmo-ca9dcf60f52e3780b7eb38e2507d507d5eeb6d5d8b02df68705d57813d5b8d7b"
   }
  ],
@@ -1442,49 +1337,52 @@
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940031,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_04",
-   "num": 4,
-   "name": "폭주 : 불굴",
-   "desc": "적 보스의 강인도 최대치가 5 증가합니다.",
-   "kind": "armor",
+   "id": 940141,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_15",
+   "num": 15,
+   "name": "폭주 : 억제",
+   "desc": "적 보스가 스킬 사용 후 아군의 노바 포스를 2 감소시킵니다.",
+   "kind": "native_se",
    "params": {
-    "add": 5
-   },
-   "target": "MONSTER_BOSS"
-  },
-  {
-   "id": 940082,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09_02",
-   "num": null,
-   "name": "폭주 : 탈진",
-   "desc": "모든 적이 타격 후 대상의 행동 게이지를 10% 감소시킵니다.",
-   "kind": null,
-   "params": {},
-   "target": "ALL"
-  },
-  {
-   "id": 940091,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_10",
-   "num": 10,
-   "name": "폭주 : 상흔",
-   "desc": "적 보스가 타격 후 대상에게 100% 확률로 2턴 간 출혈을 발생시킵니다.",
-   "kind": "bleed",
-   "params": {
-    "chance": 100,
-    "turns": 2
-   },
-   "target": "MONSTER_BOSS"
-  },
-  {
-   "id": 940101,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_11",
-   "num": 11,
-   "name": "폭주 : 파쇄",
-   "desc": "적 보스가 타격 시 강인도 피해가 1 증가합니다.",
-   "kind": "tough",
-   "params": {
-    "add": 1
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 억제",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[스킬 사용 후] 적 1명(자동 지정)에게 노바 포스 -2"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_15",
+       "ef": "[스킬 사용 후] 적 1명(자동 지정)에게 노바 포스 -2",
+       "meta": {
+        "native": true,
+        "force": true,
+        "target": "NSETT_AUTO_ENEMY_ONE",
+        "buff": {
+         "name": "노바 포스 감소",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        },
+        "auto": {
+         "one": true,
+         "ally": false,
+         "f": []
+        }
+       }
+      }
+     ]
+    }
    },
    "target": "MONSTER_BOSS"
   },
@@ -1494,41 +1392,115 @@
    "num": 14,
    "name": "폭주 : 저항",
    "desc": "적 보스가 스킬 사용 후 자신의 약화 효과를 2개 해제합니다.",
-   "kind": null,
-   "params": {},
-   "target": "MONSTER_BOSS"
-  },
-  {
-   "id": 940141,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_15",
-   "num": 15,
-   "name": "폭주 : 억제",
-   "desc": "적 보스가 스킬 사용 후 아군의 노바 포스를 2 감소시킵니다.",
-   "kind": null,
-   "params": {},
-   "target": "MONSTER_BOSS"
-  },
-  {
-   "id": 940191,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_20",
-   "num": 20,
-   "name": "폭주 : 역류",
-   "desc": "적 보스가 피격 시 타격자가 약화 효과 상태이면 자신의 행동 게이지를 10% 증가시킵니다.",
-   "kind": "backflow",
+   "kind": "native_se",
    "params": {
-    "pct": 10
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 저항",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[스킬 사용 후] 자신에게 (약화효과 해제) 효과 2개 해제"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_14",
+       "ef": "[스킬 사용 후] 자신에게 (약화효과 해제) 효과 2개 해제",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_SELF",
+        "buff": {
+         "name": "디버프 해제",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        }
+       }
+      }
+     ]
+    }
    },
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940211,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_22",
-   "num": 22,
-   "name": "폭주 : 조율",
-   "desc": "적 보스가 타격 후 대상의 궁극기 쿨타임을 1턴 증가시킵니다. ",
-   "kind": "ult_cd",
+   "id": 940331,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_34",
+   "num": 34,
+   "name": "폭주 : 보복",
+   "desc": "적 보스가 한 턴에 2번 이상 피격 후 적 전체에게 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다. ",
+   "kind": "native_se",
    "params": {
-    "turns": 1
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 보복",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[피해 처리 후] (조건: 내가 피격될 때) 자신에게 〈폭주 : 보복〉 (1턴) {해제 불가}",
+      "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 폭주 : 보복; 효과 개수: 2]) 적 전체에게 연쇄 피해 = 자신 공격력×30% (×1.85, 방어력 적용)"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_34",
+       "ef": "[피해 처리 후] (조건: 내가 피격될 때) 자신에게 〈폭주 : 보복〉 (1턴) {해제 불가}",
+       "meta": {
+        "native": true,
+        "force": true,
+        "target": "NSETT_SELF",
+        "buff": {
+         "name": "폭주 : 보복",
+         "category": "marker",
+         "clock": "any_turn",
+         "unique": true,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        }
+       }
+      },
+      {
+       "order": 1,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_34_02",
+       "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 폭주 : 보복; 효과 개수: 2]) 적 전체에게 연쇄 피해 = 자신 공격력×30% (×1.85, 방어력 적용)",
+       "meta": {
+        "native": true,
+        "force": true,
+        "target": "NSETT_ENEMY_ALL",
+        "buff": {
+         "name": "특수 피해(번개)",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        },
+        "chain": {
+         "buff": 2510,
+         "retarget": false
+        },
+        "damage_type": "ADT_NORMAL"
+       }
+      }
+     ]
+    }
    },
    "target": "MONSTER_BOSS"
   },
@@ -1545,6 +1517,139 @@
    "target": "MONSTER_BOSS"
   },
   {
+   "id": 940031,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_04",
+   "num": 4,
+   "name": "폭주 : 불굴",
+   "desc": "적 보스의 강인도 최대치가 5 증가합니다.",
+   "kind": "armor",
+   "params": {
+    "add": 5
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940211,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_22",
+   "num": 22,
+   "name": "폭주 : 조율",
+   "desc": "적 보스가 타격 후 대상의 궁극기 쿨타임을 1턴 증가시킵니다. ",
+   "kind": "ult_cd",
+   "params": {
+    "turns": 1
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940341,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_35",
+   "num": 35,
+   "name": "폭주 : 소멸",
+   "desc": "적 보스의 주는 피해량이 75% 증가합니다.",
+   "kind": "native_se",
+   "params": {
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 소멸",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[전투 시작 시] 자신에게 〈피해량 증가율 스탯(무한 턴)〉 (지속 무한 / 피해 증가 +75%) {해제 불가}"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_35",
+       "ef": "[전투 시작 시] 자신에게 〈피해량 증가율 스탯(무한 턴)〉 (지속 무한 / 피해 증가 +75%) {해제 불가}",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_SELF",
+        "buff": {
+         "name": "피해량 증가율 스탯(무한 턴)",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": true,
+         "dead_keep": true,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940082,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09_02",
+   "num": null,
+   "name": "폭주 : 탈진",
+   "desc": "모든 적이 타격 후 대상의 행동 게이지를 10% 감소시킵니다.",
+   "kind": "native_se",
+   "params": {
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 탈진",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[스킬 사용 후] (조건: 내 공격 후) 적 전체(자동 지정)에게 행동 게이지 10%p 감소 {효과 적중 판정}"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09_02",
+       "ef": "[스킬 사용 후] (조건: 내 공격 후) 적 전체(자동 지정)에게 행동 게이지 10%p 감소 {효과 적중 판정}",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_AUTO_ENEMY",
+        "buff": {
+         "name": "행동 게이지 감소",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        },
+        "auto": {
+         "one": false,
+         "ally": false,
+         "f": [
+          "follow"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "target": "ALL"
+  },
+  {
+   "id": 940101,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_11",
+   "num": 11,
+   "name": "폭주 : 파쇄",
+   "desc": "적 보스가 타격 시 강인도 피해가 1 증가합니다.",
+   "kind": "tough",
+   "params": {
+    "add": 1
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
    "id": 940301,
    "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_31",
    "num": 31,
@@ -1557,23 +1662,28 @@
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940331,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_34",
-   "num": 34,
-   "name": "폭주 : 보복",
-   "desc": "적 보스가 한 턴에 2번 이상 피격 후 적 전체에게 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다. ",
-   "kind": null,
-   "params": {},
+   "id": 940091,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_10",
+   "num": 10,
+   "name": "폭주 : 상흔",
+   "desc": "적 보스가 타격 후 대상에게 100% 확률로 2턴 간 출혈을 발생시킵니다.",
+   "kind": "bleed",
+   "params": {
+    "chance": 100,
+    "turns": 2
+   },
    "target": "MONSTER_BOSS"
   },
   {
-   "id": 940341,
-   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_35",
-   "num": 35,
-   "name": "폭주 : 소멸",
-   "desc": "적 보스의 주는 피해량이 75% 증가합니다.",
-   "kind": null,
-   "params": {},
+   "id": 940191,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_20",
+   "num": 20,
+   "name": "폭주 : 역류",
+   "desc": "적 보스가 피격 시 타격자가 약화 효과 상태이면 자신의 행동 게이지를 10% 증가시킵니다.",
+   "kind": "backflow",
+   "params": {
+    "pct": 10
+   },
    "target": "MONSTER_BOSS"
   }
  ],

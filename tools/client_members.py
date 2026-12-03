@@ -38,9 +38,9 @@ class ClientMembers:
             candidates = [i for i in candidates if all(raw['s'][si]['n'] in allowed_names for si in raw['u'][i]['sk'])]
         # 같은 스킬 이름의 다른 변형을 조용히 선택하지 않는다.
         variants = {digest([raw['s'][si] for si in raw['u'][i]['sk']]) for i in candidates}
-        if candidates and len(variants) != 1:
+        if candidates and len(variants) != 1 and not getattr(self, 'native', False):
             raise ValueError('스킬 변형 구별 필요: ' + sp['UnitStrId'])
-        ui = candidates[0] if candidates else None
+        ui = candidates[0] if candidates and not getattr(self, 'native', False) else None
         base = dict(b=[st['m_StatData'].get(k, 0) for k in SK_NST], gw=[growth.get(k, 0) for k in SK_NST[:3]])
         ak = {v[1]: i for i, v in enumerate(raw['ak'])}
         stats, lev = foe_stats(raw, base, {'a': [[ak[k], v] for k, v in sp.get('AddStatData', {}).items()]}, {'lv': level})
@@ -80,15 +80,25 @@ class ClientMembers:
     def definition(self, u, base):
         tb = self.tb
         tb.load_effects(self.static)
-        sb = SkillBuilder(tb, SeConverter(tb), db_shapes(self.raw))
+        conv = SeConverter(tb)
+        conv.native = getattr(self, 'native', False)
+        sb = SkillBuilder(tb, conv, db_shapes(self.raw))
         skills = []
         for sid in u['m_listSkill']:
             sk = tb.skill[sid]
             ef, gl, _, lv = sb.ef_for(sid)
+            native_se = []
+            if conv.native:
+                # Preserve every SE in table order, including repeated identical
+                # grant/delete pairs. Text collapsing loses their interleaving.
+                from tools.client_se import convert_skill
+                ef, gl, native_se = convert_skill(tb, conv, lv)
             slot = next((v for k,v in [('ATTACK','기본기'), ('SPECIAL','특수기'), ('HYPER','궁극기')] if sid.endswith('_'+k)), '패시브')
             d = dict(id=sid, sl=slot, n=tb.ko(sk['m_SkillName']), ty=SKILL_TY[sk['m_NKM_SKILL_TYPE']],
                      tg={**TARGET_TG, 'NSTT_REACT_ENEMY_TARGET': '적 단일'}[sk['m_TARGET_TYPE']], cd=sk.get('m_CoolTurn'), ab=sk.get('SuperArmorBreakValue',0),
                      d1=clean_markup(tb.ko(lv.get('SkillLevelDesc'))), ef=ef, gl=gl)
+            if conv.native:
+                d['se'] = native_se
             dt = tb.dt.get(sk.get('DTStrID'), {})
             if dt.get('AtkFactor'):
                 d['dm'] = '공격력×%g%%' % (dt['AtkFactor']/100)
@@ -110,5 +120,7 @@ class ClientMembers:
                     immune.append(dict(n=name))
         unit = dict(base, n=tb.ko(u['m_UnitNameString']), r=ROLE[u['m_NKM_UNIT_ROLE_TYPE']],
                     el=ELEM[u['NKM_UNIT_ADJUST_TYPE']], g='보스' if u['NKM_UNIT_GRADE']=='NUG_BOSS' else '일반',
-                    k={**ATTACK_KIND, 'UAT_VOID': '공허', 'UAT_ELEMENT': '원소'}[u['UnitAttackTagType']], sk=list(range(len(skills))), im=immune)
-        return dict(u=[unit], s=skills, x=[], ak=self.raw['ak'], unmodeled=sb.unmodeled)
+                    k={**ATTACK_KIND, 'UAT_VOID': '공허', 'UAT_ELEMENT': '원소', 'UAT_SPIRIT': '정신', 'UAT_PIERCE': '관통'}[u['UnitAttackTagType']], sk=list(range(len(skills))), im=immune)
+        if conv.native:
+            unit['native_se'] = True
+        return dict(u=[unit], s=skills, x=[], ak=self.raw['ak'], unmodeled=[] if conv.native else sb.unmodeled)

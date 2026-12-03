@@ -308,6 +308,18 @@ def build(T, season_id, game_build):
                      and c['MyEffectiveDamageStart']['EnemyPositiveBuff'] is True and c['MyEffectiveDamageStart']['BuffCountLess'] > 0,
                      'few_buff_guard SE·조건 구조 변경')
                 params = {'pct': se['Stats'][0]['NKM_STAT_TYPE_RATE'] // 100, 'maxBuffs': c['MyEffectiveDamageStart']['BuffCountLess']}
+        if kind is None and season_id == 1024:
+            from tools.build_foe_cosmo import ClientTables
+            from tools.build_foe_clash import SeConverter
+            from tools.client_se import convert_skill
+            tb = ClientTables(T)
+            tb.se.update(se_battle)
+            conv = SeConverter(tb)
+            conv.native = True
+            ef, gl, entries = convert_skill(tb, conv, {'SkillLevelSE': e['BattleEffectSeStrId']})
+            kind = 'native_se'
+            params = {'skill': dict(sl='패시브', n=plain(e.get('BattleEffectName')), ty='패시브', tg='자신',
+                                   ef=ef, gl=gl, se=entries)}
         effects[eid] = dict(id=eid, key=e['BattleEffectStrId'], num=num, name=plain(e.get('BattleEffectName')), desc=desc, kind=kind,
                             params=params, target=e.get('BteamEffectTarget'))
 
@@ -369,6 +381,8 @@ def build(T, season_id, game_build):
         name = plain(r3['BattleName'])
         sim = cosmo_adapter(key) != 'stage' or all(databook_stage_ok(name, s['stage']) for s in steps)
         adapter, blockers = cosmo_adapter(key), []
+        if season_id == 1024:
+            adapter = 'client'
         # Single API steps may use a different databook stage. Validate that
         # bridge, then fall back to exact client extraction if it does not match.
         if adapter == 'client' or any(s['step'] != s['stage'] for s in steps):
@@ -378,6 +392,8 @@ def build(T, season_id, game_build):
             for st, battle in zip(steps, rows):
                 script = load(T / 'plain' / battle['BattleTempletFileName'].replace('.txt', '.json'))
                 sp = script['Waves'][0]['TeamBSpawnList']
+                if season_id == 1024 and cosmo_adapter(key) == 'stage':
+                    st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
                 if adapter == 'stage':
                     try:
                         st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)

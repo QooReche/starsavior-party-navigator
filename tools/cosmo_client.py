@@ -8,6 +8,7 @@ from battlesim.starsavior.foe import load_foe, stage_waves
 
 
 class CosmoMembers(ClientMembers):
+    native = True
     def __init__(self, tables):
         self.static = Path(tables)
         self.tb = ClientTables(tables)
@@ -25,6 +26,7 @@ class CosmoMembers(ClientMembers):
         tb, result = self.tb, []
         u = tb.units[sp['UnitStrId']]
         conv = SeConverter(tb)
+        conv.native = self.native
         for sid in u['m_listSkill']:
             for lv in tb.level[tb.skill[sid]['SkillLevelGroup']]:
                 for seid in lv.get('SkillLevelSE', []):

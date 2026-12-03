@@ -207,10 +207,12 @@ def _donor_immune(b, src):
     raise ValueError('면역 목록을 빌려 올 같은 면역 그룹 보스가 없음: %r' % (b['key'],))
 
 
-def build_waves(boss, step=None, level=0, src=SRC):
+def build_waves(boss, step=None, level=0, src=SRC, adapter=None):
     """-> (waves[[def]], meta). boss = key/한글 이름, step = 표의 Step, level = 해당 난이도 그룹 레벨."""
     b = boss_by_name(boss, src) if not isinstance(boss, dict) else boss
     st = step_row(b, step)
+    if adapter is not None and (adapter != 'stage' or not st.get('clientEvidence')):
+        raise ValueError('대조용 stage 어댑터가 없는 보스')
     step = st['step']
     if isinstance(level, bool) or not isinstance(level, int):
         raise ValueError('난이도 레벨은 정수: %r' % (level,))
@@ -222,7 +224,7 @@ def build_waves(boss, step=None, level=0, src=SRC):
     G = load(src)
     registration = cosmo_registration(b['key'], src)
     cfg = dict(boss=b['key'], step=step, level=level, row=row, season_buffs=b['seasonBuffs'], effects=effect_table(src),
-               model=b.get('adapter', registration['adapter']), bel=G.get(registration.get('modelData')),
+               model=adapter or b.get('adapter', registration['adapter']), bel=G.get(registration.get('modelData')),
                mechanics=registration.get('mechanics', []), isBoss=True)
     waves = cosmo_waves(b, cfg, st, row, src)
     meta = dict(content='cosmo_raid', tab=b['name'], name='%s Step %d%s' % (b['name'], step, (' Lv%d' % level) if level else ''),
@@ -268,6 +270,21 @@ def stage_model_waves(b, cfg, st, row, src):
 
 def client_model_waves(b, cfg, st, row, src):
     from .client_members import client_member_waves
+    from copy import deepcopy
+    extra = [cfg['effects'][eid] for eid in (row['effects'] if row else [])
+             if cfg['effects'][eid]['kind'] == 'native_se']
+    if extra:
+        st = deepcopy(st)
+        for wave in st['waves']:
+            for member in wave:
+                raw = member['definition']
+                for effect in extra:
+                    target = effect['target']
+                    if target not in ('ALL', 'MONSTER_BOSS'):
+                        raise ValueError('클라 챌린지 적용 대상 미지원: ' + str(target))
+                    if target == 'ALL' or member['boss']:
+                        raw['u'][0]['sk'].append(len(raw['s']))
+                        raw['s'].append(effect['params']['skill'])
     waves = client_member_waves(st, cfg, lambda s: _scale_stats(s, row), 'cosmo', src)
     for wave in waves:
         for d in wave:
@@ -424,7 +441,9 @@ class Controller(BaseController):
         for eid in (row['effects'] if row else []):
             e = cfg['effects'][eid]
             k, p = e['kind'], e['params']
-            if k == 'single_red':
+            if k == 'native_se' and cfg['model'] == 'client':
+                continue  # SE definitions participate in the normal battle event loop.
+            elif k == 'single_red':
                 self._put(boss, CH_SINGLE, {'단일 대상 피해 감소': p['pct']})
             elif k == 'speed':
                 self._put(boss, CH_SPEED, {'속도%': p['pct']})

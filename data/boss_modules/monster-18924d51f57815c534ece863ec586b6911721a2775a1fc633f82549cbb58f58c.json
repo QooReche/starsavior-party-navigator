@@ -1,0 +1,453 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     3820,
+     3000,
+     150,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     15
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "데모라이기스 : 알파",
+    "r": "디펜더",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "공허",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_ATTACK",
+    "sl": "기본기",
+    "n": "불타는 재앙",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 1,
+    "d1": "적을 향해 주먹을 내려찍어 공격합니다. 자신에게 [끝없는 장막]을 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈끝없는 장막〉 (지속 무한 / 피해 증가 +3%, 전체 대상 피해 감소 +3%)"
+    ],
+    "gl": [
+     {
+      "n": "끝없는 장막",
+      "k": "강화",
+      "d": "주는 피해량이 3% 증가하고 전체 공격으로 받는 피해량이 3% 감소합니다. 해당 강화 효과는 추가 적용이 가능합니다.",
+      "x": "피해 증가 +3%, 전체 대상 피해 감소 +3% / 지속 무한"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_ATTACK_01",
+      "ef": "[스킬 사용 후] 자신에게 〈끝없는 장막〉 (지속 무한 / 피해 증가 +3%, 전체 대상 피해 감소 +3%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "끝없는 장막",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×65%"
+   },
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL",
+    "sl": "특수기",
+    "n": "붕괴의 파동",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 4,
+    "ab": 1,
+    "d1": "거대한 파동을 불러 일으켜 적 전체를 공격합니다. 적에게 100% 확률로 2턴 간 [방어력 감소]를 발생시킵니다. 타격 후 자신에게 적용된 [끝없는 장막]의 개수가 4개 이상이면 100% 확률로 적 전체의 강화 효과를 모두 해제하고 6개 이상이면 적에게 100% 확률로 1턴 간 [강화 불가]를 추가로 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈방어력 감소〉 (2턴 / 방어력% -30%) {효과 적중 판정}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 끝없는 장막; 효과 개수 이상: 4]) 적 전체에게 〈버프 해제〉 (강화효과 해제) {효과 적중 판정}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 끝없는 장막; 효과 개수 이상: 6]) 적 전체에게 〈강화 불가〉 (1턴) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "방어력 감소",
+      "k": "약화",
+      "d": "방어력이 30% 감소합니다.",
+      "x": "방어력% -30% / 2턴"
+     },
+     {
+      "n": "강화 불가",
+      "k": "약화",
+      "d": "지속 턴 동안 모든 강화 효과가 적용되지 않습니다. 약화 효과 해제로 해제될 수 있습니다.",
+      "x": "1턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL_01",
+      "ef": "[스킬 사용 후] 적 전체에게 〈방어력 감소〉 (2턴 / 방어력% -30%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "방어력 감소",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL_02",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 끝없는 장막; 효과 개수 이상: 4]) 적 전체에게 〈버프 해제〉 (강화효과 해제) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_SPECIAL_03",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 끝없는 장막; 효과 개수 이상: 6]) 적 전체에게 〈강화 불가〉 (1턴) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "강화 불가",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×240%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_HYPER",
+    "sl": "궁극기",
+    "n": "심판의 황혼",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 4,
+    "ab": 2,
+    "d1": "압축된 에너지를 던져 적 전체를 공격합니다. 타격 시 자신에게 적용된 [끝없는 장막]의 개수가 3개 이상이면 피해량이 20% 증가하고 5개 이상이면 피해량이 추가로 20% 증가합니다.",
+    "ef": [
+     "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 끝없는 장막; 효과 개수 이상: 3]) 자신에게 능력치 보정 피해 증가 +20% {이번 스킬에만 적용}",
+     "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 끝없는 장막; 효과 개수 이상: 5]) 자신에게 능력치 보정 피해 증가 +20% {이번 스킬에만 적용}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_HYPER_01",
+      "ef": "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 끝없는 장막; 효과 개수 이상: 3]) 자신에게 능력치 보정 피해 증가 +20% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "피해량 증가율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_HYPER_02",
+      "ef": "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 끝없는 장막; 효과 개수 이상: 5]) 자신에게 능력치 보정 피해 증가 +20% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "피해량 증가율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×320%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE1",
+    "sl": "패시브",
+    "n": "잠식하는 서광",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "타격 후 공격력과 효과 저항이 2%씩 증가합니다. 최대 10회 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈잠식하는 서광〉 (지속 무한 / 공격력% +2%, 효과 저항 +2%) {최대 10중첩}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE1_01",
+      "ef": "[스킬 사용 후] 자신에게 〈잠식하는 서광〉 (지속 무한 / 공격력% +2%, 효과 저항 +2%) {최대 10중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "잠식하는 서광",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE2",
+    "sl": "패시브",
+    "n": "드러나는 파멸의 장막",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "피격 후 자신이 보유한 약화 효과가 1개 이하이면 자신의 행동 게이지를 20% 증가시킵니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신 약화효과 개수 이하: 1]) 자신에게 행동 게이지 20%p 증가"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE2_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신 약화효과 개수 이하: 1]) 자신에게 행동 게이지 20%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE3",
+    "sl": "패시브",
+    "n": "거듭된 파국",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "스킬 사용 후 피해량이 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈거듭된 파국〉 (지속 무한 / 피해 증가 +5%) {중첩 상한 없음}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DEMORAIGIS_CORE_LIGHT_BOSS_COSMO_03_PASSIVE3_01",
+      "ef": "[스킬 사용 후] 자신에게 〈거듭된 파국〉 (지속 무한 / 피해 증가 +5%) {중첩 상한 없음}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "거듭된 파국",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "데모라이기스 : 알파",
+ "role": "디펜더",
+ "element": "혼돈"
+}

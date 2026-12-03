@@ -1,0 +1,1213 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     20
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "밤의 절망",
+    "r": "스트라이커",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "공허",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "거시공동",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 0,
+    "ab": 1,
+    "d1": "밤의 절망이 공허의 힘으로 적 전체를 공격합니다. 강인도 격파 상태가 아닌 아군 전체의 강인도를 1 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 1 회복",
+     "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_01",
+      "ef": "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 1 회복",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY",
+       "buff": {
+        "name": "강인도 회복",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": false,
+        "ally": true,
+        "f": [
+         "not_broken"
+        ]
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_ATTACK_02",
+      "ef": "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "방어력 관통율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×220%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "멸성",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 2,
+    "ab": 1,
+    "d1": "밤의 절망이 날카로운 참격으로 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 강인도 격파 상태가 아닌 아군 전체의 강인도를 2 회복합니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+     "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 2 회복",
+     "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}"
+    ],
+    "gl": [
+     {
+      "n": "회복 불가",
+      "k": "약화",
+      "d": "모든 회복효과를 받을 수 없게 됩니다.",
+      "x": "받는 회복량 -1000% / 2턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_01",
+      "ef": "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "회복 불가",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_02",
+      "ef": "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 2 회복",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY",
+       "buff": {
+        "name": "강인도 회복",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": false,
+        "ally": true,
+        "f": [
+         "not_broken"
+        ]
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_SPECIAL_03",
+      "ef": "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "방어력 관통율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×300%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "편애의 폭정",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 3,
+    "ab": 2,
+    "d1": "밤의 절망이 공허의 힘을 개방해 적 전체를 공격합니다. 적 전체에게 100% 확률로 2턴 간 [회복 불가]를 발생시키고 자신을 제외한 아군 전체에게 3턴 간 [속도 증가]와 [공격력 증가]를 발생시킵니다. 타격 시 대상의 방어력을 100% 관통합니다.",
+    "ef": [
+     "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+     "[스킬 사용 후] 자신 제외 아군 전체에게 〈속도 증가〉 (3턴 / 속도% +20%)",
+     "[스킬 사용 후] 자신 제외 아군 전체에게 〈공격력 증가〉 (3턴 / 공격력% +30%)",
+     "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}"
+    ],
+    "gl": [
+     {
+      "n": "회복 불가",
+      "k": "약화",
+      "d": "모든 회복효과를 받을 수 없게 됩니다.",
+      "x": "받는 회복량 -1000% / 2턴"
+     },
+     {
+      "n": "속도 증가",
+      "k": "강화",
+      "d": "속도가 20% 증가합니다.",
+      "x": "속도% +20% / 3턴"
+     },
+     {
+      "n": "공격력 증가",
+      "k": "강화",
+      "d": "공격력이 30% 증가합니다.",
+      "x": "공격력% +30% / 3턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_01",
+      "ef": "[스킬 사용 후] 적 전체에게 〈회복 불가〉 (2턴 / 받는 회복량 -1000%) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "회복 불가",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_02",
+      "ef": "[스킬 사용 후] 자신 제외 아군 전체에게 〈속도 증가〉 (3턴 / 속도% +20%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "속도 증가",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_03",
+      "ef": "[스킬 사용 후] 자신 제외 아군 전체에게 〈공격력 증가〉 (3턴 / 공격력% +30%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "공격력 증가",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_HYPER_04",
+      "ef": "[스킬 사용 시작 시] 자신에게 능력치 보정 방어 관통 +100% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "방어력 관통율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×380%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "인과의 반향",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 속도가 0으로 고정되고 자신에게 [불길한 가호(해제불가)]를 발생시킨 후 [편애의 폭정]의 쿨타임이 최대로 감소한 상태로 시작합니다. 적 누군가 턴 시작 시 혹은 자신을 제외한 아군 누군가 스킬 사용 후 자신의 행동 게이지를 10% 증가시킵니다.",
+    "ef": [
+     "[웨이브 시작 시] 자신에게 〈불길한 가호(해제불가)〉 (지속 무한 / 피해 분담(수호) +50%) {해제 불가}",
+     "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소",
+     "[웨이브 시작 시] 자신에게 〈속도 고정 버프〉 (지속 무한) {해제 불가}",
+     "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 10%p 증가",
+     "[스킬 사용 후] (조건: 아군 행동 후) 자신에게 행동 게이지 10%p 증가"
+    ],
+    "gl": [
+     {
+      "n": "불길한 가호(해제불가)",
+      "k": "강화",
+      "d": "아군이 받는 피해의 50%를 자신이 대신 받습니다. 피해량 분배 효과는 가장 높은 효과만 적용됩니다. 모든 약화 효과와 일부 감소, 연장, 단축 효과가 적용되지 않습니다. 강화 효과 해제로 해제될 수 없습니다.",
+      "x": "피해 분담(수호) +50% / 지속 무한 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+      "ef": "[웨이브 시작 시] 자신에게 〈불길한 가호(해제불가)〉 (지속 무한 / 피해 분담(수호) +50%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "불길한 가호(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": true,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_02",
+      "ef": "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "궁극기 쿨타임 초기화",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "cool_reset": true
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_03",
+      "ef": "[웨이브 시작 시] 자신에게 〈속도 고정 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "속도 고정 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": true,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_04",
+      "ef": "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 10%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE1_05",
+      "ef": "[스킬 사용 후] (조건: 아군 행동 후) 자신에게 행동 게이지 10%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "기울어진 저울",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "아군의 강인도가 격파 시 격파된 대상의 수에 비례하여 자신을 제외한 아군 전체에게 [종언의 발걸음(해제불가)]을 발생시킵니다.",
+    "ef": [
+     "[피해 처리 직전] (조건: 아군이 피해 받기 직전 [자신 포함: 예]) 아군 전체(자동 지정)에게 〈격파 대상 확인용 버프〉 (0턴)",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; 대상 브레이크: 예]) 아군 전체(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+     "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예]) 아군 전체에게 '격파 대상 확인용 버프' 해제"
+    ],
+    "gl": [
+     {
+      "n": "종언의 발걸음(해제불가)",
+      "k": "강화",
+      "d": "속도가 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "속도% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     },
+     {
+      "n": "종언의 발걸음(해제불가)",
+      "k": "강화",
+      "d": "속도가 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "속도% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     },
+     {
+      "n": "종언의 발걸음(해제불가)",
+      "k": "강화",
+      "d": "속도가 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "속도% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     },
+     {
+      "n": "종언의 발걸음(해제불가)",
+      "k": "강화",
+      "d": "속도가 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "속도% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     },
+     {
+      "n": "종언의 발걸음(해제불가)",
+      "k": "강화",
+      "d": "속도가 10%씩 증가합니다. 최대 5회 중첩됩니다.",
+      "x": "속도% +10% / 지속 무한 / 최대 5중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+      "ef": "[피해 처리 직전] (조건: 아군이 피해 받기 직전 [자신 포함: 예]) 아군 전체(자동 지정)에게 〈격파 대상 확인용 버프〉 (0턴)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY",
+       "buff": {
+        "name": "격파 대상 확인용 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": false,
+        "ally": true,
+        "f": [
+         "not_broken"
+        ]
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; 대상 브레이크: 예]) 아군 전체(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": false,
+        "ally": true,
+        "f": [
+         "not_broken"
+        ]
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "종언의 발걸음(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         [
+          "has",
+          [
+           "격파 대상 확인용 버프"
+          ]
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "종언의 발걸음(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         [
+          "has",
+          [
+           "격파 대상 확인용 버프"
+          ]
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "종언의 발걸음(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         [
+          "has",
+          [
+           "격파 대상 확인용 버프"
+          ]
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "order": 8,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "종언의 발걸음(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 9,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_10",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         [
+          "has",
+          [
+           "격파 대상 확인용 버프"
+          ]
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "order": 10,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_11",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 자신 제외 아군 전체에게 〈종언의 발걸음(해제불가)〉 (지속 무한 / 속도% +10%) {해제 불가, 최대 5중첩}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "종언의 발걸음(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 11,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_12",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         [
+          "has",
+          [
+           "격파 대상 확인용 버프"
+          ]
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "order": 12,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE2_13",
+      "ef": "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예]) 아군 전체에게 '격파 대상 확인용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_MYTEAM_ALL",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "영겁의 귀결",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "자신의 강인도가 격파 시 적 전체에게 [공허의 장막(해제불가)]을 발생시키고 자신에게 [일그러진 위상(해제불가)]을 발생시킨 후 자신에게 자신의 최대 생명력에 비례한 연쇄 고정 피해를 발생시킵니다. [공허의 장막(해제불가)]의 보호막은 대상의 최대 생명력에 비례해 증가합니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 적 전체에게 〈공허의 장막(해제불가)〉 (지속 무한) 보호막 = 대상 생명력×25% {해제 불가}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈일그러진 위상(해제불가)〉 (지속 무한 / 전체 대상 피해 감소 -10%) {해제 불가, 최대 10중첩}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 연쇄 피해 = 자신 생명력×3%"
+    ],
+    "gl": [
+     {
+      "n": "공허의 장막(해제불가)",
+      "k": "강화",
+      "d": "피해를 받을 때 생명력을 대신해 정해진 수치만큼 피해를 흡수합니다. 보호막과 관련된 효과에 영향을 받으며 강화 불가 효과와 관계없이 발생합니다.",
+      "x": "지속 무한 / 해제 불가"
+     },
+     {
+      "n": "일그러진 위상(해제불가)",
+      "k": "약화",
+      "d": "전체 공격으로 받는 피해가 10%씩 증가합니다. 최대 10회 중첩됩니다.",
+      "x": "전체 대상 피해 감소 -10% / 지속 무한 / 최대 10중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 적 전체에게 〈공허의 장막(해제불가)〉 (지속 무한) 보호막 = 대상 생명력×25% {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "공허의 장막(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_02",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈일그러진 위상(해제불가)〉 (지속 무한 / 전체 대상 피해 감소 -10%) {해제 불가, 최대 10중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "일그러진 위상(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_NIGHT_DESPAIR_BLACK_BOSS_COSMO_01_PASSIVE3_03",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 연쇄 피해 = 자신 생명력×3%",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특수 피해(푸른 우주 폭발)",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "chain": {
+        "buff": 301187,
+        "retarget": false
+       },
+       "damage_type": "ADT_STAT_TRUE"
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [
+   [
+    "기본기",
+    "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 1 회복",
+    {
+     "one": false,
+     "f": [
+      "not_broken"
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "특수기",
+    "[스킬 사용 후] 아군 전체(자동 지정)에게 강인도 2 회복",
+    {
+     "one": false,
+     "f": [
+      "not_broken"
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[피해 처리 직전] (조건: 아군이 피해 받기 직전 [자신 포함: 예]) 아군 전체(자동 지정)에게 〈격파 대상 확인용 버프〉 (0턴)",
+    {
+     "one": false,
+     "f": [
+      "not_broken"
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; 대상 브레이크: 예]) 아군 전체(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": false,
+     "f": [
+      "not_broken"
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": true,
+     "f": [
+      [
+       "has",
+       [
+        "격파 대상 확인용 버프"
+       ]
+      ]
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": true,
+     "f": [
+      [
+       "has",
+       [
+        "격파 대상 확인용 버프"
+       ]
+      ]
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": true,
+     "f": [
+      [
+       "has",
+       [
+        "격파 대상 확인용 버프"
+       ]
+      ]
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": true,
+     "f": [
+      [
+       "has",
+       [
+        "격파 대상 확인용 버프"
+       ]
+      ]
+     ],
+     "ally": true
+    }
+   ],
+   [
+    "패시브",
+    "[스킬 사용 후] (조건: 아군이 피격될 때 [자신 포함: 예; ExistAllySpecificBuff: 격파 대상 확인용 버프; 대상 브레이크: 예]) 아군 1명(자동 지정)에게 '격파 대상 확인용 버프' 해제",
+    {
+     "one": true,
+     "f": [
+      [
+       "has",
+       [
+        "격파 대상 확인용 버프"
+       ]
+      ]
+     ],
+     "ally": true
+    }
+   ]
+  ],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "밤의 절망",
+ "role": "스트라이커",
+ "element": "혼돈"
+}

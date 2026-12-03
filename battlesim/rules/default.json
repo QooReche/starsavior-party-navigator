@@ -59,6 +59,7 @@
                     "source": "databook #d-sum #d-break (docs/formulas_local.md 3장), 상태 효과 사전(속박·표적 각인, formulas_web.md 4.2)"}
  },
  "mc": {
+  "client_se_27103103": {"value": true, "legacy": false, "alt": [false], "grade": "code", "note": "PC 클라 SE 직접 정의의 이벤트·버프·고정 피해·반복 부여를 연결함. legacy는 기존 두 보스의 stage 어댑터와 옛 결과를 재현하고 밤의 절망의 새 SE 실행을 끔.", "source": "PC 27103103 NKM:15848-15922,16303-16318,16400-16409,16596-16636,17454-17469; docs/cosmo_raid.md"},
   "random_buff_draw": {"value": "uniform", "kind": "note", "grade": "code", "note": "핀볼 타임!·특급 배송(베라 기본/개화)은 후보마다 같은 가중치 10000, BuffCount=1임. 스칼렛 독립 SE 3회는 매번 새 추첨. 일반 BuffCount>1은 클라에서 비복원 추첨이며 이 설명의 엔진 지원 범위 밖임.", "source": "PC 26752678 NKM:16444-16482; Star.Templets:4375-4383; CLIENT_BUFF_RANDOM_TEMPLET.json:78-109; docs/unsupported_26752678.md"},
 
   "superarmor_damage_ban": {"value": "off", "legacy": "off", "alt": ["client"], "grade": "code", "note": "효과 이름과 별개로 버프 SuperArmorDamageBan 플래그가 강인도 피해를 차단함. 기본 기존 동작, 바스커빌 전투에서만 켬.", "source": "build 26752678 CLIENT_BUFF_TEMPLET.json:51018; NKM.decompiled.cs:17206-17210"},
