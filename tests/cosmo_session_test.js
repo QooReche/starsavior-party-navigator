@@ -236,8 +236,10 @@ async function main(){
       'GS.jobKey(keys,level,effectiveSupport,sets,brk,party,{...G,dataVersion:undefined})']
   ])guildNoData=mutate(guildNoData,from,to);
   const versionMutations=[
-    ['cosmo','engine',{cosmoSource:mutate(cosmo,'cx.dataVersion,cx.engineVersion','cx.dataVersion')}],
-    ['cosmo','data',{cosmoSource:mutate(cosmo,'cx.base,cx.dataVersion,cx.engineVersion','cx.base,cx.engineVersion')}],
+    ['cosmo','engine',{cosmoSource:mutate(mutate(cosmo,'cx.dataVersion,cx.engineVersion','cx.dataVersion'),
+      'stage:[cx.stage,cx.dataVersion,cx.engineVersion]','stage:[cx.stage,cx.dataVersion]')}],
+    ['cosmo','data',{cosmoSource:mutate(mutate(cosmo,'cx.base,cx.dataVersion,cx.engineVersion','cx.base,cx.engineVersion'),
+      'stage:[cx.stage,cx.dataVersion,cx.engineVersion]','stage:[cx.stage,cx.engineVersion]')}],
     ['guild','engine',{dailySource:mutate(daily,'cx.G.dataVersion,cx.engineVersion','cx.G.dataVersion')}],
     ['guild','data',{dailySource:guildNoData}]
   ];

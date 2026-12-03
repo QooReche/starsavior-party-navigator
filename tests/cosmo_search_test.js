@@ -6,6 +6,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const C = require('../cosmo_search.js'), GS = require('../guild_search.js');
 const G = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'cosmo_raid_1022.json'), 'utf8'));
 const SE = G.search;
+SE.steps=Object.fromEntries(G.bosses.map(b=>[b.key,b.steps.at(-1).step]));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const BOSSES = G.season.bossOrder;
 

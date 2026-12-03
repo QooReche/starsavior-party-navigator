@@ -39,6 +39,13 @@ def rows(path):
     return d['Data'] if isinstance(d, dict) and 'Data' in d else d
 
 
+def common_strings_path(tables):
+    """Extracted Korean strings, before and after the language split."""
+    return next((folder / n for n in ('STRING_COMMON_KOR.json', 'STRING_COMMON.json')
+                 for folder in (Path(tables) / 'hard', Path(tables))
+                 if (folder / n).exists()), Path(tables) / 'hard/STRING_COMMON.json')
+
+
 def table(static, name):
     """<static>/tables/<name>.json 의 Data(주석 없는 JSON 그대로 json.loads — jsonc 의 쉼표 정리를 타지 않음)."""
     return json.loads((Path(static) / 'tables' / (name + '.json')).read_text(encoding='utf-8'))['Data']

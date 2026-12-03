@@ -33,7 +33,7 @@
     return list.map(keys => {
       const p = GS.party(keys, results, cls, placement||(S.placement?.baseline?Placement.baseline(keys,results):undefined));
       return {key: jobKey(boss, keys, level, brk, p), boss, keys, order: p.order, leaderKey:p.leaderKey, level, brk: brk || null, party: p.spec,
-        options: Object.assign({cosmo_raid: {boss, step: 3, level}, cosmo_top_q: S.topQ}, brk ? {break_skill: {name: brk.name, level: brk.level}} : {})};
+        options: Object.assign({cosmo_raid: {boss, step: S.steps?.[boss], level}, cosmo_top_q: S.topQ}, brk ? {break_skill: {name: brk.name, level: brk.level}} : {})};
     });
   }
 
@@ -309,7 +309,7 @@
     const list = learned ? {length:pl.combos} : GS.combos({...S,newSearch:true}, rows), cls = Object.fromEntries(roster.map(s => [s.key, s.cls]));
     if (cx.onPlan) cx.onPlan(pl);
     const session=cx.session||Executor.createSession(cx.makeWorker);
-    session.resume(JSON.stringify([cx.base,cx.dataVersion,cx.engineVersion]));
+    session.resume(JSON.stringify([cx.base,cx.dataVersion,cx.engineVersion,S.steps,cx.level]));
     const workersPool=session.pool;
     const battles=cx.battles||(cx.reuseBattles?(session.caches.get('battles')||new Map()):null);
     if(cx.reuseBattles)session.caches.set('battles',battles);
@@ -318,7 +318,7 @@
     const run = async (jobs, runs, seed, msg, idx, carry = 0, expected = jobs.length + carry) => {
       if (cx.onPhase) cx.onPhase(msg, expected, {stage: idx, teams: expected, runs, games: expected * runs});
       if (carry && cx.onProgress) cx.onProgress(carry, expected);
-      const cache=battles?SS.battleCache(battles,{base:cx.base,stage:cx.stage,seed,runs}):null;
+      const cache=battles?SS.battleCache(battles,{base:cx.base,stage:[cx.stage,cx.dataVersion,cx.engineVersion],seed,runs}):null;
       const reused={},todo=[],hits=[];
       for(const j of jobs){const hit=cache?.get(j);if(hit)hits.push([j,hit]);else todo.push(j);}
       let completed=0,canceled=false;
@@ -589,12 +589,12 @@
     const esc = cx.esc;
     const work = (...args) => cx.work ? cx.work(...args) : "";
     const error = cause => cx.error ? cx.error(cause) : work("error");
-    const head = '<h3 class="season-title">코스모 게이트</h3>';
+    const head = '<h3 class="season-title">코스모 게이트</h3>'+(cx.requiresStarChallengeUnlock?'<span class="tag">EX 해금 가정</span>':'');
     const warn = '<div class="mut gd-small">오토 전투 기준 · 내 정보의 실제 최종 능력치 · 같은 구원자를 여러 보스에 쓰지 않는 3팀(12명) · 점수 합산식은 서버 계산이라 추정이고 시뮬 전체가 아직 실제 플레이와 충분히 대조되지 않았음(참고용). 협공 제외는 적용하지 않음. 시즌이 바뀌면 새 시즌 값이 반영된 뒤에 사용해야 함.</div>';
     if (!cx.hasInfo) return `<div class="gd-search" data-k="cs-search">${head}<div class="mut gd-small">먼저 «내 계정 정보 불러오기»로 내 구원자 불러오기 필요. 불러온 구원자 중에서 3보스 점수 합이 가장 큰 3팀을 찾음.</div></div>`;
     const lv = [`<option value="-1"${cx.level === AUTO ? " selected" : ""}>자동 (최고 점수 난이도)</option>`].concat(Array.from({length: cx.levelMax + 1}, (_, i) => `<option value="${i}"${i === cx.level ? " selected" : ""}>${i === 0 ? "레벨 0(없음)" : "레벨 " + i}</option>`)).join("");
     const md = Object.entries(MODES).map(([k, v]) => `<option value="${k}"${k === cx.mode ? " selected" : ""}>${v}</option>`).join("");
-    const opt = `<details class="season-options" data-fold="cs-options"><summary>탐색 설정 <span class="tag">${cx.level===AUTO?'난이도 자동':'난이도 '+cx.level} · ${MODES[cx.mode]}${cx.learned?' · 학습 선별':''}</span></summary><div class="season-fields"><label>난이도 <select data-cs="level">${lv}</select></label> <label>순위 기준 <select data-cs="mode">${md}</select></label> <label><input type="checkbox" data-cs="learned"${cx.learned ? " checked" : ""}> 계정별 점수 학습 선별</label></div><p class="mut">3단계(Step 3) 기준. 상위 점수 = 판별 점수 상위 20%의 평균. 학습 선별을 끄면 기존 전수 탐색으로 돌아감. 예측 확인이 부족하면 전수 상한 이하는 전수 확인하고, 초과하면 후보를 넓혀 찾음.</p></details>`;
+    const opt = `<details class="season-options" data-fold="cs-options"><summary>탐색 설정 <span class="tag">${cx.level===AUTO?'난이도 자동':'난이도 '+cx.level} · ${MODES[cx.mode]}${cx.learned?' · 학습 선별':''}</span></summary><div class="season-fields"><label>난이도 <select data-cs="level">${lv}</select></label> <label>순위 기준 <select data-cs="mode">${md}</select></label> <label><input type="checkbox" data-cs="learned"${cx.learned ? " checked" : ""}> 계정별 점수 학습 선별</label></div><p class="mut">시즌 기본 단계 기준. 상위 점수 = 판별 점수 상위 20%의 평균. 학습 선별을 끄면 기존 전수 탐색으로 돌아감. 예측 확인이 부족하면 전수 상한 이하는 전수 확인하고, 초과하면 후보를 넓혀 찾음.</p></details>`;
     const btn = label => `<button type="button" data-cs="start">${label}</button>`;
     const pre = cx.preEta ? `<div class="mut gd-small" data-k="cs-eta-pre">${esc(cx.preEta)}</div>` : "";
     let body;

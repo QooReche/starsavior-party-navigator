@@ -67,8 +67,14 @@ def image_urls(roster, idx=None):
 def cosmo_raid_payload():
     """코스모 게이트 «3보스 최고 점수 편성 찾기» 화면 자료: 시즌·보스 이름·난이도 최대 레벨·탐색 설정(data/cosmo_raid.json 의 search). 스탯·챌린지 표 등은 싣지 않는다(시뮬 쪽이 읽음)."""
     g = pr._json(os.path.join(pr.DATA, "cosmo_raid.json"))
+    from battlesim.starsavior.cosmo_raid import step_row
+    from battlesim.starsavior.boss_registry import fingerprint
     return {"season": g["season"]["id"], "seasonPeriod": {k: g["season"].get(k) for k in ("start", "end")},
-            "bosses": [{"key": b["key"], "name": b["name"], "element": b["element"], "sim": b.get("sim", True), "simNote": b.get("simNote"), "boundaries": [x["level"] for i,x in enumerate(b["levels"]) if x.get("effects",[]) != (b["levels"][i-1].get("effects",[]) if i else [])]}
+            "dataVersion": fingerprint(g),
+            "bosses": [{"key": b["key"], "name": b["name"], "element": b["element"], "sim": b.get("sim", True), "simNote": b.get("simNote"),
+                        "defaultStep": step_row(b)['step'], "steps": [{k: step_row(b, s['step'])[k] for k in ('step', 'stage', 'battleId', 'difficultyGroup')} for s in b['steps']],
+                        "requiresStarChallengeUnlock": b.get('requiresStarChallengeUnlock', False),
+                        "boundaries": [x["level"] for i,x in enumerate(b["levels"]) if x.get("effects",[]) != (b["levels"][i-1].get("effects",[]) if i else [])]}
                        for b in g["bosses"]],
             "levelMax": min(len(b["levels"]) for b in g["bosses"]), "search": g["search"], "scoreConf": g["score"]["conf"]}
 

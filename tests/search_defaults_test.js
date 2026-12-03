@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {oldModules}=require('../tools/measure_role_search');
 const C=require('../cosmo_search'),GS=require('../guild_search'),L=require('../cosmo_learned');
-const old=oldModules('5139b2e'),G=require('../data/cosmo_raid.json');
+const old=oldModules('5139b2e'),G=require('../data/cosmo_seasons/1023.json');
 const plain=x=>JSON.parse(JSON.stringify(x));
 const roster=Array.from({length:13},(_,i)=>({key:'u'+String(i).padStart(2,'0'),cls:['캐스터','디펜더','서포터'][i%3],el:i%2?'sun':'moon'}));
 const results=Object.fromEntries(roster.map((r,i)=>[r.key,{power:1000-i*13,stats:{hp:100+i*21,def:i*10,spd:i*5},combat:{}}]));
@@ -16,6 +16,7 @@ assert.equal(GS.jobKey(keys,4,'none',[]),old.GS.jobKey(keys,4,'none',[]));
 assert.equal(C.jobKey('a',keys,6,{name:'cube',level:3}),old.C.jobKey('a',keys,6,{name:'cube',level:3}));
 async function check(mod){
  const S=structuredClone(G.search);S.learned={...S.learned,S:40,m:1,K:40,M:1,A:8,overlapStarts:2,overlapKeep:2,epochs:3,minCorrelation:-1,missThreshold:1};
+ S.steps=Object.fromEntries(G.bosses.map((b,i)=>[G.season.bossOrder[i],b.steps.at(-1).step]));
  S.screen={runs:2,firstRuns:1,passFrac:.1,passMinMult:1};S.rerank={keep:20,runs:3};S.final.runs=4;S.combine={topTriples:2,show:2};
  const trace=[];
  const out=await mod.search({S,bosses:G.season.bossOrder,results,roster,mode:'top',level:-1,levelMax:2,breaks:[{name:'cube',level:3}],workers:1,stage:'x',base:'',sampleSeed:20261119,

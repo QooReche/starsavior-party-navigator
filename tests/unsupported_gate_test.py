@@ -23,7 +23,8 @@ class UnsupportedGateTest(unittest.TestCase):
     def test_current_inventory(self):
         gate.assert_gate(self.found, self.document)
         self.assertEqual(self.stats['static_builds'], self.stats['saviors'] * 2)
-        self.assertEqual(self.stats['scenarios'], self.stats['saviors'] * 5 + 4 + self.stats['guild_archives'])
+        blocked = len(self.stats['blocked_bosses'])
+        self.assertEqual(self.stats['scenarios'], self.stats['saviors'] * (5 - blocked) + 4 - blocked + self.stats['guild_archives'])
         self.assertEqual(self.stats['runs'], self.stats['scenarios'] * 3)
 
     def test_added_line_mutations_all_areas(self):
@@ -84,7 +85,7 @@ class UnsupportedGateTest(unittest.TestCase):
         result['assumptions_used'].append({'rule': '결함 주입: 새 규칙 가정'})
         # 코스모 전용 필드는 실제 코스모 결과에서 가져옴.
         raid = gate.api.simulate(['carmen', 'frey', 'claire', 'gwen'],
-                                 {'cosmo_raid': {'boss': 'mogulus', 'step': 3, 'level': 0}},
+                                 {'cosmo_raid': {'level': 0}},
                                  {'n_runs': 3, 'seed': 1, 'build': 'standard'})
         result['cosmo_raid'] = raid['cosmo_raid']
         original_report = gate.support_report

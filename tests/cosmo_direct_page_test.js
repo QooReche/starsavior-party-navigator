@@ -5,7 +5,7 @@ const source=fs.readFileSync(require.resolve('../cosmo_direct_page'),'utf8');
 const clean=x=>JSON.parse(JSON.stringify(x));
 const roster=Object.entries(growth.assumed.units).map(([key,s])=>({key,uid:s.uid,name:key,el:'sun',cls:'캐스터',img:key+'.png'}));
 const keys=[...roster.filter(r=>fixture.units.some(u=>u.id===r.uid)),...roster.filter(r=>!fixture.units.some(u=>u.id===r.uid))].slice(0,12).map(r=>r.key);
-const season={season:1023,levelMax:18,bosses:['mogulus','baskerville','disparity'].map(key=>({key,name:key,element:'질서',sim:true}))};
+const season={season:1023,levelMax:18,bosses:['mogulus','baskerville','disparity'].map(key=>({key,name:key,element:'질서',sim:true,defaultStep:3}))};
 const bosses=season.bosses.map(b=>b.key);
 async function check(code=source){
   const info=clean(fixture),saved={},sent=[],dropped=[];

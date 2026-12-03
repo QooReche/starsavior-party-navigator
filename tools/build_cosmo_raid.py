@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.runtime import low_priority   # noqa: E402
-from tools.tables import rows   # noqa: E402
+from tools.tables import rows, common_strings_path   # noqa: E402
 from tools.boss_modules import write  # noqa: E402
 
 NUAT = {'NUAT_ORDER': '질서', 'NUAT_SUN': '태양', 'NUAT_MOON': '달', 'NUAT_STAR': '별', 'NUAT_CHAOS': '혼돈'}
@@ -48,7 +48,7 @@ EFFECT_KIND = {2: 'drain', 3: 'speed', 6: 'immune', 10: 'bleed', 11: 'tough', 18
                29: 'single_red', 30: 'thorn', 31: 'punish', 32: 'march',
                1: 'grow', 4: 'armor', 7: 'hit_gauge', 21: 'debuff_amp', 22: 'ult_cd',
                24: 'no_shield_amp', 25: 'no_shield_chain', 28: 'strip', 33: 'few_buff_guard'}
-# Step 3 배치 스크립트 이름 조각 -> 보스 key(엔진·화면이 쓰는 이름). 모르는 스크립트는 Changed
+# 배치 스크립트 이름 조각 -> 보스 key(엔진·화면이 쓰는 이름). 모르는 스크립트는 Changed
 from battlesim.starsavior.boss_registry import cosmo_key, cosmo_adapter, cosmo_registration, expand
 from tools.boss_modules import pack_cosmo
 # kind -> 설명문에서 수치를 읽는 정규식(순서대로 params 의 이름). 설명이 바뀌면 Changed.
@@ -95,6 +95,16 @@ def need(cond, msg):
         raise Changed(msg)
 
 
+def difficulty_rows(steps, rows):
+    groups = {s['difficultyGroup'] for s in steps if s.get('difficultyGroup')}
+    need(len(groups) == 1, '보스 난이도 그룹이 하나가 아님: %s' % groups)
+    group = next(iter(groups))
+    levels = sorted((r for r in rows if r['DifficultyGroupId'] == group), key=lambda r: r['Level'])
+    need(levels and [r['Level'] for r in levels] == list(range(1, len(levels) + 1)),
+         '난이도 레벨이 연속이 아님: %s' % group)
+    return group, levels, any(r.get('IsStarChallengeLock', False) for r in levels)
+
+
 def load(p):
     return rows(p)
 
@@ -139,7 +149,7 @@ def season_period(tables, interval_id):
 def build(T, season_id, game_build):
     T = Path(T)
     STR = {}
-    for r in load(T / 'hard' / 'STRING_COMMON.json'):
+    for r in load(common_strings_path(T)):
         for k in ([r['Key']] if 'Key' in r else r.get('Keys', [])):
             STR[k] = r.get('Value', '')
 
@@ -158,6 +168,7 @@ def build(T, season_id, game_build):
     buffs = {r['m_BuffStrID']: r for r in load(T / 'CLIENT_BUFF_TEMPLET.json')}
     buff_id = {r['m_BuffID']: r for r in buffs.values()}
     units, stats = {}, {}
+    immune_info = {r['ImmuneInfoId']: r for r in load(T / 'CLIENT_IMMUNE_INFO_TEMPLET.json')} if (T / 'CLIENT_IMMUNE_INFO_TEMPLET.json').exists() else {}
     for fn in sorted(T.glob('CLIENT_UNIT_TEMPLET_BASE*.json')):
         for r in load(fn):
             units[r['m_UnitStrID']] = r
@@ -185,7 +196,8 @@ def build(T, season_id, game_build):
     def unit_meta(u):
         return dict(id=u['m_UnitID'], name=plain(u.get('m_UnitNameString')), title=plain(u.get('m_UnitTitleString')),
                     element=NUAT[u['NKM_UNIT_ADJUST_TYPE']], role=ROLE[u['m_NKM_UNIT_ROLE_TYPE']],
-                    attackKind=ATK_KIND.get(u.get('UnitAttackTagType'), u.get('UnitAttackTagType')), immuneGroup=u.get('ImmuneGroupId'))
+                    attackKind=ATK_KIND.get(u.get('UnitAttackTagType'), u.get('UnitAttackTagType')),
+                    immuneGroup=immune_info.get(u.get('ImmuneInfoId'), {}).get('ImmuneGroupId', u.get('ImmuneGroupId')))
 
     def sk_coef(sid):
         sk = skills[sid]
@@ -301,10 +313,12 @@ def build(T, season_id, game_build):
 
     # ---- 보스 3종
     bosses = []
+    client = None
     for gid in groups:
         rows = sorted((r for r in bat if r['RaidGroupId'] == gid), key=lambda r: r['Step'])
-        need([r['Step'] for r in rows] == [1, 2, 3], '그룹 %s 단계가 1~3이 아님' % gid)
-        r3 = rows[2]
+        need(rows and len({r['Step'] for r in rows}) == len(rows)
+             and all(isinstance(r['Step'], int) and r['Step'] > 0 for r in rows), '그룹 %s 단계가 없거나 중복/잘못됨' % gid)
+        r3 = rows[-1]
         need(all(r['BattleMode'] == 'BM_BOSS_KILL' for r in rows), '전투 모드가 BM_BOSS_KILL 이 아님')
         # 단계 행의 유닛 = 배치 스크립트의 IsBoss 유닛
         steps, boss_meta, spawn3 = [], None, None
@@ -315,7 +329,9 @@ def build(T, season_id, game_build):
             boss_u = [s for s in spawn if s.get('IsBoss')]
             need(len(boss_u) == 1, '보스 배치가 1개가 아님')
             u, st = unit_row(boss_u[0]['UnitStrId'])
-            steps.append(dict(step=r['Step'], battleId=r['BattleID'], unit=boss_u[0]['UnitStrId'], turnLimit=r['LimitTurn'],
+            stage_match = re.search(r'_BATTLE_(\d+)', r['BattleTempletFileName'])
+            need(stage_match, '배치 단계 번호 없음: ' + r['BattleTempletFileName'])
+            steps.append(dict(step=r['Step'], stage=int(stage_match[1]), battleId=r['BattleID'], unit=boss_u[0]['UnitStrId'], turnLimit=r['LimitTurn'],
                               battlePower=r['BattlePower'], base=r['BasePoint'], maxDamage=r['MaxDamagePoint'],
                               remainTurn=r['RemainTurnPoint'], survivor=r['RemainingSaviorPoint'],
                               difficultyGroup=r.get('DifficultyGroupId'), fixLevel=r['FixUnitLevel'], fixRes=r['FixUnitResonance'],
@@ -324,12 +340,9 @@ def build(T, season_id, game_build):
                               bossSpecial=bool(boss_u[0].get('SpecialSkillAvailable')), bossHyper=bool(boss_u[0].get('HyperSkillAvailable')),
                               stats=st))
             boss_meta = unit_meta(u)
-            if r['Step'] == 3:
+            if r is r3:
                 spawn3 = [dict(unit=s['UnitStrId'], pos=s['SpawnPosIndex'], boss=bool(s.get('IsBoss'))) for s in spawn]
-        dg = r3['DifficultyGroupId']
-        need(dg and all(s['difficultyGroup'] is None for s in steps[:2]), 'Step 3 에만 난이도 그룹이 있다는 가정이 깨짐')
-        lv_rows = sorted((x for x in lvl_rows if x['DifficultyGroupId'] == dg), key=lambda x: x['Level'])
-        need([x['Level'] for x in lv_rows] == list(range(1, len(lv_rows) + 1)) and lv_rows, '난이도 레벨이 연속이 아님: %s' % dg)
+        dg, lv_rows, star_lock = difficulty_rows(steps, lvl_rows)
         levels = []
         for x in lv_rows:
             ids = [int(e['BattleEffectId']) for e in x.get('ChallengeEffect', [])]
@@ -352,14 +365,43 @@ def build(T, season_id, game_build):
         key = cosmo_key(r3['BattleTempletFileName'])
         need(key, '모르는 보스 스크립트: %s' % r3['BattleTempletFileName'])
         # 계산 가능 여부: 벨그라스는 전용 모델, 그 밖은 공개 databook 의 cosmo «<이름> N단계» 적 정의를 재사용한다(엔진 build_waves).
-        # 데이터북 또는 PC 클라 조각으로 세 단계 정의를 모두 로드할 수 있어야 계산한다.
+        # 데이터북 또는 PC 클라 조각으로 해당 보스의 모든 단계 정의를 로드할 수 있어야 계산한다.
         name = plain(r3['BattleName'])
-        sim = cosmo_adapter(key) != 'stage' or all(databook_stage_ok(name, s) for s in (1, 2, 3))
+        sim = cosmo_adapter(key) != 'stage' or all(databook_stage_ok(name, s['stage']) for s in steps)
+        adapter, blockers = cosmo_adapter(key), []
+        # Single API steps may use a different databook stage. Validate that
+        # bridge, then fall back to exact client extraction if it does not match.
+        if adapter == 'client' or any(s['step'] != s['stage'] for s in steps):
+            if client is None:
+                from tools.cosmo_client import CosmoMembers
+                client = CosmoMembers(T)
+            for st, battle in zip(steps, rows):
+                script = load(T / 'plain' / battle['BattleTempletFileName'].replace('.txt', '.json'))
+                sp = script['Waves'][0]['TeamBSpawnList']
+                if adapter == 'stage':
+                    try:
+                        st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
+                    except (KeyError, ValueError) as ex:
+                        adapter = 'client'
+                        st['stageMismatch'] = str(ex)
+            if adapter == 'client':
+                for st, battle in zip(steps, rows):
+                    script = load(T / 'plain' / battle['BattleTempletFileName'].replace('.txt', '.json'))
+                    sp = script['Waves'][0]['TeamBSpawnList']
+                    st['waves'], failed = client.extract_wave(sp, battle['BattleLevel'])
+                    st['deck'] = battle.get('DeckSlotMax', 'BATTLE_SLOT_4')
+                    blockers.extend(failed)
+            sim = not blockers
         bosses.append(dict(key=key, name=name, sim=sim,
                            simNote=None if sim else '%s은(는) 공개 데이터북에 적 정의(스킬·패턴)가 없어 아직 계산할 수 없음' % name, raidGroupId=gid, element=boss_meta['element'], role=boss_meta['role'],
                            title=boss_meta['title'], attackKind=boss_meta['attackKind'], unitId=boss_meta['id'],
                            immuneGroup=boss_meta['immuneGroup'], map=r3['BattleMapStrID'], difficultyGroupId=dg,
+                           defaultStep=steps[-1]['step'], requiresStarChallengeUnlock=star_lock,
                            steps=steps, levels=levels, seasonBuffs=sbuffs, spawn=spawn3))
+        if adapter != cosmo_adapter(key):
+            bosses[-1]['adapter'] = adapter
+        if blockers:
+            bosses[-1].update(sim=False, simNote=name + ': 클라 효과 지원 미완료', unsupported=blockers)
     # 벨그라스 전용 모델(기록자·처단자·침식)은 벨그라스가 있는 시즌에만 만든다(시즌 23 = 모굴루스·바스커빌의 괴수·괴리의 표상)
     bel = next((b for b in bosses if cosmo_registration(b['key']).get('modelData')), None)
     model = belgras_model(T, bel, skills, sk_lv, ses, dmg, buffs, units, stats, unit_row, unit_meta, plain, ko, need, sk_coef, sk_ses) if bel else None
@@ -494,6 +536,7 @@ def main():
     ap.add_argument('--end', default=None, help='공지로 확인한 플레이 종료(ISO). 결산 중에는 플레이 불가라 게이트는 이 값을 «종료»로 본다')
     ap.add_argument('--settle-end', default=None, help='결산 종료(ISO, 기록용)')
     ap.add_argument('--period-src', default='notice', help='날짜 출처 표시(기본 notice)')
+    ap.add_argument('--start-note', default=None, help='점검 종료 예정 시각 등 시작 날짜의 한계')
     a = ap.parse_args()
     low_priority()
     if a.select_only:
@@ -507,6 +550,8 @@ def main():
             # 시작·끝 날짜는 클라 표에 없다(서버 INTERVAL). 공지 기준 값을 직접 받는다.
             need(a.start and a.end and a.start < a.end, '--start/--end 를 같이, 시작<끝으로 지정')
             out['season'].update(start=a.start, end=a.end, settleEnd=a.settle_end, src=[a.period_src])
+            if a.start_note:
+                out['season']['startNote'] = a.start_note
         else:
             need(a.tables, '--tables 필요')
             out['season'].update(season_period(a.tables, out['season']['playableInterval']))
@@ -517,7 +562,7 @@ def main():
     out = dict(
         _note='코스모 게이트(RANKING_RAID) 시즌 자료. 시즌이 바뀌면 tools/build_cosmo_raid.py 로 이 파일을 다시 만든다(절차: docs/PORTING.md 「코스모 게이트 시즌 갱신」). '
               '값은 게임 표에서 뽑은 것(src=client), 해석·합산식은 conf=추정.',
-        asOf='2026-11-06', gameBuild=a.build,
+        asOf=datetime.now(timezone(timedelta(hours=9))).date().isoformat(), gameBuild=a.build,
         sources=dict(client=dict(name='게임 클라이언트 표(빌드 %s): RANKING_RAID 전투·시즌·난이도·전투효과·버프·유닛·스킬 표' % a.build, url='')),
         season=dict(id=season['RankingRaidSeasonId'], playableInterval=season.get('PlayableIntervalId'), rewardInterval=season.get('IntervalId'),
                     contentsTag=season.get('ContentsTag'), bossOrder=[b['key'] for b in bosses],
@@ -530,13 +575,18 @@ def main():
             formula='(BasePoint + MaxDamagePoint×(깎은 HP 비율) + RemainTurnPoint×남은 턴 + RemainingSaviorPoint×생존 구원자 수) × (1 + DifficultyValue/10000) + 달성 점수',
             achievement='HalfHPScore(보스 HP 50% 이상 깎음) + KillScore(처치). 난이도 배율은 적용하지 않음.',
             note='HUD(전투 중 점수) 식은 클라 코드 기준, 합산식(남은 턴·생존 구원자 항, 배율 순서, 반올림, 달성 점수 합산)은 서버 계산이라 «추정»입니다. '
-                 'Step 1·2 는 난이도 레벨이 없어 배율 0, 달성 점수 없음으로 둡니다(미확인).',
+                 '난이도 그룹이 있는 단계의 비제로 레벨에만 난이도 배율·달성 점수를 적용합니다.',
             rounding='floor'),
         belgras=bel, search=SEARCH,
         howToUpdate=['새 시즌 표를 추출한 폴더로: python -X utf8 -I tools/build_cosmo_raid.py --tables <폴더> --season <RankingRaidSeasonId> --build <빌드>',
                      'Changed 오류가 나면 표 구조(벨그라스 스킬/버프/SE)가 바뀐 것이니 battlesim/starsavior/cosmo_raid.py 의 상태 기계를 사람이 다시 확인한다',
                      '새 보스는 data/cosmo_catalog.json에 등록하고 재등장은 보관 모듈을 시즌 파일에서 선택한다',
                      'python -X utf8 -I tests/cosmo_raid_test.py 로 일관성 확인'])
+    if a.start or a.end:
+        need(a.start and a.end and a.start < a.end, '--start/--end 를 같이, 시작<끝으로 지정')
+        out['season'].update(start=a.start, end=a.end, settleEnd=a.settle_end, src=[a.period_src])
+        if a.start_note:
+            out['season']['startNote'] = a.start_note
     save_season(out, a.out)
     print('저장', a.out, '보스', [b['key'] for b in bosses], '효과', len(effects))
 

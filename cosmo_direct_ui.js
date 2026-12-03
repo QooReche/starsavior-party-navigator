@@ -98,7 +98,7 @@
   function summaryHtml(view,opts={}){const m=read(view);return `<div class="cg-top cg-summary"><div class="cg-tabs" data-k="${esc(opts.tabsKey||'cs-boss-summary')}">${tabsHtml(m,false)}</div>${totalBox(`>${sayHtml(m,`data-k="${esc(opts.sumKey||'cs-sum')}"`)}`,opts.gwen||'',opts.totalLabel)}</div>`;}
   // 팀별 난이도는 왼쪽 «이 팀 난이도»에서만 고름(11/19 PM: 3팀 일괄 난이도 줄 제거)
   function totalHtml(m){return sayHtml(m,'data-cd-total');}
-  const titleHtml=m=>`${m.attr(m.boss.element)}<span>${esc(m.boss.name)} 팀</span><span class="tag">${esc(EL[m.boss.element]||m.boss.element||'')}</span>`;
+  const titleHtml=m=>`${m.attr(m.boss.element)}<span>${esc(m.boss.name)} 팀</span><span class="tag">${esc(EL[m.boss.element]||m.boss.element||'')}</span>${m.boss.requiresStarChallengeUnlock?'<span class="tag">EX 해금 가정</span>':''}`;
   function boardHtml(m,ui){
     const d=m.draft(m.active),powers=m.view.powers?.[m.active],errors=m.check(m.active)?.errors||[];
     return SCREEN.map(i=>{

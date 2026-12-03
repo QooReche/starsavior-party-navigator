@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""코스모 게이트(RANKING_RAID) 시즌 전투: 보스 3종 x Step 1~3 x 난이도 레벨 0~18 (확률 엔진 mc.Battle 용).
+"""코스모 게이트(RANKING_RAID) 시즌 전투: 보스별 가변 Step 목록과 난이도 레벨(확률 엔진 mc.Battle 용).
 
 수치는 전부 data/cosmo_raid.json(tools/build_cosmo_raid.py 가 게임 표에서 추출). 코드는 시즌 공통이다.
 켜는 조건: mc.cosmo_raid_boss == 'on'(기본 off, api 의 encounter.cosmo_raid 전투에서만 자동 on) 이고 웨이브에 이 모듈이 만든 보스 정의가 있을 때만.
 
 경로 재사용
-- 티리아·카넬리아: 기존 `cosmo` 콘텐츠 N단계(stage_waves, 공개 databook 스킬 줄)를 그대로 쓰고 Step 3 난이도 배율·챌린지 효과·시즌 버프만 얹는다.
-  Step 1~3 스탯이 표(Step 행)와 같음을 시험으로 확인한다.
+- stage 어댑터: 기존 `cosmo` 콘텐츠 N단계(stage_waves, 공개 databook 스킬 줄)에 해당 행의 난이도 배율·챌린지 효과·시즌 버프를 얹는다.
+  step은 표의 Step, stage는 데이터북 N단계이며 서로 다를 수 있다.
+- client 어댑터: 길드와 공용인 클라 유닛 정의를 쓴다. 미지원 효과가 남은 보스는 sim=false로 차단한다.
 - 벨그라스(+기록자·처단자): 공개 databook 에 없어 표에서 직접 만든 정의(CosmoFoe)와 상태 기계(Controller)로 돌린다.
 - 챌린지 효과 12종은 보스 유닛에 붙는 효과/이벤트로 Controller 가 구현한다(길방 BFB 의 쇠락·시공·허무와 같은 방식).
 
@@ -85,6 +86,13 @@ def expanded_data(path, src):
     return expand(datafile.load_path(path), src)
 
 
+@datafile.cached
+def identity(path, src=SRC):
+    from .boss_registry import fingerprint
+    g = expanded_data(path, src)
+    return str(g['season']['id']) + ':' + fingerprint(g)
+
+
 def boss_data(key, src=SRC):
     for b in load(src)['bosses']:
         if b['key'] == key:
@@ -104,9 +112,21 @@ def level_row(boss, level):
     if not level:
         return None
     rows = boss['levels']
-    if not 1 <= level <= len(rows):
+    if isinstance(level, bool) or not isinstance(level, int) or not 1 <= level <= len(rows):
         raise ValueError('난이도 레벨은 0~%d: %r' % (len(rows), level))
     return rows[level - 1]
+
+
+def step_row(boss, step=None):
+    """API step identity, independent of list position or databook stage."""
+    if step is None:
+        step = boss.get('defaultStep', boss['steps'][-1]['step'])
+    if isinstance(step, bool) or not isinstance(step, int):
+        raise ValueError('Step 은 정수: %r' % (step,))
+    for row in boss['steps']:
+        if row['step'] == step:
+            return dict(row, stage=row.get('stage', row['step']))
+    raise ValueError('시즌 보스에 없는 Step: %s/%s' % (boss['key'], step))
 
 
 def effect_table(src=SRC):
@@ -117,22 +137,22 @@ def effect_table(src=SRC):
 RATIO_UNIT = 10000
 
 
-def cosmo_score(G, level, damage_frac, remain_turns, survivors, clear, boss=None, step=3):
+def cosmo_score(G, level, damage_frac, remain_turns, survivors, clear, boss=None, step=None):
     """코스모 게이트 최종 점수(정수). **합산식은 서버 계산이라 «추정»**, 클라 HUD 식은 clamp(기본 + 최대 피해 점수 x floor((maxHP-HP)x10000/maxHP)/10000 내림, 0, 기본+최대 피해 점수)로 매번 내림(NKM:16914 확인).
       HUD    = BasePoint + MaxDamagePoint x (깎은 HP 비율)            (비율은 1/10000 내림 후 정수 나눗셈 내림, 길방 boss_points 와 같은 방식)
       클리어 = HUD + RemainTurnPoint x 남은 턴 + RemainingSaviorPoint x 생존 구원자 수   (남은 턴·생존 항은 클리어일 때만: 추정)
       최종   = (위 합) x (1 + DifficultyValue/10000) 를 사사오입(정수 연산) + 달성 점수(HalfHPScore: 깎은 비율 >= 0.5 / KillScore: 클리어, 배율 미적용)
-    level = Step 3 난이도 레벨(0 = 난이도 없음 → 배율·달성 점수 0). step 1·2 는 level 을 무시한다(난이도 그룹 없음)."""
+    해당 Step 행에 difficultyGroup이 있고 level이 유효한 비제로 레벨일 때 배율·달성 점수를 적용한다."""
     if boss is None:                     # 기본 보스 = 시즌 데이터의 첫 보스(시즌마다 달라질 수 있어 이름을 코드에 고정하지 않음)
         boss = G['season']['bossOrder'][0]
     b = boss if isinstance(boss, dict) else _boss_of(G, boss)
-    st = b['steps'][step - 1]
+    st = step_row(b, step)
     f = max(0.0, min(1.0, 1.0 if clear else damage_frac))
     q = math.floor(f * RATIO_UNIT + 1e-9)
     raw = st['base'] + st['maxDamage'] * q // RATIO_UNIT
     if clear:
         raw += st['remainTurn'] * max(0, int(remain_turns)) + st['survivor'] * max(0, int(survivors))
-    row = level_row(b, level) if step == 3 else None
+    row = level_row(b, level) if st.get('difficultyGroup') else None
     bonus = row['scoreBonus'] if row else 0
     total = (raw * (RATIO_UNIT + bonus) + RATIO_UNIT // 2) // RATIO_UNIT
     if row:
@@ -183,27 +203,26 @@ def _donor_immune(b, src):
     from .foe import stage_waves
     for o in load(src)['bosses']:
         if o['key'] != b['key'] and o.get('immuneGroup') == b.get('immuneGroup'):
-            return stage_waves('cosmo', o['name'], '%s %d단계' % (o['name'], len(o['steps'])), src)[1][0][0].immune
+            return stage_waves('cosmo', o['name'], '%s %d단계' % (o['name'], step_row(o)['stage']), src)[1][0][0].immune
     raise ValueError('면역 목록을 빌려 올 같은 면역 그룹 보스가 없음: %r' % (b['key'],))
 
 
-def build_waves(boss, step, level=0, src=SRC):
-    """-> (waves[[def]], meta). boss = key/한글 이름, step 1~3, level 0~(레벨 수; Step 3 에서만)"""
+def build_waves(boss, step=None, level=0, src=SRC):
+    """-> (waves[[def]], meta). boss = key/한글 이름, step = 표의 Step, level = 해당 난이도 그룹 레벨."""
     b = boss_by_name(boss, src) if not isinstance(boss, dict) else boss
-    if step not in (1, 2, 3):
-        raise ValueError('Step 은 1~3: %r' % (step,))
+    st = step_row(b, step)
+    step = st['step']
     if isinstance(level, bool) or not isinstance(level, int):
         raise ValueError('난이도 레벨은 정수: %r' % (level,))
-    if level and step != 3:
-        raise ValueError('난이도 레벨은 Step 3 에서만 선택할 수 있음(Step %d)' % step)
+    if level and not st.get('difficultyGroup'):
+        raise ValueError('난이도 그룹이 없는 Step: %d' % step)
     if b.get('sim') is False:          # 빌더가 databook 적 정의 유무로 정함(시즌 1023 바스커빌의 괴수)
         raise ValueError(b.get('simNote') or '%s 은(는) 아직 계산할 수 없음' % b['name'])
     row = level_row(b, level)
-    st = b['steps'][step - 1]
     G = load(src)
     registration = cosmo_registration(b['key'], src)
     cfg = dict(boss=b['key'], step=step, level=level, row=row, season_buffs=b['seasonBuffs'], effects=effect_table(src),
-               model=registration['adapter'], bel=G.get(registration.get('modelData')),
+               model=b.get('adapter', registration['adapter']), bel=G.get(registration.get('modelData')),
                mechanics=registration.get('mechanics', []), isBoss=True)
     waves = cosmo_waves(b, cfg, st, row, src)
     meta = dict(content='cosmo_raid', tab=b['name'], name='%s Step %d%s' % (b['name'], step, (' Lv%d' % level) if level else ''),
@@ -235,7 +254,7 @@ def erosion_waves(b, cfg, st, row, src):
 def stage_model_waves(b, cfg, st, row, src):
     from .foe import stage_waves
     nm = b['name']
-    _, w = stage_waves('cosmo', nm, '%s %d단계' % (nm, cfg['step']), src)
+    _, w = stage_waves('cosmo', nm, '%s %d단계' % (nm, st['stage']), src)
     d = w[0][0]
     need = dict(hp=st['stats']['hp'], atk=st['stats']['atk'], **{'def': st['stats']['def']}, spd=st['stats']['spd'])
     for k, v in need.items():
@@ -245,6 +264,15 @@ def stage_model_waves(b, cfg, st, row, src):
     d.spd_base = d.stats['spd']
     d.cosmo = cfg
     return [[d]]
+
+
+def client_model_waves(b, cfg, st, row, src):
+    from .client_members import client_member_waves
+    waves = client_member_waves(st, cfg, lambda s: _scale_stats(s, row), 'cosmo', src)
+    for wave in waves:
+        for d in wave:
+            d.cosmo = dict(cfg, isBoss=d.boss)
+    return waves
 
 
 # ---------------------------------------------------------------- 상태 기계
