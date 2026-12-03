@@ -17,6 +17,8 @@ import hashlib
 import json
 import os
 import sys
+sys.path.insert(0, os.path.dirname(__file__))
+from baseline_season import cosmo_season, KEEP_RULES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOLDEN = os.path.join(ROOT, 'tests', 'golden', 'diet_baseline.json')
@@ -35,7 +37,7 @@ CASES = [
 PARTIES = [('A', PARTY_A), ('B', PARTY_B)]
 SEEDS = [1, 2, 3]
 N_RUNS = 8
-BASE_OPT = {'build': 'standard', 'rules_override': {'power_penalty': 'model'}}   # 화면(search_executor) 기본 옵션
+BASE_OPT = {'build': 'standard', 'rules_override': {'power_penalty': 'model', **KEEP_RULES}}   # 화면(search_executor) 기본 옵션
 
 
 def _h(x):
@@ -43,6 +45,7 @@ def _h(x):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()[:20]
 
 
+@cosmo_season(1023)
 def compute(only=None):
     from battlesim.api import simulate
     from battlesim import web

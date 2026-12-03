@@ -119,8 +119,10 @@ def open_fold(page, key):
 
 
 def choose(page, content, query):
-    labels = page.eval_on_selector_all("#content option", "o => o.map(x => x.textContent)")
-    page.select_option("#content", label=next(l for l in labels if l == content or l.startswith(content + "(")))
+    # Display titles include season/open-state suffixes; content.name is stable.
+    index = page.evaluate('name=>contents.findIndex(c=>c.name===name)', content)
+    assert index >= 0, content
+    page.select_option("#content", value=str(index))
     settle(page)
     # 스테이지 검색은 메뉴 밖 첫 줄에 있다(11/13 복원). 스테이지가 적은 콘텐츠는 검색창이 없으니 목록에서 고른다
     if page.locator("#q").is_visible():
@@ -1805,6 +1807,7 @@ def test_cosmo_search(browser, ctx):
     # 취소: 진행 표시가 보이면 눌러 처음 상태로 돌아가고, 잠시 뒤에도 결과가 끼어들지 않아야 함
     page.click('#cosmo-search button[data-cs="start"]')
     page.wait_for_selector('#cosmo-search [data-k="cs-progress"]', timeout=30000)
+    page.wait_for_function("document.querySelector('#cosmo-search [data-k=cs-eta]')?.textContent.includes('남은 시간')")
     eta_run = page.locator('#cosmo-search [data-k="cs-eta"]').all_text_contents()
     eta_run_ok = len(eta_run) == 1 and "남은 시간" in eta_run[0]
     # 진행 갱신 때 취소 버튼을 다시 만들지 않음(같은 요소가 유지되는지)

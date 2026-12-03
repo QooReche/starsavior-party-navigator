@@ -16,6 +16,8 @@ function actions(mod,st,cx){
 }
 let cases=0;
 const same=(a,b)=>{assert.equal(a,b);cases++;};
+// Only the intentional season-neutral explanation differs from the archived UI.
+const archiveHtml=(st,cx)=>old.html(st,cx).replace('3단계(Step 3) 기준.', '시즌 기본 단계 기준.');
 const teams=[0,1,2].map((n)=>({boss:'boss'+n,order:['a','b','c','d'],leaderKey:'c',level:n===2?null:n,
   brk:n?'break<&>':'',brkTie:n===2,st:{top:n*1100.5,mean:n*900.5,clear:n*.4,frac:n*.3},
   unsupported:n===1?[{unit:'a',raw:'<effect>'}]:[]}));
@@ -29,11 +31,11 @@ for(const mode of ['top','mean'])for(const cards of [false,true])for(const summa
   for(const phase of ['idle','run','err','done']){
     const st={phase,mode,rows:[row,row,row],level:1,reqLevel:1,learned:false,sig:'old',msg:'<message>',done:1,total:2,
       probe:true,audit:[{boss:'boss0',expanded:true}],combineLimited:true,pool:12,combos:30,keep:2,triples:3,runs:100};
-    if(phase==='done'&&summary&&cards)actions(C,st,cx);else same(C.html(st,cx),old.html(st,cx));
+    if(phase==='done'&&summary&&cards)actions(C,st,cx);else same(C.html(st,cx),archiveHtml(st,cx));
     if(phase==='done'){
-      same(C.html({...st,rows:[]},cx),old.html({...st,rows:[]},cx));
-      if(!summary||!cards)same(C.html({...st,learned:true},cx),old.html({...st,learned:true},cx));
-      if(!summary||!cards)same(C.html({...st,halved:true,passed:10,firstRuns:8,screenRuns:32},cx),old.html({...st,halved:true,passed:10,firstRuns:8,screenRuns:32},cx));
+      same(C.html({...st,rows:[]},cx),archiveHtml({...st,rows:[]},cx));
+      if(!summary||!cards)same(C.html({...st,learned:true},cx),archiveHtml({...st,learned:true},cx));
+      if(!summary||!cards)same(C.html({...st,halved:true,passed:10,firstRuns:8,screenRuns:32},cx),archiveHtml({...st,halved:true,passed:10,firstRuns:8,screenRuns:32},cx));
     }
   }
   same(C.html({phase:'idle'},{...cx,hasInfo:false}),old.html({phase:'idle'},{...cx,hasInfo:false}));

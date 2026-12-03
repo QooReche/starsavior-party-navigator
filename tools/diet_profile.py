@@ -24,6 +24,8 @@ import subprocess
 import sys
 import time
 import timeit
+sys.path.insert(0, os.path.dirname(__file__))
+from baseline_season import cosmo_season
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES = [
@@ -43,6 +45,7 @@ def _extra(e):
     return json.dumps(dict(OPT, **e))
 
 
+@cosmo_season(1023)
 def wall(web):
     out = {}
     for name, stage, e in CASES:
@@ -60,6 +63,7 @@ def wall(web):
     return out
 
 
+@cosmo_season(1023)
 def profile(web):
     out = {}
     want = {'support_report': ('mc.py', 'support_report'), 'assumptions_used': ('api.py', 'assumptions_used'),
@@ -98,6 +102,7 @@ class _CountDict(dict):
         return dict.__getitem__(self, k)
 
 
+@cosmo_season(1023)
 def mcreads(web):
     from battlesim import mc as M
     orig = M.Battle.__init__

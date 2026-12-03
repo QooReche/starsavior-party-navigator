@@ -20,6 +20,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.baseline_season import cosmo_season
 from battlesim.api import simulate
 from battlesim import mc as mcmod
 from battlesim.mc import Battle, Unit
@@ -35,6 +36,7 @@ CASES = [
 ]
 
 
+@cosmo_season(1023)
 def main():
     name = sys.argv[1]
     rows = []

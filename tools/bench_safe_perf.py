@@ -11,6 +11,8 @@ import statistics
 import subprocess
 import sys
 import time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from baseline_season import cosmo_season, KEEP_RULES
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -64,6 +66,7 @@ def cases():
         'break_skill': {'name': '큐브 과부하', 'level': 5}, 'rules_override': {'break_skill_cd_unit': 'round'}}
 
 
+@cosmo_season(1023)
 def snapshot():
     out = {}
     original = Battle.run
@@ -83,7 +86,8 @@ def snapshot():
             rows = []
             for party, seed in zip(PARTIES, (1, 17, 20261127)):
                 r = api.simulate(party, enc, {'build': 'standard', 'seed': seed, 'n_runs': 1,
-                                             'per_run': True, 'raw_runs': True, **extra})
+                                             'per_run': True, 'raw_runs': True, **extra,
+                                             'rules_override': {**KEEP_RULES, **extra.get('rules_override', {})}})
                 r.pop('runtime_ms_per_run', None)
                 encoded = json.dumps(bits(r), sort_keys=True, ensure_ascii=False, separators=(',', ':'))
                 rows.append({'seed': seed, 'sha256': hashlib.sha256(encoded.encode()).hexdigest(),
@@ -106,6 +110,7 @@ def verify():
     return len(expected) * 3
 
 
+@cosmo_season(1023)
 def benchmark(repeats):
     picked = list(cases())[:3] + [list(cases())[9]]
     result = {}
@@ -114,7 +119,8 @@ def benchmark(repeats):
         for i in range(repeats + 1):
             start = time.perf_counter()
             for seed in range(1, 9):
-                api.simulate(PARTY, enc, {'build': 'standard', 'seed': seed, 'n_runs': 1, **extra})
+                api.simulate(PARTY, enc, {'build': 'standard', 'seed': seed, 'n_runs': 1, **extra,
+                                             'rules_override': {**KEEP_RULES, **extra.get('rules_override', {})}})
             if i:
                 samples.append((time.perf_counter() - start) * 1000 / 8)
         result[name] = {'median_ms_per_run': statistics.median(samples), 'samples': samples}

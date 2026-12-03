@@ -60,10 +60,10 @@ class RemainAllowlistTest(unittest.TestCase):
     def test_hud_part_matches_client_formula(self):
         max_hp = 1000000
         for b in G['bosses']:
-            st = b['steps'][2]
+            st = C.step_row(b)
             for hp in (max_hp, 999999, 750001, 500000, 499999, 123457, 1, 0):
                 frac = (max_hp - hp) / max_hp
-                got = C.cosmo_score(G, 0, frac, 0, 0, False, boss=b['key'], step=3)
+                got = C.cosmo_score(G, 0, frac, 0, 0, False, boss=b['key'], step=st['step'])
                 self.assertEqual(got, client_hud(st['base'], st['maxDamage'], max_hp, hp), (b['key'], hp))
 
     def test_achievement_not_multiplied(self):
@@ -75,7 +75,7 @@ class RemainAllowlistTest(unittest.TestCase):
         self.assertGreater(row['scoreBonus'], 0)
         no_half = C.cosmo_score(G, len(b['levels']), 0.4999, 0, 0, False, boss=b['key'])
         half = C.cosmo_score(G, len(b['levels']), 0.5, 0, 0, False, boss=b['key'])
-        st = b['steps'][2]
+        st = C.step_row(b)
         raw_gain = st['maxDamage'] * 5000 // 10000 - st['maxDamage'] * 4999 // 10000
         scaled_gain = (st['base'] + st['maxDamage'] * 5000 // 10000) * (10000 + row['scoreBonus']) + 5000
         scaled_gain = scaled_gain // 10000 - ((st['base'] + st['maxDamage'] * 4999 // 10000) * (10000 + row['scoreBonus']) + 5000) // 10000
@@ -119,10 +119,10 @@ if __name__ == '__main__':
                 return orig_score(G_, level, min(1.0, frac + 0.00005), *a, **k)
             C.cosmo_score = wrong
         elif mode == 'half':
-            def wrong(G_, level, frac, rt, sv, clear, boss=None, step=3):   # 틀린 해석: 달성 점수에도 배율
+            def wrong(G_, level, frac, rt, sv, clear, boss=None, step=None):   # 틀린 해석: 달성 점수에도 배율
                 t = orig_score(G_, level, frac, rt, sv, clear, boss=boss, step=step)
                 b = C._boss_of(G_, boss) if boss else C._boss_of(G_, G_['season']['bossOrder'][0])
-                row = C.level_row(b, level) if step == 3 else None
+                row = C.level_row(b, level) if C.step_row(b, step).get('difficultyGroup') else None
                 if row and frac >= 0.5:
                     t += row['half'] * row['scoreBonus'] // 10000
                 return t

@@ -1,6 +1,6 @@
 {
  "_note": "브라우저 시뮬 파일 목록(tools/build_simpack.py). ver = 경로+내용 해시",
- "ver": "b4954c5e8e1b",
+ "ver": "3bdea2ba1516",
  "files": [
   "battlesim/__init__.py",
   "battlesim/api.py",
@@ -170,5 +170,5 @@
   "data/cosmo_seasons/1023.json",
   "data/cosmo_seasons/1024.json"
  ],
- "bytes": 9071902
+ "bytes": 9077783
 }

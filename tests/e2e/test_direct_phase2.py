@@ -216,7 +216,11 @@ def pointers(browser,base,width=1280):
 
 def faces(browser,base,width):
     p=ready(browser,base,width,info=None);enter(p)
-    keys=p.evaluate('R.map(s=>s.key)');assert len(keys)==59
+    keys=p.evaluate('R.map(s=>s.key)')
+    indexed=json.loads((ROOT/'data/saviors_index.json').read_text(encoding='utf-8'))
+    # Stable client IDs also cover public key aliases (for example Amora).
+    assert set(p.evaluate('R.map(s=>String(s.uid))'))=={ident for ident in indexed if not ident.startswith('_')}
+    assert len(keys)==len(set(keys))>0
     tiles=[]
     for offset in range(0,len(keys),4):
         batch=keys[offset:offset+4]
@@ -231,10 +235,10 @@ def faces(browser,base,width):
     p.evaluate('''async tiles=>{
       const imgs=await Promise.all(tiles.map(t=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.src=t.url})));
       const w=Math.max(...imgs.map(i=>i.width)),h=Math.max(...imgs.map(i=>i.height))+24,c=document.getElementById('sheet');
-      c.width=8*(w+8);c.height=8*(h+8);const x=c.getContext('2d');x.fillStyle='#121827';x.fillRect(0,0,c.width,c.height);x.fillStyle='white';x.font='11px sans-serif';
+      c.width=8*(w+8);c.height=Math.ceil(imgs.length/8)*(h+8);const x=c.getContext('2d');x.fillStyle='#121827';x.fillRect(0,0,c.width,c.height);x.fillStyle='white';x.font='11px sans-serif';
       imgs.forEach((im,i)=>{const a=(i%8)*(w+8),b=Math.floor(i/8)*(h+8);x.drawImage(im,a,b);x.fillText(tiles[i].key,a+2,b+h-7)});
     }''',tiles)
-    p.locator('#sheet').screenshot(path=str(OUT/f'faces-59-{width}.png'));p.close()
+    p.locator('#sheet').screenshot(path=str(OUT/f'faces-{len(keys)}-{width}.png'));p.close()
 
 
 def real_starlink(browser,base,mutant=False):
@@ -333,7 +337,11 @@ def review_regressions(browser,base):
     assert not p.errors,p.errors
     assert p.locator('[data-direct-row=growth].direct-past').count()==1
     p.evaluate("$('q').value='';refreshStages()")
-    for content in ['guild','cosmo']:
+    # Guild direct/recommendation rows are supported; Cosmo has its own editor.
+    p.evaluate("$('content').value=contents.findIndex(c=>c.key==='guild');refreshTabs();directPaint()")
+    assert p.locator('[data-direct-action=run-row]:enabled').count()>0
+    assert p.locator('#direct-guild-controls').is_visible()
+    for content in ['cosmo']:
         p.evaluate("key=>{$('content').value=Object.keys(contents).find(k=>contents[k].key===key);refreshTabs();directPaint()}",content)
         assert p.locator('[data-direct-action=run-row]:enabled').count()==0
         posts=p.evaluate('directPosts.length')

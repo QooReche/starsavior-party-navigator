@@ -17,6 +17,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.baseline_season import cosmo_season
 
 
 def read(path):
@@ -31,6 +32,7 @@ def write(path, obj):
         json.dump(obj, f, ensure_ascii=False)
 
 
+@cosmo_season(1022)
 def battle(task):
     from battlesim import simulate
     from battlesim.web import cosmo_summary

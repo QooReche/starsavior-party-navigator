@@ -18,10 +18,12 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from battlesim import api, simulate
+from tools.baseline_season import cosmo_season
 
 KEYS = ('amora', 'bell', 'bunny-charlotte', 'carmen', 'carnelia', 'ceres', 'gwen', 'tyria')
 
 
+@cosmo_season(1022)
 def search(boss, level):
     """입력·순서·시드·판 수 고정. 동점은 원래 조합 순서대로 유지함."""
     encounter = {'cosmo_raid': {'boss': boss, 'step': 3, 'level': level}}

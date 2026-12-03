@@ -24,7 +24,7 @@ def register(h):
         draft={'v':1,'slots':[{'key':key,'grown':False} for key in ['gwen','fei','professor-m','amora']],
                'leader':'gwen','brk':'auto'}
         old={'level':3,'tiers':[3,2,1,3],'support':'40051'}
-        query='?'+urlencode(dict(c='guild',gs=30112,pm='direct',auto=0,ag=0,ao=0,
+        query='?'+urlencode(dict(c='guild',gs=30112,pm='direct',auto=0,ag=0,ao=0,season='force',
                                 dp=json.dumps(draft),go=json.dumps(old)))
         page=h.open_page(browser,ctx,query,wait=False,info=None)
         page.wait_for_function('DIRECT.mode==="direct" && !!QK.d && !!DIRECT.slots')
@@ -42,7 +42,8 @@ def register(h):
         page.select_option('#direct-guild-controls select[data-g="support"]','40051')
         shared=page.evaluate('shareUrl()')
         assert page.evaluate('JSON.parse(new URL(shareUrl()).searchParams.get("go")).tiers.every(t=>t===0)')
-        page.goto(shared)
+        # Development season bypass is intentionally omitted from public share links.
+        page.goto(shared+'&season=force')
         page.wait_for_function('window._ready && !!QK.d && !!DIRECT.slots')
         assert page.evaluate('guildOptions().level===3 && guildOptions().support==="40051" && guildOptions().sets.every(t=>t===0)')
         page.evaluate('SIMQ.n=3;directRefresh()')

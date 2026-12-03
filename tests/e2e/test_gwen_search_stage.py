@@ -57,7 +57,7 @@ def flow(browser,base,width,kind,template=None):
             }''')
         else:
             p.evaluate('''() => {
-              const S=D.guild.search;
+              const S=D.guild.search;S.preset="legacy";
               Object.assign(S,{poolSize:5,minPowerRatio:0,minRole:{},minFront:0,minDealer:0,screen2:{keep:5,runs:2},finalists:5});
               S.screen.runs=2;S.final.runs=2;S.final.levels=[4];S.final.supports=['fire'];renderGuildSearch(true);
             }''')

@@ -18,7 +18,10 @@ def test_entry(browser, base):
             assert p.locator('#cosmo-direct-panel').is_visible()==(key=='cosmo')
             assert p.locator('#direct-panel').is_visible()==(key!='cosmo')
             assert p.locator('#mode-strip [data-pn-mode=direct]').is_enabled()
-            if key=='guild':assert '아직 안 됨' in p.locator('#direct-state').inner_text()
+            if key=='guild':
+                assert p.locator('#direct-guild-controls').is_visible()
+                assert '4명 미만' in p.locator('#direct-state').inner_text()
+                assert p.locator('#direct-run').is_disabled()
         assert p.evaluate('JSON.stringify(DIRECT.draft)')==draft
         p.evaluate("directNavigate('reco');directNavigate('home')")
         p.wait_for_function("DIRECT.mode==='home'")
