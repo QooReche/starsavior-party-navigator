@@ -13,6 +13,7 @@ import datetime
 import json
 import time
 import urllib.request
+from urllib.parse import urljoin, urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, ROOT)
@@ -34,9 +35,62 @@ def get(url):
         return r.read().decode("utf-8")
 
 
+def split_databook(html):
+    """2026-12 페이지별 Object.assign 조각 + uf가 지정하는 구원자 상세."""
+    pages = [DB]
+    for href in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*data-tab=', html):
+        url = urljoin(DB, href)
+        if urlparse(url).netloc == urlparse(DB).netloc and not urlparse(url).fragment and url not in pages:
+            pages.append(url)
+    merged, scripts, versions = {}, set(), {}
+    for url in pages:
+        page = html if url == DB else get(url)
+        for src in re.findall(r'<script\b[^>]*src="([^"]+)"', page):
+            script = urljoin(url, src)
+            path = urlparse(script).path
+            if not path.startswith('/data/') or '/u/' in path or script in scripts:
+                continue
+            scripts.add(script)
+            js = get(script)
+            for m in re.finditer(r'__SSV\s*=\s*Object\.assign\(window\.__SSV\|\|\{\},', js):
+                versions.update(json.JSONDecoder().raw_decode(js[m.end():])[0])
+            if '__SSD.main=' in js:
+                merged.update(unwrap(js))
+    if DRY:
+        return None, None
+    roster = merged.get('units', [])
+    for key, (stem, version) in merged.get('uf', {}).items():
+        if not re.fullmatch(r'[0-9-]+', stem) or not re.fullmatch(r'[0-9a-f]+', version):
+            raise ValueError('잘못된 구원자 조각 주소: ' + key)
+        js = get(urljoin(DB, f'data/u/{stem}.js?v={version}'))
+        matches = list(re.finditer(r'M\.units\[(\d+)\]\s*=\s*', js))
+        if not matches:
+            raise ValueError('구원자 상세 없음: ' + key)
+        for m in matches:
+            unit = json.JSONDecoder().raw_decode(js[m.end():])[0]
+            idx = int(m[1])
+            if idx >= len(roster) or (unit['id'], unit['v']) != (roster[idx]['id'], roster[idx]['v']):
+                raise ValueError('구원자 상세 색인 불일치: ' + key)
+            roster[idx] = unit
+    if not roster or any(u.get('_lt') or not u.get('sk') or 'ef' not in u['sk'][0] for u in roster):
+        raise ValueError('구원자 상세 자료 미완성')
+    if not all(k in merged for k in ('units', 'dict', 'topics', 'rel', 'stat')):
+        raise ValueError('페이지별 자료 필수 키 누락')
+    if 'foe' not in versions:
+        raise ValueError('페이지별 자료 foe 버전 없음')
+    return merged, get(urljoin(DB, 'data/foe.js?v=' + versions['foe']))
+
+
 def main():
     html = get(DB)
-    m = re.search(r'src="(data/main\.js[^"]*)"', html) or (None if DRY else sys.exit("databook index.html 에서 main.js 를 찾지 못함"))
+    m = re.search(r'src="(data/main\.js[^"]*)"', html)
+    if not m and not DRY:
+        main_data, foe_js = split_databook(html)
+        foe = unwrap(foe_js).get('foe', {})
+        if not all(k in foe for k in ('u', 's', 'g')):
+            raise ValueError('foe.js 필수 자료 누락')
+        fetch_guide(main_data, foe_js)
+        return
     main_url = DB + (m.group(1) if m else "data/main.js")
     main_js = get(main_url)
     # foe.js 버전 키는 main.js 의 window.__SSV={"foe":"…"} 에 있다(app.js 가 'data/'+key+'.js?v='+__SSV[key] 로 조립). 2026-10 확인
@@ -54,6 +108,10 @@ def main():
             raise ValueError('foe.js 필수 자료 누락')
     else:
         print("GET", main_url, "\nGET", foe_url)
+    fetch_guide(main_data if not DRY else None, foe_js if not DRY else None)
+
+
+def fetch_guide(main_data, foe_js):
     gh = get(GUIDE)
     gm = re.search(r'src="([^"]*app-core\.js[^"]*)"', gh)
     core_url = GUIDE + (gm.group(1).lstrip("./") if gm else "app-core.js")
@@ -65,7 +123,7 @@ def main():
         # 모든 수신·구조 확인이 끝난 뒤 각 파일을 교체함.
         atomic_json(os.path.join(RAW, 'databook_main.json'), main_data)
         atomic_text(os.path.join(RAW, 'foe.js'), foe_js)
-        atomic_text(os.path.join(RAW, 'guide_app-core.js'), core_js)
+        atomic_text(os.path.join(RAW, 'guide_app-core.js'), core_js.rstrip() + '\n')
         record(fetched=datetime.date.today().isoformat(), last_attempt=datetime.date.today().isoformat(), error=None)
     else:
         print("GET", core_url)
