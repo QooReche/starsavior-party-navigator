@@ -5018,7 +5018,7 @@
    ],
    "maxCandidatesPerBoss": 3000,
    "maxRerankGames": 2880000,
-   "maxTripleChecks": 8000000
+   "maxTripleChecks": 100000000
   },
   "workers": {
    "coreFrac": 0.75,
