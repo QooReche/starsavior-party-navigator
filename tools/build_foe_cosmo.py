@@ -51,6 +51,7 @@ class ClientTables(Tables):
         for r in rows(immune_file):
             self.immune[r['ImmuneGroupId']].append(r)
         self.immune_info = {r['ImmuneInfoId']: r for r in rows(self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json')} if (self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json').exists() else {}
+        self.summon = keyed('plain/SUMMON_TEMPLET.json', 'SummonGroupId')
         self.damage_scale = 1.85
 
     def load_effects(self, _path=None):

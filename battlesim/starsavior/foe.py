@@ -71,7 +71,7 @@ def stage_fx_cond(src=SRC):
 def sudden_death(src=SRC):
     """data/sudden_death.json(tools/build_sudden_death.py) -> {'groups': {그룹: 단계표}, 'stages': {'콘텐츠|탭|스테이지': 그룹}}. 없으면 빈 표"""
     d = datafile.load('sudden_death', src, {})
-    return {'groups': d.get('groups', {}), 'stages': d.get('stages', {})}
+    return {'groups': d.get('groups', {}), 'stages': {**d.get('stages', {}), **extra_aux(src).get('sudden', {})}}
 
 
 _EXTRA_ON = {}
@@ -124,6 +124,15 @@ def merge_extra(raw, frag):
     for u in frag['u']:
         u2 = json.loads(json.dumps(u))
         u2['sk'] = [i + so for i in u['sk']]
+        for field in ('lines', 'enforce_self', 'force', 'se'):
+            rules = u2.get('rules', {})
+            if field in rules:
+                def offset(key):
+                    si, li = key.split(':')
+                    return '%d:%s' % (int(si) + so, li)
+                values = rules[field]
+                rules[field] = ([offset(k) for k in values] if field == 'force' else
+                                {offset(k): v for k, v in values.items()})
         raw['u'].append(u2)
     for g in json.loads(json.dumps(groups)):
         for t in g['tabs']:
@@ -173,6 +182,7 @@ def load_foe(src=SRC):
             _EXTRA_ON[src] = merge_extra(d, extra) or _EXTRA_ON[src]
         # 기존 조각의 유닛/스킬 인덱스를 보존하도록 새 장비 조각은 마지막에 붙인다.
         _EXTRA_ON[src] = merge_extra(d, datafile.load('foe_equip', src, None)) or _EXTRA_ON[src]
+        _EXTRA_ON[src] = merge_extra(d, datafile.load('foe_extension', src, None)) or _EXTRA_ON[src]
         _FOE = (src, d)
     return _FOE[1]
 
@@ -358,6 +368,10 @@ class FoeDef:
                     self.effect_info.setdefault(info['name'], {}).update(info)
                 for ln in parsed:
                     if ln.raw == se['ef']:
+                        if sd.get('id', '').startswith('NKM_UNIT_MON_BOSS_PASSIVE') and meta.get('native'):
+                            ln.eff['boss_passive'] = sd['id']
+                        if meta.get('after_active'):
+                            ln.eff.update(native_se=True, native_after=True)
                         if meta.get('damage_type'):
                             ln.eff['damage_type'] = meta['damage_type']
                         if meta.get('cool_reset'):
@@ -386,6 +400,9 @@ class FoeDef:
         react_data = {**(foe_react().get(self.key) or {}), **attach(self)}
         if self.native_se:
             self.client_sequential_events = ('battle_start', 'wave_start', 'own_pre', 'own_post', 'hit_self', 'prehit_ally')
+        if any(ln.eff.get('boss_passive') for ln in self.lines):
+            self.client_sequential_events = ('own_pre', 'own_post', 'enemy_ts', 'foe_pre_na', 'foe_post_any',
+                                             'prehit_self', 'hit_self')
         self.react = {}
         for slot, tsk in self.trigger_skills.items():
             if slot in react_data:
@@ -393,7 +410,7 @@ class FoeDef:
             else:
                 self.unmodeled.append('적 트리거 스킬 미반영: %s' % tsk.name)
         # 게임 자동 대상 규칙(mc.foe_auto): 스킬 칸 -> 규칙 행, (칸, 효과 줄 원문) -> 효과 줄 자동 대상. 같은 원문에 다른 규칙이면 버림
-        rules = foe_auto().get(self.key) or {}
+        rules = u.get('rules') or foe_auto().get(self.key) or {}
         self.khan_added_enforce = rules.get('khanAdded',False)
         self.se_meta = {}
         for k,target_type in rules.get('se',{}).items():
