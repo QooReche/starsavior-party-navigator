@@ -54,26 +54,34 @@ class Patch1217(unittest.TestCase):
         self.assertEqual(buff['Stats'],[{'NKM_STAT_TYPE':'NST_NV_RATE_ATK','NKM_STAT_TYPE_RATE':5000}])
 
     def test_lacy_turns_and_heal(self):
-        b = battle([savior(1064), unit('ally', hp=10**7)], [unit('foe', hp=10**9, sa=50)],
+        b = battle([savior(1064), unit('ally', hp=10**7)], [unit('foe', hp=10**9, sa=50, df=0)],
                    opts={'coop':False, 'nova':True, 'nova_policy':'manual', 'nova_pool':'team'})
         a, p = b.allies
         p.hp = 1
         b.nova_add(a, 4)
         self.assertEqual(a.d.skills['궁극기'].cf[0], 11500)
+        # NKM:19077-19088. 버프 전 2단의 소수부를 유지하고 +50% 적용 뒤 정수화.
+        base, rate, flat = a.d.stat_stage['atk']
+        pre_buff = base + flat + base * (rate + a.d.passive['atkp'] + a.d.gear_atkp)
+        expected_atk = int(pre_buff * 1.50)
         seen = []
         deal = b.deal
         def record(u, ctx):
-            seen.append((u.mods()['spdp'], u.eff['상급 공격력 증가'].props if u.has('상급 공격력 증가') else {},
-                         b.atk_stat(u)))
+            seen.append((u.mods()['spdp'], u.eff['상급 공격력 증가'].props if u.has('상급 공격력 증가') else {}))
             return deal(u, ctx)
         with patch.object(b, 'deal', record), patch.object(b, 'heal', wraps=b.heal) as heal:
-            with patch.object(b, 'choose_skill', return_value=(a.d.skills['궁극기'], b.foes[0])):
+            with patch.dict(a.d.stats, cr=0), \
+                 patch.object(b, 'choose_skill', return_value=(a.d.skills['궁극기'], b.foes[0])):
                 b._act_turn(a)
             self.assertEqual(b.nova_bursts[a.pos, '궁극기'], 1)
-            self.assertEqual(seen[0][:2], (0, {'공격력%':50}))
-            self.assertIs(heal.call_args.args[1], p)
-            self.assertAlmostEqual(heal.call_args.args[2], seen[0][2] * 1.30)
-            self.assertGreater(p.hp, 1)
+            self.assertEqual(seen[0], (0, {'공격력%':50}))
+            with self.subTest(effect='피해'):
+                # 방어·치명 0, 난수 1, 궁극기 피해 증가 15% + 노바 공통 15%.
+                self.assertEqual(b.foes[0].taken, int(expected_atk * 1.15 * 1.85 * (1 + .15 + .15)))
+            with self.subTest(effect='회복'):
+                self.assertIs(heal.call_args.args[1], p)
+                self.assertAlmostEqual(heal.call_args.args[2], expected_atk * 1.30)
+                self.assertEqual(p.hp - 1, int(expected_atk * 1.30))
             self.assertFalse(a.has('상급 공격력 증가'))
             self.assertEqual([u.eff['속도 증가'].dur for u in (a,p)], [2,2])
             # 시전자와 다른 아군 모두 각자의 다음 두 행동에만 적용됨.
