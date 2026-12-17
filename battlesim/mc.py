@@ -308,7 +308,7 @@ COND_KEYS = set(['사용 스킬', '추가발동 스킬', '추가발동 스킬이
                  '대상 효과 중첩수', '대상 약화효과 보유', '대상 강화효과 보유', '대상 강인도 없음', '대상 브레이크', '결과',
                  '대상 HP% 초과', '대상 HP% 미만', '대상 HP% 이상', '대상 HP% 이하', '적 처치', '적을 처치하지 못함', '내 턴', '자신 포함', '시전자 속성', '시전자가 보유',
                  '자신에게 약화효과 없음', '자신 약화효과 보유', '자신 강화효과 보유', '스킬 쿨타임 아님', '턴 유닛이 보유',
-                 '스킬 대상 유형', '단일 대상 공격', '대상 속성', '적 약화효과 보유', '적 강화효과 보유', '특정 효과 보유 적 존재',
+                 '스킬 대상 유형', '단일 대상 공격', '단일 적 대상 유형', '타격 기록 존재', '대상 속성', '적 약화효과 보유', '적 강화효과 보유', '특정 효과 보유 적 존재',
                  '턴 유닛 속성', 'EnemyAdjustType', 'NotEnemyAdjustType', 'IsTargetSuperArmor',
                  '피해 증가(조건부)', 'NotTargetPositiveBuff', 'NotEnemyPositiveBuff', 'ExistAllySpecificBuff', '이번 타격 격파', '대상 클래스'])
 
@@ -550,7 +550,7 @@ class Eff:
         self.seq = next(_EFF_SEQ)    # 클라 버프 목록에 들어간 순서(재부여 = 지우고 다시 넣음, mc.dispel_order)
 
 
-_MOD_ZERO = dict(atkp=0.0, spdp=0.0, spdf=0.0, cr=0.0, cd=0.0, inc=0.0, pen=0.0, defp=0.0, hpp=0.0, coop=0.0, eh=0.0, er=0.0,
+_MOD_ZERO = dict(atkp=0.0, spdp=0.0, spdf=0.0, cr=0.0, cd=0.0, inc=0.0, pen=0.0, pen_resist=0.0, defp=0.0, hpp=0.0, coop=0.0, eh=0.0, er=0.0,
                  der=0.0, critred=0.0, guard=0.0, heal_give=0.0, heal_recv=0.0, vampirism=0.0, inc_single=0.0, inc_aoe=0.0, evade=0.0, acc=0.0,
                  tough=0.0, tough_fixed=0.0, inc_break=0.0, revenge=0.0, barrier_give=0.0, barrier_receive=0.0, preempt=0.0, preempt_reduce=0.0, inc_vs=None, inc_slot=None, red=None)
 
@@ -799,6 +799,8 @@ def _add_prop(m, k, v, stacks):
         m['der'] += val
     elif k == '치명타 피해 감소':
         m['critred'] += val
+    elif k in ('방어 관통 저항', '방어력 관통 저항'):
+        m['pen_resist'] += val
     elif k == '피해 분담(수호)':
         m['guard'] += val
     elif k == '회피율':
@@ -848,7 +850,7 @@ class Ctx:
     __slots__ = ('owner', 'src', 'skill', 'extra', 'targets', 'target', 'inc', 'atkp', 'cr', 'cd', 'pen', 'eh', 'crit',
                  'kill', 'coop_used', 'heal_give', 'heal_recv', 'local', 'nb', 'hit_victim', 'acc', 'evaded', 'recv_by',
                  'local_by', 'inc_role', 'tough', 'tough_fixed', 'inc_break', 'force_crit', 'via', 'parent', 'hit_targets',
-                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism', 'shared_guard', 'shared_raw')
+                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism', 'shared_guard', 'shared_raw', 'hit_results')
 
     def __init__(self, owner, src, skill, extra=False):
         self.owner, self.src, self.skill, self.extra = owner, src, skill, extra
@@ -861,6 +863,7 @@ class Ctx:
         self.dead_targets = set()
         self.vamp_damage = defaultdict(float)
         self.hit_vampirism = 0.0
+        self.hit_results = None
         self.targets, self.target = [], None
         self.inc = self.atkp = self.cr = self.cd = self.pen = self.eh = self.acc = 0.0
         self.tough = self.tough_fixed = self.inc_break = 0.0   # P5 「이번 스킬에만」 강인도 (고정) 피해·브레이크 대상 피해 증가
@@ -1603,7 +1606,7 @@ class Battle:
 
     def _break_dmg(self, v, base):
         """파티 광역 피해: 공격자·치명·증가 합·피격/강인도 처리 없는 final_dmg 축약판."""
-        dr = _stat.def_rate(self.def_stat(v))
+        dr = _stat.def_rate_pen(_stat.def_rate(self.def_stat(v)), self._effective_pen(v, 0.0))
         dec = 0.0       # 오비탈은 유닛이 아니라 피해 감소 항(전체·역할·브레이크 등)이 모두 0(NKM:17773,18028-18033,18078-18083)
         return max(1.0, math.floor(base * (1 - dr) * (1 - dec) * self.rand(0) * self.pen[0]))
 
@@ -1662,12 +1665,12 @@ class Battle:
             for v in targets:
                 if v.dead:
                     continue
-                modern_guard = self.mc['guard_1203'] == 'client'
-                raw = base + (pending if v is queued_guard and not modern_guard else 0.0)
+                separate_guard = self.mc['guard_1217'] != 'client' and self.mc['guard_1203'] == 'client'
+                raw = base + (pending if v is queued_guard and not separate_guard else 0.0)
                 guard, shared = None, 0.0
                 if not v.invincible() and not v.on('스킬 피해 무효'):
                     guard, share = self._break_guard()
-                    if modern_guard:
+                    if separate_guard:
                         guard = queued_guard if queued_guard is not None and not queued_guard.dead and queued_guard.hp > 0 else None
                         share = guard.mods()['guard'] if guard is not None else 0.0
                     if guard is not None and guard is not v:
@@ -1686,11 +1689,11 @@ class Battle:
                     self._hit_wake(v, hit)
                     self.record_stat(None, v, hit)     # 통계는 무효 전 계산 피해(NKM:7993-7996), 오비탈 공격자 몫 없음(3290)
                     self.log(bskill_damage=self.break_skill_name, to=v.name, amount=0)
-                    if not modern_guard:
+                    if not separate_guard:
                         continue
                 else:
                     self.apply_damage(None, v, hit, 'bskill')
-                if modern_guard and v is queued_guard and pending >= 1:
+                if separate_guard and v is queued_guard and pending >= 1:
                     shared_hit = self._break_dmg(v, pending)
                     self.apply_damage(None, v, shared_hit, 'guard_aoe')
                     hit = min(2147483647, hit + shared_hit)
@@ -2895,7 +2898,16 @@ class Battle:
 
     def deal(self, a, ctx):
         sk = ctx.skill
-        if self.mc['guard_1203'] == 'client':
+        combined = self.mc['guard_1217'] == 'client'
+        if combined:
+            # OBF_16099 marks only the last receiver for accumulation. Even
+            # a filtered multi-target list gets the team's guardian appended.
+            ctx.shared_guard, ctx.shared_raw = None, 0.0
+            if len(ctx.targets) > 1:
+                ctx.shared_guard, _ = self._skill_guard(ctx.targets[0].side)
+                if ctx.shared_guard is not None:
+                    ctx.targets = [v for v in ctx.targets if v is not ctx.shared_guard] + [ctx.shared_guard]
+        elif self.mc['guard_1203'] == 'client':
             ctx.shared_guard = None
             ctx.shared_raw = 0.0
             share = 0.0
@@ -2925,23 +2937,29 @@ class Battle:
             base /= _rules.AOE_DIV
         cr = min(1.0, max(0.0, d.stats['cr'] / 10000.0 + d.passive['cr'] + m['cr'] + ctx.cr))
         cdv = min(3.0, d.stats['cd'] / 10000.0 + d.passive['cd'] + m['cd'] + ctx.cd)
-        pen = min(1.0, max(0.0, m['pen'] + ctx.pen))
+        # NKM:18525-18547,19193-19207. 관통은 저항 차감 전에 100%로 자르지 않음.
+        old_pen = self.mc['penetration_1217'] != 'client'
+        pen = m['pen'] + ctx.pen
+        if old_pen:
+            pen = min(1.0, max(0.0, pen))
         ctx.crit = False
-        prepared = None
         rates = [ln.eff['rate'] for ln in self.lines_of(a)
                  if ln.eff['kind'] == 'hit_vampirism' and ln.eff['slot'] == sk.slot]
-        if rates:
-            # NSEAT_HIT is fired once AFTER collecting every target result,
-            # BEFORE any damage (15668-15687). MyAttackHit tests ANY result.
-            prepared = {}
+        if rates or (combined and len(ctx.targets) > 1):
+            # 27438453 NKM:8338-8360,15823-15868. NSEAT_HIT 전에 전원 판정.
+            # 개별 분담으로 수신자의 판정이 바뀌면 뒤의 본 타격도 그 값을 읽음.
+            ctx.hit_results = {}
             for v in ctx.targets:
                 if v.dead:
                     continue
                 ev = self.evade_rate(a, v, ctx)
                 evaded = ev > 0 and self.R(a.side).random() < ev
                 crit = not evaded and (self.R(a.side).random() < min(1.0, cr + ctx.local_by[v]['cr']) or ctx.force_crit)
-                prepared[v] = (evaded, crit)
-            if any(crit for _, crit in prepared.values()):
+                ctx.hit_results[v] = (evaded, crit)
+                if combined:
+                    v.hit_evaded = evaded
+        if rates:
+            if any(crit for _, crit in ctx.hit_results.values()):
                 ctx.hit_vampirism = sum(rates)
             self.rule_hits['potential_11026_vampirism'] += 1
         # build 26610546 NKM:15669-15689: remember all skill victims before
@@ -2973,8 +2991,8 @@ class Battle:
             ctx.target = v
             # 회피하면 치명 없음·감소 합 +50%·해당 시점의 비강제 약화 거부.
             by = ctx.local_by[v]
-            if prepared is not None:
-                evaded, crit = prepared[v]
+            if ctx.hit_results is not None:
+                evaded, crit = ctx.hit_results[v]
             else:
                 ev = self.evade_rate(a, v, ctx)
                 evaded = ev > 0 and self.R(a.side).random() < ev
@@ -2985,7 +3003,9 @@ class Battle:
             if evaded:
                 ctx.evaded.add(v)
             t0 = v.taken
-            self.strike(a, v, base, ctx, crit, min(3.0, cdv + by['cd']), min(1.0, pen + by['pen']), reactions, evaded)
+            hit_pen = pen + by['pen']
+            self.strike(a, v, base, ctx, crit, min(3.0, cdv + by['cd']),
+                        min(1.0, hit_pen) if old_pen else hit_pen, reactions, evaded)
             if self._hit_log is not None and ctx.via != 'revenge' and v.taken > t0:
                 # 반격 후보 = 피해(보호막 흡수 포함)가 0보다 큰 타격(NKM 7203~7215, 회피도 피해가 남으면 포함). 반격으로 낸 타격은 제외
                 self._hit_log.append((a, v, ctx, v.mods()['revenge']))
@@ -3005,6 +3025,18 @@ class Battle:
             self.fire(v, 'hit_self', hctx)
             self.reaction_skills(v, a, sk, hctx.crit, v in hctx.evaded)
         ctx.target = ctx.targets[0] if ctx.targets else None
+
+    def _skill_guard(self, side, exclude=None, local=None):
+        guard, share = None, 0.0
+        for w in self.alive(side):
+            if w is exclude:
+                continue
+            s = w.mods()['guard']
+            if local is not None:
+                s += local[w]['guard']
+            if self._guard_better(guard, share, w, s):
+                guard, share = w, s
+        return guard, share
 
     def strike(self, a, v, base, ctx, crit, cdv, pen, reactions, evaded=False):
         sk = ctx.skill
@@ -3026,22 +3058,27 @@ class Battle:
                     c2 = Ctx(w, a, sk, ctx.extra)
                     c2.target, c2.targets, c2.crit, c2.hit_victim, c2.local = v, [v], crit, v, hctx.local
                     self.run_batch(w, lines, c2)
-        # 수호: 대상 제외 같은 편 생존자 중 분담 비율이 가장 높은 1명
-        guard, share = None, 0.0
-        for w in self.alive(v.side):
-            if w is v:
-                continue
-            s = w.mods()['guard'] + hctx.local[w]['guard']
-            if self._guard_better(guard, share, w, s):
-                guard, share = w, s
-        share = self.guard_share(share)
-        if self.mc['guard_1203'] == 'client':
+        combined = self.mc['guard_1217'] == 'client'
+        if combined:
+            # 27438453 NKM:8081-8086,18337-18364. OBF_11738 is the caster's
+            # selected target (zero for area attacks), not the current victim.
+            if v is getattr(ctx, 'shared_guard', None) and ctx.shared_raw:
+                base += ctx.shared_raw
+                ctx.shared_raw = 0.0
+                self.rule_hits['guard_1217_shared'] += 1
+            guard, share = self._skill_guard(v.side, None if sk.all else ctx.target, hctx.local)
+            if guard is v:
+                guard = None
+        elif self.mc['guard_1203'] == 'client':
             guard = getattr(ctx, 'shared_guard', None)
             if guard is v or guard is not None and (guard.dead or guard.hp <= 0):
                 guard = None
             # 27103103 NKM:18392 reads the selected guardian's current stat,
             # including DAMAGE_START modifiers, without selecting a new unit.
             share = guard.mods()['guard'] + hctx.local[guard]['guard'] if guard is not None else 0.0
+        else:
+            guard, share = self._skill_guard(v.side, v, hctx.local)
+            share = self.guard_share(share)
         if (v.invincible() or v.on('스킬 피해 무효')):
             if guard is not None:
                 self.rule_hits['guard_skip_immune'] += 1
@@ -3066,7 +3103,12 @@ class Battle:
             pieces = [(v, None, full * (1 - share)), (guard, None, full * share)]
         else:
             pieces = [(v, base * (1 - share)), (guard, base * share)]
-        if (self.mc['guard_1203'] == 'client' and guard is not None
+        if combined and guard is not None:
+            if guard is getattr(ctx, 'shared_guard', None) or base * share < 1:
+                if base * share >= 1:
+                    ctx.shared_raw += base * share
+                pieces = pieces[:1]
+        elif (self.mc['guard_1203'] == 'client' and guard is not None
                 and ctx.skill.all and len(ctx.targets) > 1 and guard in ctx.targets):
             # 27103103 NKM:8129-8132: 수호자의 본 타격까지 원값을 합산.
             if base * share >= 1:
@@ -3081,10 +3123,23 @@ class Battle:
             if len(pc) == 3:
                 dmg = max(1.0, math.floor(pc[2]))
             else:
-                # Native shared damage re-enters GetFinalDamage with a supplied
-                # base; that path forces NormalHit (NKM:7494,17384,17418).
+                # NKM:18069-18071 writes NormalHit to the recipient before
+                # reading its result. The protected unit keeps its own roll.
                 shared_normal = w is guard
-                dmg = self.final_dmg(a, w, pc[1], ctx, crit and not shared_normal, cdv, pen, r, hctx)
+                if combined and shared_normal:
+                    w.hit_evaded = False
+                    ctx.evaded.discard(w)  # 이미 본 타격을 받은 경우도 약화 거부 해제(NKM:4620-4627)
+                    if ctx.hit_results is not None:
+                        ctx.hit_results[w] = (False, False)  # NormalHit(NKM:18340-18346)
+                    # 본 타격 뒤 분담을 받았으면 대기 중인 피격 반응도 NormalHit를 봄.
+                    for victim, pending in reactions:
+                        if victim is w:
+                            pending.crit = False
+                            pending.evaded.discard(w)
+                    self.rule_hits['guard_1217_direct'] += 1
+                # OBF_17222 is called separately for a direct share (NKM:17939,18072).
+                roll = self.rand(a.side) if combined and shared_normal else r
+                dmg = self.final_dmg(a, w, pc[1], ctx, crit and not shared_normal, cdv, pen, roll, hctx)
             if w is guard:
                 self.log(guard=guard.name, protects=v.name, dmg=dmg)
             killed = self.apply_damage(a, w, dmg, 'guard' if w is guard else 'hit', shieldable=True) or killed
@@ -3092,12 +3147,12 @@ class Battle:
                 # 스킬 1회·대상별 총 피해를 한 strike로 모델링한다. 수호 분담은 별도 흡혈 대상이 아니다.
                 sync_damage = (self.final_dmg(a, v, base, ctx, crit, cdv, pen, r, hctx)
                                if v.invincible() and guard is not None else dmg)
-                if self.mc['guard_1203'] != 'client':
+                if not combined and self.mc['guard_1203'] != 'client':
                     self._vampirism_hit(a, v, ctx, sync_damage)
                     self._hit_wake(v, sync_damage)
         shared = self._shared_guard_hit(a, v, ctx, cdv, pen, hctx)
         sync_damage = min(2147483647, sync_damage + shared)
-        if self.mc['guard_1203'] == 'client':
+        if combined or self.mc['guard_1203'] == 'client':
             self._vampirism_hit(a, v, ctx, sync_damage)
             self._hit_wake(v, sync_damage)
         killed = killed or v.dead
@@ -3117,7 +3172,7 @@ class Battle:
 
         별도 피해의 동기화 값은 본 타격에 합산한다. 본 타격의 회피 결과는 보존한다.
         """
-        if (self.mc['guard_1203'] != 'client' or v is not getattr(ctx, 'shared_guard', None)
+        if (self.mc['guard_1217'] == 'client' or self.mc['guard_1203'] != 'client' or v is not getattr(ctx, 'shared_guard', None)
                 or getattr(ctx, 'shared_raw', 0) < 1):
             return 0
         pending, ctx.shared_raw = ctx.shared_raw, 0.0
@@ -3183,12 +3238,17 @@ class Battle:
         self.break_points += gained
         self.break_points_gained += gained
 
+    def _effective_pen(self, v, pen):
+        if self.mc['penetration_1217'] != 'client':
+            return pen
+        return max(0.0, pen - max(0.0, v.mods()['pen_resist']))
+
     def final_dmg(self, a, v, base, ctx, crit, cdv, pen, r, hctx):
         sk = ctx.skill
         m = a.mods()
         vm = v.mods()
         local_def = hctx.local[v]['defp'] if hctx is not None and hctx.local is not None else 0.0
-        dr = _stat.def_rate_pen(_stat.def_rate(self.def_stat(v, local_def)), pen, cap=False)
+        dr = _stat.def_rate_pen(_stat.def_rate(self.def_stat(v, local_def)), self._effective_pen(v, pen), cap=False)
         inc = ctx.inc + ctx.local_by[v]['inc'] + m['inc'] + m['inc_slot'].get(sk.slot, 0.0) + m['inc_vs'].get(v.element, 0.0)
         inc += m['inc_aoe'] if sk.all else m['inc_single']
         role_inc, role_red = self._role_damage_terms(a, v, ctx)
@@ -3942,7 +4002,7 @@ class Battle:
                                 dec -= _rules.BREAK_DEC
                             dr = _stat.def_rate(self.def_stat(v))
                             # NKM:17314,17786-17816: 방어율 관통(시전자 방어 관통) / NKM:17545-17561,17918-17922: 상성 ±5%
-                            dr = _stat.def_rate_pen(dr, sm['pen'])
+                            dr = _stat.def_rate_pen(dr, self._effective_pen(v, sm['pen']))
                             if src.element and v.element:
                                 adv = _stat.elem_adv(src.element, v.element)
                                 if adv:
@@ -4354,6 +4414,16 @@ class Battle:
             elif k == '단일 대상 공격':
                 single = sk is not None and sk.is_attack and not sk.all
                 if single != (v == '예'):
+                    return False
+            elif k == '단일 적 대상 유형':
+                # 미공개 1065: 대상 수가 아닌 클라 target enum을 검사함.
+                # client_members도 NSTT_REACT_ENEMY_TARGET을 '적 단일'로 정규화함.
+                single = sk is not None and sk.tg in ('적 단일', '반응 대상(적)')
+                if not self.mc['carnelia_1065'] or single != (v == '예'):
+                    return False
+            elif k == '타격 기록 존재':
+                # 미공개 1065의 AfterAllyAttack: NKM:9589-9621,10925-11017.
+                if not self.mc['carnelia_1065'] or bool(ctx.hit_targets) != (v == '예'):
                     return False
             elif k in ('EnemyAdjustType', 'NotEnemyAdjustType'):   # 공격해 온 상대(시전자)의 속성이 v 인가(가정: 데이터 내부 키 이름)
                 same = ctx.src is not None and ctx.src.element == v
@@ -5148,7 +5218,7 @@ class Battle:
         if m:   # 스킬 쿨타임 N턴 증가: 대상의 쿨타임 있는 스킬 전부(assumed). 면역 「스킬 쿨타임 증가」면 무시
             explicit_slot = re.search(r'(기본기|특수기|궁극기) 쿨타임', rest)
             for x in self.resolve(owner, m.group(1), ctx) or []:
-                if '스킬 쿨타임 증가' in getattr(x.d, 'immune', ()):
+                if '스킬 쿨타임 증가' in getattr(x.d, 'immune', ()) and '강제 적용' not in rest:
                     continue
                 if x.side != owner.side and self._harm_evaded(x, ctx):
                     continue
@@ -5159,7 +5229,9 @@ class Battle:
                 for slot, sk in x.d.skills.items():
                     selected = explicit_slot[1] if explicit_slot else ln.eff.get('cd_slot')
                     if sk.cd and (not selected or slot == selected):
-                        up = x.cd.get(slot, 0) + int(m.group(2))
+                        amount = int(m.group(2))
+                        # 미공개 1065의 시작 궁극기: 클라 cool-up 0은 최대 쿨로 설정함.
+                        up = sk.cd if amount == 0 and self.mc['carnelia_1065'] else x.cd.get(slot, 0) + amount
                         if up > sk.cd:
                             # PC 26752678 OBF_18296(NKM:2043-2058)·OBF_32846(3100-3117): 증가 뒤 값은 그 칸 최대 쿨(OBF_14012)을 넘지 않음.
                             up = sk.cd
@@ -5463,14 +5535,14 @@ class Battle:
         if true:
             dmg = max(1, math.floor((b0 - share_base) * self.pen[owner.side]))
         else:
-            dr = _stat.def_rate(self.def_stat(v))    # 연쇄는 대상 방어력만(공격자 관통 없음, NKM:18388-18405)
+            dr = _stat.def_rate_pen(_stat.def_rate(self.def_stat(v)), self._effective_pen(v, 0.0))
             dmg = max(1.0, math.floor((b0 - share_base) * (1 - dr) * self.rand(owner.side) * self.pen[owner.side]))
         self.apply_damage(owner, v, dmg, 'chain', shieldable=True)
         if guard is not None and share_base >= 1.0 and not guard.dead:
             if true:
                 gdmg = max(1, math.floor(share_base * self.pen[owner.side]))
             else:
-                gdr = _stat.def_rate(self.def_stat(guard))
+                gdr = _stat.def_rate_pen(_stat.def_rate(self.def_stat(guard)), self._effective_pen(guard, 0.0))
                 gdmg = max(1.0, math.floor(share_base * (1 - gdr) * self.rand(owner.side) * self.pen[owner.side]))
             self.log(guard=guard.name, protects=v.name, dmg=gdmg)
             self.apply_damage(owner, guard, gdmg, 'guard', shieldable=True, stat='taken')
@@ -5948,7 +6020,7 @@ LOCAL_PREHIT_OK = ('방어력%', '피해 분담(수호)', '피해 감소', '받�
 
 def _prop_known(k):
     """Unit.mods() 가 이 속성 이름을 어떤 값으로든 반영하는가"""
-    probe = dict(atkp=0.0, spdp=0.0, spdf=0.0, cr=0.0, cd=0.0, inc=0.0, pen=0.0, defp=0.0, hpp=0.0, coop=0.0, eh=0.0,
+    probe = dict(atkp=0.0, spdp=0.0, spdf=0.0, cr=0.0, cd=0.0, inc=0.0, pen=0.0, pen_resist=0.0, defp=0.0, hpp=0.0, coop=0.0, eh=0.0,
                  er=0.0, der=0.0, critred=0.0, guard=0.0, heal_give=0.0, heal_recv=0.0, vampirism=0.0, inc_single=0.0, inc_aoe=0.0,
                  evade=0.0, acc=0.0, tough=0.0, tough_fixed=0.0, inc_break=0.0, revenge=0.0, preempt=0.0, preempt_reduce=0.0, inc_vs={}, inc_slot={}, red={})
     before = repr(probe)

@@ -1,4 +1,4 @@
-"""공개 구원자를 PC 표에서 생성하여 데이터북 사본에 우선 병합한다.
+"""등록 구원자를 PC 표에서 생성한다(미공개는 PENDING_CLIENT_IDS로 명시).
 
 원문 행을 복사하지 않고 기존 효과 줄/수치 스키마로 변환한다. 미해석 SE는
 즉시 실패한다. 가이드의 추천 세팅/이미지는 만들어 내지 않는다.
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from battlesim.fileio import atomic_json
-from battlesim.starsavior.savior_ids import CLIENT_KEYS
+from battlesim.starsavior.savior_ids import CLIENT_KEYS, PENDING_CLIENT_IDS
 from tools.tables import table
 from tools.runtime import static_path
 from tools.build_growth import STAT
@@ -38,14 +38,20 @@ class SaviorConverter(PotentialConverter):
         head = next(k for k in row if k != 'Id')
         body = dict(row[head])
         self.cond_buffs = []
-        titles = {'AfterAllyAction': '아군 행동 후', 'OnAllyTurnStart': '아군 턴 시작 시',
+        titles = {'AfterAllyAction': '아군 행동 후', 'AfterAllyAttack': '아군 공격 후', 'OnAllyTurnStart': '아군 턴 시작 시',
                   'AfterMyAttack': '내 공격 후', 'OnMyTurnStart': '내 턴 시작 시', 'OnEnemyTurnStart': '적 턴 시작 시'}
         if head not in titles:
             return super().cond_text(cid, phase_type)
         parts = []
+        if head == 'AfterAllyAttack':
+            parts.append('타격 기록 존재: 예')
         if 'IncludeSelf' in body:
-            if body.pop('IncludeSelf') is not False:
-                raise ValueError(f'{cid}: IncludeSelf=true 변환 필요')
+            if body.pop('IncludeSelf'):
+                parts.append('자신 포함: 예')
+        if 'IsSingleEnemyTargetType' in body:
+            if body.pop('IsSingleEnemyTargetType') is not True:
+                raise ValueError(f'{cid}: IsSingleEnemyTargetType=false 변환 필요')
+            parts.append('단일 적 대상 유형: 예')
         if 'SkillIndex' in body:
             parts.append('사용 스킬: ' + {'NSI_SKILL_1_ATTACK':'기본기','NSI_SKILL_2_SPECIAL':'특수기','NSI_SKILL_3_HYPER':'궁극기'}[body.pop('SkillIndex')])
         for k, label in [('SelfBuffStrId','자신이 보유'),('NotSelfBuffStrId','자신이 미보유')]:
@@ -79,10 +85,14 @@ class SaviorConverter(PotentialConverter):
             body = '〈추가 턴〉 (0턴)'
         elif buff.get('SkillCoolturnDown') and row.get('SkillCoolturnDownValue') == 0:
             body = '〈궁극기 쿨타임 초기화〉 (0턴)'
+        elif buff.get('SkillCoolturnUp') and row.get('SkillCoolturnUpValue') == 0 and buff.get('SkillCoolturnType') == 'NSI_SKILL_3_HYPER':
+            body = '궁극기 쿨타임 0턴 증가' + (' {강제 적용}' if buff.get('ForceApplyEffect') else '')
         elif row['m_BuffStrID'] == 'BI_NOVA_BURST_DAMAGE_UP':
             body = '〈피해량 증가율 스탯〉 (피해 증가 +%s%%) {해제 불가}' % fnum(self.stats_of(row)[0][2]/100)
         elif row['m_BuffStrID'] == 'BI_STAT_NST_SUPER_ARMOR_TRUE_DAMAGE':
             body = '능력치 보정 강인도 고정 피해 +%s {이번 스킬에만 적용}' % row['Stats'][0]['NKM_STAT_TYPE_VALUE']
+        elif row['m_BuffStrID'] == 'BI_STAT_NST_RATE_CRITICAL_DAMAGE':
+            body = '능력치 보정 치명타 피해 +%s%% {이번 스킬에만 적용}' % fnum(self.stats_of(row)[0][2]/100)
         elif row['m_BuffStrID'] == 'BI_HEAL' and row.get('HealTargetType') == 'NSETT_SELF' and row.get('HealStatType') == 'NST_ATK':
             body = '회복 = 자신 공격력×%s%%' % fnum(row['HealRate']/100)
         if body is not None:
@@ -100,8 +110,7 @@ def build(static, book):
     stat_keys = {**STAT,'NST_RATE_DEFINITE_EFFECT_EVADE':'der','NST_SUPER_ARMOR':'sa'}
     for uid,key in CLIENT_KEYS.items():
         unit = next(r for r in tb.units.values() if r['m_UnitID']==uid)
-        # CLIENT_KEYS는 공개 배너를 확인한 ID만 등록한다(27103103
-        # CLIENT_BANNER_TEMPLET: DATE_OBSERVE_PICK_UP_S_DRESS_DRAGON).
+        # 공개 배너 확인 전인 미공개 ID는 PENDING_CLIENT_IDS로 구분함.
         skills=[]
         for slot,sid in zip(('기본기','특수기','궁극기','고유 패시브'),unit['m_listSkill']):
             sk=tb.skill[sid]
@@ -158,9 +167,11 @@ def build(static, book):
         nb['desc']={label:clean_markup(tb.ko(nova.get(field+'NovaBurstDesc'))) for field,label in [('Attack','기본기'),('Special','특수기'),('Hyper','궁극기')]}
         nb['hl']='궁극기'
         u=dict(id=uid,n=tb.ko(unit['m_UnitNameString']),ti=tb.ko(unit['m_UnitTitleString']),g=unit['UnitGrade'],
-               r=ROLE[unit['m_NKM_UNIT_ROLE_TYPE']],a=ELEM[unit['NKM_UNIT_ADJUST_TYPE']],k=ATTACK_KIND[unit['UnitAttackTagType']],
+               r=ROLE[unit['m_NKM_UNIT_ROLE_TYPE']],a=ELEM[unit['NKM_UNIT_ADJUST_TYPE']],k={**ATTACK_KIND,'UAT_SPIRIT':'정신'}[unit['UnitAttackTagType']],
                v='기본',cc=unit['CharacterCategoryNum'],nm=False,st=[],sk=skills,nb=nb,bk=str(uid))
         u['client_display_name'] = u['n'] + ' · ' + u['ti']
+        if uid in PENDING_CLIENT_IDS:
+            u['client_pending'] = True
         book['units']=[r for r in book['units'] if r['id']!=uid]+[u]
         book['rel']['u'][str(uid)]={'t':'A'}
     # 12/03 신규 잠재력 두 행. 구원자 공개 목록과 별개이며 실제 습득 ID로만 적용한다.
@@ -182,15 +193,21 @@ def build(static, book):
         entry=dict(id=pot['PotenId'],n=tb.ko(pot['PotenName']),cat='고유',
                    d=clean_markup(tb.ko(pot['PotenDesc'])),role='전용',wcc=pot['CharacterCategoryNum'],lv=levels)
         book['dict']['pot']=[p for p in book['dict']['pot'] if p['id']!=pot['PotenId']]+[entry]
-    arcana=next(a for a in table(static,'ARCANA_TEMPLET') if a['ArcanaId']==7106401)
-    # 추천이 아니라 클라의 전용 아르카나 식별 정보. 여정 고유 보너스는 arcana_unique에서 생성한다.
-    # 27103103 ARCANA_EVENT_GROUP:847→JOURNEY_EVENT:17988/17995
-    # →JOURNEY_REWARD:6411/6413: 710640103의 보상 110640이 잠재력 11064임.
-    entry=dict(id=arcana['ArcanaId'],c=tb.ko(arcana['ArcanaTitle']),n=tb.ko(arcana['ArcanaName']),
-               g=arcana['ArcanaGrade'],cc=arcana['CharacterCategoryNum'],tag={'JST_POWER':'힘'}[arcana['ArcanaTag']],
-               cls={'ACT_SAVIOR':'구원자 전용'}[arcana['ArcanaClassTag']],
-               pt=[p for p in book['dict']['pot'] if p['id']==11064])
-    book['arcana']=[a for a in book['arcana'] if a['id']!=arcana['ArcanaId']]+[entry]
+    # 27438453 T/CLIENT_JOURNEY_EVENT_TEMPLET:17988-17995,18039-18046
+    # → CLIENT_JOURNEY_REWARD_TEMPLET:6411-6413,6425-6427. 여정 보상은 static 배포 표에서 제외됨.
+    events = table(static, 'ARCANA_EVENT_GROUP_TEMPLET')
+    arcanas = {a['ArcanaId']: a for a in table(static, 'ARCANA_TEMPLET')}
+    for aid, event, pid in ((7106401, 710640103, 11064), (7106501, 710650103, 11065)):
+        arcana = arcanas[aid]
+        if not any(e['ArcanaEventGroupId'] == arcana['ArcanaEventGroupId'] and
+                   e['JourneyEventGroupId'] == event for e in events):
+            raise ValueError(f'{aid}: 여정 보상 이벤트 {event} 연결 확인 필요')
+        pot = next(p for p in book['dict']['pot'] if p['id'] == pid)
+        entry = dict(id=aid, c=tb.ko(arcana['ArcanaTitle']), n=tb.ko(arcana['ArcanaName']),
+                     g=arcana['ArcanaGrade'], cc=arcana['CharacterCategoryNum'],
+                     tag={'JST_POWER':'힘', 'JST_HEALTH':'체력'}[arcana['ArcanaTag']],
+                     cls={'ACT_SAVIOR':'구원자 전용'}[arcana['ArcanaClassTag']], pt=[pot])
+        book['arcana'] = [a for a in book['arcana'] if a['id'] != aid] + [entry]
     return book
 
 
@@ -202,7 +219,8 @@ def merge_guide(book, reco, index):
         reco['saviors']=[r for r in reco['saviors'] if not (r.get('guideStatus') and
             (r.get('clientUnitId')==uid or r['key']==prior_key))]
         if not any(r['key']==key for r in reco['saviors']):
-            reco['saviors'].append(dict(key=key,name=u['n'],subtitle=u['ti'],grade=u['g'],element='sun',className=u['r'],
+            element = {'태양':'sun','달':'moon','별':'star','질서':'order','혼돈':'chaos'}[u['a']]
+            reco['saviors'].append(dict(key=key,name=u['n'],subtitle=u['ti'],grade=u['g'],element=element,className=u['r'],
                                        affiliation='',slots=[],alternatives=[],potential='',statPriority=[],equipment={},guideStatus='DB 미반영',clientUnitId=uid))
         if str(uid) not in index or index[str(uid)].get('guideStatus'):
             images={k:v for k,v in index.get(str(uid),{}).get('profile',{}).items() if k in ('portrait','illustration')}

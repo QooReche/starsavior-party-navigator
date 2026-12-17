@@ -109,14 +109,15 @@ class DefensiveSkillsTest(unittest.TestCase):
 
     def test_oath_highest_attack_and_only_single_oath_hit_shares(self):
         # 27103103 NKM:15847→15869→15882: 선정 뒤 DAMAGE_START/맹세 적용.
-        # SE10554012(NSEAT_DAMAGE_START, 4000)은 새 수호자를 소급 선정하지 않음.
-        cases = [(mode, target, aoe, mode == 'legacy' and target == 'damage' and not aoe)
-                 for mode in ('client', 'legacy')
+        # 27438453 NKM:15844,15868,8085는 DAMAGE_START 후에 수호자를 재선정함.
+        cases = [(mode, target, aoe, mode != 'client' and target == 'damage' and not aoe)
+                 for mode in ('client', 'legacy', '1217')
                  for target, aoe in [('damage', False), ('tank', False), ('damage', True)]]
         for mode, target, aoe, shared in cases:
             with self.subTest(mode=mode, target=target, aoe=aoe):
                 b, carmen, tank, damage, enemy = self.setup_carmen()
-                b.mc['guard_1203'] = mode
+                if mode != '1217':
+                    b.mc.update(guard_1217='legacy', guard_1203=mode)
                 self.assertTrue(damage.has('사랑의 서약(해제불가)'))
                 self.assertFalse(tank.has('사랑의 서약(해제불가)'))
                 sk = enemy.d.skills['기본기']
@@ -137,10 +138,11 @@ class DefensiveSkillsTest(unittest.TestCase):
 
     def test_selected_guard_reads_damage_start_modifier(self):
         # NKM:18392: 선정은 고정해도 분담률은 피해 계산 때 다시 읽음.
-        for mode in ('client', 'legacy'):
+        for mode in ('client', 'legacy', '1217'):
             with self.subTest(mode=mode):
                 b, carmen, _, damage, enemy = self.setup_carmen()
-                b.mc['guard_1203'] = mode
+                if mode != '1217':
+                    b.mc.update(guard_1217='legacy', guard_1203=mode)
                 give(carmen, '기존 수호', {'피해 분담(수호)': 10})
                 with patch.object(b, 'apply_damage', wraps=b.apply_damage) as hit:
                     b.cast(enemy, enemy.d.skills['기본기'], target=damage)

@@ -1800,5 +1800,18 @@
       "portrait": "./data/savior-detail-assets/1064-portrait.webp"
     },
     "guideStatus": "DB 미반영"
+  },
+  "1065": {
+    "key": "carnelia-moon-striker",
+    "id": 1065,
+    "slug": "carnelia-moon-striker",
+    "profile": {
+      "name": "카넬리아",
+      "subtitle": "나이트폴 이브",
+      "grade": "SSR",
+      "element": "달",
+      "className": "스트라이커"
+    },
+    "guideStatus": "DB 미반영"
   }
 }
