@@ -17,6 +17,7 @@ from battlesim import datafile
 merge_extra(d, datafile.load('foe_cosmo_extra', os.path.abspath(ROOT), None))
 merge_extra(d, datafile.load('foe_equip', os.path.abspath(ROOT), None))
 os.makedirs(os.path.join(HERE, 'raw'), exist_ok=True)
+merge_extra(d, datafile.load('foe_extension', os.path.abspath(ROOT), None))
 atomic_json(os.path.join(HERE, 'raw', 'foe_raw.json'), d)  # build_gimmicks.py 의 입력
 
 EL = {'태양': 'sun', '달': 'moon', '별': 'star', '질서': 'order', '혼돈': 'chaos'}

@@ -82,11 +82,14 @@ class ClientMembers:
         tb.load_effects(self.static)
         conv = SeConverter(tb)
         conv.native = getattr(self, 'native', False)
-        sb = SkillBuilder(tb, conv, db_shapes(self.raw))
+        sb = SkillBuilder(tb, conv, {} if conv.native else db_shapes(self.raw))
         skills = []
         for sid in u['m_listSkill']:
             sk = tb.skill[sid]
-            ef, gl, _, lv = sb.ef_for(sid)
+            if conv.native:
+                lv = sb.level_row(sk)[0]
+            else:
+                ef, gl, _, lv = sb.ef_for(sid)
             native_se = []
             if conv.native:
                 # Preserve every SE in table order, including repeated identical

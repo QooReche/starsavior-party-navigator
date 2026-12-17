@@ -1,0 +1,317 @@
+"""PC 27438453. Exercise actual stage definitions, event order and trigger boundaries."""
+import json
+from pathlib import Path
+import random
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from battlesim import api
+from battlesim.mc import Battle, Ctx, Eff, support_report
+from battlesim.rules import MC_OPTS
+from battlesim.starsavior import cosmo_raid as C
+from battlesim.starsavior.data import get_db
+from battlesim.starsavior.foe import stage_waves, sudden_death, extra_boss_kill
+
+FAST = ['lacy', 'bell', 'ceres-sun-supporter', 'harley']
+PARTY = ['wedding-carmen', 'bunny-charlotte', 'amora', 'tyria']
+STAGES = ['op/레이븐 월 시가지/SECTOR 46-36', 'op/모나스티르 산책로/SECTOR 47-6',
+          'op/별부스러기 요새 지하/SECTOR 48-36', 'op/난파선의 해안가/SECTOR 49-9',
+          'op/레이븐 월 산악지대/SECTOR 50-9']
+
+
+def battle(key, level=0, **opts):
+    if isinstance(key, int):
+        key = STAGES[key - 12]
+    waves = stage_waves(*key.split('/'))[1] if '/' in key else C.build_waves(key, 1, level)[0]
+    defs, _ = api._norm_party({'units': PARTY}, get_db(), 'fixed', 'standard')
+    b = Battle(defs, waves, random.Random(7), mc=dict(MC_OPTS, cosmo_raid_boss='on', **opts),
+               leader=0, turn_limit=50, battle_mode='boss_kill')
+    b.spawn_wave()
+    return b, next(x for x in b.foes if x.d.boss)
+
+
+def context(owner, actor, target, slot='기본기'):
+    ctx = Ctx(owner, actor, actor.d.skills[slot])
+    ctx.target, ctx.targets = target, [target]
+    return ctx
+
+
+def give(x, name, harmful=False):
+    e = Eff(name, {}, 1, 2, x, harmful)
+    e.stacks = 1
+    x.eff[name] = e
+
+
+class Content1217(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        C.use_data(ROOT/'data/cosmo_seasons/1025.json')
+
+    @classmethod
+    def tearDownClass(cls):
+        C.use_data(None)
+
+    def test_ranges(self):
+        d = json.loads((ROOT/'data/foe_extension.json').read_text(encoding='utf8'))
+        self.assertEqual(len(d['aux']['spawn']), 380)
+        self.assertEqual(sum(len(s.get('se', [])) for s in d['s']), 34)
+        self.assertEqual(len(d['g'][0]['tabs']), 5)
+        self.assertEqual(len(d['g'][1]['tabs']), 4)
+        for group in d['g']:
+            for tab in group['tabs']:
+                sector = tab.get('sec')
+                n = 650 if tab['t'] == '성간 회랑' else 550
+                expected = ([f'SECTOR {sector}-{i}' for i in range(1,37)] if sector
+                            else [f'FLOOR {i}' for i in range(n-49, n+1)])
+                self.assertEqual([s['n'] for s in tab['s']], expected)
+                for st in tab['s']:
+                    path = group['k'], tab['t'], st['n']
+                    key = '|'.join(path)
+                    actual, waves = stage_waves(*path)
+                    self.assertEqual(actual['bp'], st['bp'])
+                    self.assertEqual([[x.game_slot for x in w] for w in waves], d['aux']['slots'][key])
+                    self.assertEqual(sudden_death()['stages'][key], d['aux']['sudden'][key])
+                    self.assertEqual(key in extra_boss_kill(), key in d['boss_kill'])
+                    self.assertFalse(support_report(sum(waves, [])))
+
+    def test_standard(self):
+        original = Battle.exec_line
+        hits = set()
+        def track(b, owner, ln, ctx):
+            if ln.eff.get('boss_passive'):
+                hits.add(ln.eff['boss_passive'])
+            return original(b, owner, ln, ctx)
+        with patch.object(Battle, 'exec_line', track):
+            for n, key in enumerate(STAGES, 12):
+                hits.clear()
+                r = api.simulate(FAST, {'stage':key}, dict(seed=7, n_runs=2, build='standard'))
+                self.assertGreater(r['outcome']['progress'], 0, key)
+                self.assertFalse(r['unsupported']['runtime'])
+                self.assertIn(f'NKM_UNIT_MON_BOSS_PASSIVE{n}', hits)
+        for key in ['clo/성간 회랑/FLOOR 605','clo/성간 회랑/FLOOR 645']:
+            r = api.simulate(PARTY, {'stage':key}, dict(seed=7, n_runs=1, build='standard'))
+            self.assertGreater(r['outcome']['progress'], 0)
+        for key in ('demoraigis_alpha','olbers','tyria'):
+            for lv in (0,18):
+                r = api.simulate(PARTY, {'cosmo_raid':dict(boss=key, level=lv)}, dict(seed=7,n_runs=2,build='standard'))
+                self.assertGreater(r['outcome']['progress'], 0)
+                self.assertFalse(r['unsupported']['runtime'])
+                self.assertFalse(r['unsupported']['static'])
+                self.assertEqual(len(r['cosmo_raid']['score_runs']),2)
+
+    def test_fixed(self):
+        for stage, skill in [('op/네뷸라 스테이션/SECTOR 8-26', '공허 광선'),
+                             ('op/모나스티르 시장/SECTOR 18-36', '데스 레이')]:
+            b, _ = battle(stage)
+            u = next(x for x in b.foes if '특수기' in x.d.skills and x.d.skills['특수기'].name == skill)
+            ctx = context(u, u, b.allies[0], '특수기')
+            b.run_own(u, ctx, 'own_post')
+            name = '징벌 집행(해제불가)'
+            self.assertTrue(u.eff[name].fixed)
+            give(u, '공격력 증가')
+            b.run_special(u, None, ctx, '자신에게 〈강화 해제〉 (강화효과 해제)')
+            self.assertFalse(u.has('공격력 증가'))
+            self.assertTrue(u.has(name))
+
+    def test_12(self):
+        b, u = battle(12)
+        self.assertTrue(u.native_flag('force_crit'))
+        self.assertAlmostEqual(u.mods()['red']['all'], .15)
+        u.eff.pop('공허 갑각(해제불가)')
+        for _ in range(5):
+            b.run_own(u, context(u,u,b.allies[0]), 'own_post')
+        self.assertEqual(u.stack('짓누르는 공허'), 0)
+        self.assertTrue(u.has('공허 갑각(해제불가)'))
+        self.assertEqual(u.stack('피해량 증가'), 5)
+        with patch.object(b, '_defer_extra', return_value=True) as queue:
+            for slot in ('특수기','궁극기'):
+                b.run_own(u, context(u,u,b.allies[0],slot), 'own_post')
+            self.assertEqual(queue.call_count,2)
+        _, old = battle(12, boss_passive_1217=False)
+        self.assertFalse(old.native_flag('force_crit'))
+
+    def test_13(self):
+        b,u = battle(13)
+        self.assertEqual(b._gauge_delta(u,-1001),-250)
+        u.gauge = 0
+        for _ in range(7):
+            b.fire(u,'enemy_ts',Ctx(u,b.allies[0],None))
+        self.assertEqual(u.stack('스며드는 공허'),0)
+        self.assertEqual(u.gauge,5000)
+        self.assertTrue(u.has('공허 역습'))
+        with patch.object(b,'_defer_extra',return_value=True) as queue:
+            for _ in range(2):
+                b.fire(u,'prehit_self',context(u,b.allies[0],u))
+            self.assertEqual(queue.call_count,1)
+        b.cast(u,u.d.skills['기본기'],target=b.allies[0])
+        self.assertFalse(u.has('공허 역습'))
+
+    def test_14(self):
+        b,u = battle(14)
+        self.assertAlmostEqual(b.allies[0].mods()['defp'],-.15)
+        u.gauge = 0
+        for _ in range(3):
+            b.fire(u,'foe_pre_na',context(u,b.allies[0],u))
+        self.assertEqual(u.gauge,3000)
+        self.assertFalse(u.has('탐식하는 공허'))
+        ctx = context(u,u,b.allies[0])
+        ctx.targets = b.allies[:]
+        give(b.allies[-1],'보호막')
+        b.run_own(u,ctx,'own_pre')
+        b.run_own(u,ctx,'own_post')
+        self.assertEqual(u.stack('공허 포식(해제불가)'),1)
+        b._expire_checks(skill=True)
+        self.assertFalse(u.has('탐식하는 공허(보호막 확인)'))
+        self.assertAlmostEqual(u.mods()['inc'],.20)
+
+    def test_15(self):
+        b,u = battle(15)
+        x = b.allies[0]
+        self.assertEqual(b._gauge_delta(x,1001),500)
+        self.assertEqual(x.mods()['inc_slot']['특수기'],-.5)
+        for _ in range(9):
+            b.fire(u,'foe_post_any',context(u,x,u))
+        self.assertFalse(u.has('공허의 반향'))
+        self.assertEqual(u.mods()['tough'],1)
+        self.assertAlmostEqual(u.mods()['spdp'],.30)
+
+    def test_16(self):
+        b,u = battle(16)
+        x = b.allies[-1]
+        u.last_damager = x
+        ctx = context(u,x,u,'특수기')
+        with patch.object(b,'roll_hit',return_value=True):
+            b.fire(u,'hit_self',ctx)
+            self.assertTrue(u.has('공격력 증가'))
+            self.assertAlmostEqual(u.mods()['pen_resist'],.2)
+            self.assertTrue(x.native_flag('silence_special'))
+            self.assertEqual(x.eff['공허 봉인(해제불가)'].dur,3)
+            x.cd.update({'궁극기':2, '특수기':0})
+            self.assertEqual(b.choose_skill(x)[0].slot,'기본기')
+            x.eff.pop('공허 봉인(해제불가)')
+            give(x,'침묵 면역')
+            b.fire(u,'hit_self',ctx)
+            self.assertFalse(x.native_flag('silence_special'))
+
+    def test_alpha_ex(self):
+        b, u = battle('demoraigis_alpha', 18)
+        x = b.allies[0]
+        u.last_damager = x
+        u.gauge = 0
+        b.fire(u, 'prehit_self', context(u, x, u))
+        self.assertEqual(u.gauge, 1000)
+        give(u, '공격력 감소', True)
+        give(u, '방어력 감소', True)
+        b.fire(u, 'prehit_self', context(u, x, u))
+        self.assertEqual(u.gauge, 1000)
+        b.run_own(u, context(u, u, x), 'own_post')
+        self.assertFalse(u.has('공격력 감소') or u.has('방어력 감소'))
+        before = [a.hp for a in b.allies]
+        b.fire(u, 'hit_self', context(u, x, u))
+        self.assertEqual(b.rule_hits['chain_timing_queued'], 0)
+        b.fire(u, 'hit_self', context(u, x, u))
+        self.assertEqual(b.rule_hits['chain_timing_queued'], 4)
+        b.flush_add_damage()
+        self.assertTrue(all(a.hp < hp for a, hp in zip(b.allies, before)))
+
+    def test_olbers_ex(self):
+        b, u = battle('olbers', 18)
+        x = b.allies[0]
+        for _ in range(6):
+            b.fire(u, 'hit_self', context(u, x, u))
+        self.assertFalse(u.has('면역(해제불가)'))
+        b.fire(u, 'hit_self', context(u, x, u))
+        self.assertTrue(u.has('면역(해제불가)'))
+        self.assertFalse(u.has('폭주 : 평정'))
+        self.assertAlmostEqual(u.mods()['spdp'], .6)
+        give(u, '영웅의 혼(해제불가)')
+        for count, speed in enumerate((.5, .4, .3), 1):
+            u.eff['영웅의 혼(해제불가)'].stacks = count
+            b.fire(u, 'foe_post_any', context(u, x, u))
+            self.assertAlmostEqual(u.mods()['spdp'], speed)
+
+    def test_set36(self):
+        b,u = battle('demoraigis_alpha',18)
+        target = b.allies[0]
+        seq = []
+        original = b.exec_line
+        def record(owner,ln,ctx):
+            seq.append(ln.raw)
+            original(owner,ln,ctx)
+        for _ in range(3):
+            b.run_own(u,context(u,u,target),'own_post')
+        with patch.object(b,'exec_line',record):
+            b.run_own(u,context(u,u,target,'특수기'),'own_post')
+        self.assertEqual(u.stack('끝없는 장막'),4)
+        self.assertFalse(any('버프 해제' in s for s in seq))
+        b.run_own(u,context(u,u,target,'궁극기'),'own_post')
+        self.assertEqual(u.stack('끝없는 장막'),5)
+
+    def test_olbers(self):
+        b,u = battle('olbers',18)
+        x = b.allies[0]
+        b.fire(u,'own_te',Ctx(u,u,None))
+        chosen, = [v for v in b.foes if v.has('초즌')]
+        self.assertIsNot(chosen,u)
+        self.assertEqual(chosen.mods()['inc'],3)
+        self.assertEqual(chosen.mods()['pen'],.5)
+        for v in b.foes:
+            if v is u:
+                continue
+            ctx = context(v,x,v)
+            ctx.break_targets.add(v)
+            b.fire(v,'hit_self',ctx)
+            self.assertTrue(v.has('약화'))
+        self.assertEqual(u.stack('영웅의 혼(해제불가)'),4)
+        u.last_damager = x
+        b.fire(u,'prehit_self',context(u,x,u))
+        self.assertFalse(u.has('영웅의 혼(해제불가)'))
+        self.assertAlmostEqual(u.mods()['red']['all'],-1)
+        self.assertEqual(u.eff['혼의 균열(해제불가)'].clock,'any_turn')
+        x.gauge = 0
+        b.fire(u,'prehit_self',context(u,x,u))
+        self.assertGreaterEqual(x.gauge,10000)
+        self.assertEqual(chosen.mods()['atkp'], -10)
+        expected = (b.atk_stat(chosen) + chosen.maxhp * 10) * 1.85 * .70
+        with patch.object(b, 'final_dmg', wraps=b.final_dmg) as damage:
+            b.run_own(u, context(u,u,x), 'own_post')
+        self.assertTrue(chosen.dead)
+        hit, = [call.args for call in damage.call_args_list if call.args[:2] == (chosen, chosen)]
+        self.assertAlmostEqual(hit[2], expected)
+        self.assertFalse(hit[4])
+        b.run_own(u, context(u,u,x), 'own_post')
+        self.assertEqual(b.rule_hits['summon'],1)
+        self.assertEqual(b.foes[-1].slot,chosen.slot)
+        self.assertEqual(b.foes[-1].element,chosen.element)
+        self.assertTrue(u.has('폭주 : 격분'))
+
+    def test_tyria(self):
+        b,u = battle('tyria',18)
+        x = b.allies[0]
+        for i in range(3):
+            b.run_own(u,context(u,u,x),'own_post')
+            dolls = [v for v in b.foes if v.summoned and not v.dead]
+            self.assertTrue(dolls)
+            v = dolls[0]
+            self.assertFalse(support_report([v.d]))
+            v.gauge = 0
+            b.fire(v,'enemy_ts',Ctx(v,x,None))
+            self.assertEqual(v.gauge,2500)
+            b.fire(v,'hit_self',context(v,x,v))
+            self.assertEqual(v.gauge,0)
+            b.kill(v,x)
+            self.assertEqual(u.stack('어긋난 시계바늘(해제불가)'),i+1)
+        b.fire(u,'enemy_ts',Ctx(u,x,None))
+        self.assertTrue(u.has('트리거 버프'))
+        b.fire(u,'hit_self',context(u,x,u))
+        self.assertFalse(u.has('트리거 버프'))
+        self.assertFalse(u.has('어긋난 시계바늘(해제불가)'))
+        self.assertTrue(u.has('타임 패러독스'))
+        self.assertEqual(u.mods()['red']['all'],-1)
+
+
+if __name__ == '__main__':
+    unittest.main()

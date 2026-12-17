@@ -34,14 +34,17 @@ GRADE = {'NUG_BOSS': '보스', 'NUG_NORMAL': '일반'}
 SLOT = {'ATTACK': '기본기', 'SPECIAL': '특수기', 'HYPER': '궁극기'}
 TARGET_TG = {'NSTT_ENEMY_ONE': '적 단일', 'NSTT_ENEMY_ALL': '적 전체', 'NSTT_MYSELF': '자신', 'NSTT_INVALID': '-'}
 SKILL_TY = {'NST_ACTIVE': '액티브', 'NST_PASSIVE': '패시브', 'NST_REACT': '트리거'}
-PHASE = {'NSEAT_SKILL_START': '스킬 사용 시작 시', 'NSEAT_SKILL_END': '스킬 사용 후', 'NSEAT_DAMAGE_END': '피해 처리 후',
+PHASE = {'NSEAT_TURN_END': '턴 종료 시', 'NSEAT_SKILL_START': '스킬 사용 시작 시', 'NSEAT_SKILL_END': '스킬 사용 후', 'NSEAT_DAMAGE_END': '피해 처리 후',
          'NSEAT_BATTLE_START': '전투 시작 시', 'NSEAT_WAVE_START': '웨이브 시작 시', 'NSEAT_AFTER_SPAWN': '등장 후',
          'NSEAT_DAMAGE_START': '피해 처리 직전', 'NSEAT_DIE': '사망 시', 'NSEAT_TURN_START': '턴 시작 시'}
 TARGET_HEAD = {'NSETT_SELF': '자신', 'NSETT_TARGET': '스킬 대상', 'NSETT_ENEMY_ALL': '적 전체', 'NSETT_MYTEAM_ALL': '아군 전체',
                'NSETT_MYTEAM_ALL_NOT_SELF': '자신 제외 아군 전체'}
 ALL_TARGETS = {'NSETT_ENEMY_ALL', 'NSETT_MYTEAM_ALL', 'NSETT_MYTEAM_ALL_NOT_SELF'}
 # NST -> 데이터북 속성 이름(상태 효과 설명 괄호 안). 표에 없는 NST 는 변환 거절.
-STAT_LABEL = {'NST_NV_RATE_ATK': '공격력%', 'NST_NV_RATE_DEF': '방어력%', 'NST_NV_RATE_HP': '생명력%', 'NST_NV_RATE_TURN_SPEED': '속도%',
+STAT_LABEL = {'NST_RATE_SPEED_GAUGE_REDUCE': '행동 게이지 감소율', 'NST_RATE_SPEED_GAUGE_UP': '행동 게이지 증가율',
+              'NST_RATE_DAMAGE_UP_SKILL_SPECIAL': '특수기 피해 증가', 'NST_SUPER_ARMOR_DAMAGE': '강인도 피해',
+              'NST_RATE_PENETRATE_DEF_RESIST': '방어 관통 저항', 'NST_RATE_PENETRATE_DEF': '방어 관통',
+              'NST_NV_RATE_ATK': '공격력%', 'NST_NV_RATE_DEF': '방어력%', 'NST_NV_RATE_HP': '생명력%', 'NST_NV_RATE_TURN_SPEED': '속도%',
               'NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ALL': '전체 대상 피해 감소', 'NST_RATE_DAMAGE_SHARE': '피해 분담(수호)',
               'NST_RATE_EFFECT_EVADE': '효과 저항', 'NST_RATE_EFFECT_HIT': '효과 적중', 'NST_RATE_DAMAGE_REDUCE': '피해 감소',
               'NST_RATE_HIT': '명중률', 'NST_RATE_CRITICAL': '치명타 확률', 'NST_RATE_DAMAGE_UP': '피해 증가',
@@ -171,7 +174,8 @@ class SeConverter:
         if len(keys) != 1:
             raise Unconvertible('조건 %s 형식(키 %s)' % (cid, keys))
         head, body = keys[0], dict(row[keys[0]])
-        heads = {'OnMyAttack': '내 공격 시', 'AfterMyAttack': '내 공격 후', 'MyEffectiveHit': '내가 피격될 때',
+        heads = {'AfterEnemyAction': '적 행동 후', 'OnAllyTurnStart': '아군 턴 시작 시',
+                 'AllyEffectiveDie': '아군 사망 시', 'OnMyAttack': '내 공격 시', 'AfterMyAttack': '내 공격 후', 'MyEffectiveHit': '내가 피격될 때',
                  'AfterAllyAction': '아군 행동 후', 'AllyEffectiveHit': '아군이 피격될 때',
                  'AllyEffectiveDamageStart': '아군이 피해 받기 직전',
                  'MyEffectiveDamageStart': '내가 피해를 받기 직전', 'MyEffectiveDie': '내가 사망할 때',
@@ -217,6 +221,20 @@ class SeConverter:
                 parts.append('중첩수: %d' % body.pop('SelfBuffLevelCount'))
             if 'SelfBuffLevelCountOver' in body:
                 parts.append('중첩수 이상: %d' % body.pop('SelfBuffLevelCountOver'))
+        if body.pop('NotSelfNegativeBuff', False):
+            parts.append('자신에게 약화효과 없음: 예')
+        for key, label in [('NotSelfBuffStrId', '자신이 미보유'), ('TargetBuffStrId', '대상이 보유')]:
+            if key in body:
+                ids = body.pop(key)
+                # 31075 includes BI_REACTIVE_BARRIER, absent from this build's buff table.
+                missing = set(ids).difference(tb.buff)
+                if missing and (str(cid) != '31075' or missing != {'BI_REACTIVE_BARRIER'}):
+                    raise Unconvertible('조건 버프 누락: %s %s' % (cid, sorted(missing)))
+                ids = [bid for bid in ids if bid in tb.buff]
+                if not ids:
+                    raise Unconvertible('조건 버프 없음: %s' % cid)
+                self.cond_buffs.extend(ids)
+                parts.append(label + ': ' + ', '.join(dict.fromkeys(tb.buff_name(b) for b in ids)))
         if 'CasterBuffStrId' in body:
             ids = body.pop('CasterBuffStrId')
             parts.append('시전자가 보유: ' + ', '.join(tb.buff_name(b) for b in ids))
@@ -269,12 +287,14 @@ class SeConverter:
             if cond is None:
                 raise Unconvertible('자동 대상 %s 의 조건 행 없음(AutoTargetId=%s)' % (tt, row.get('AutoTargetId')))
             c = dict(cond)
-            if getattr(self, 'native', False) and tt in ('NSETT_AUTO_ENEMY', 'NSETT_AUTO_ENEMY_ONE') and c in ({}, {'FollowSkillTargetType': True}):
+            if getattr(self, 'native', False) and tt in ('NSETT_AUTO_ENEMY', 'NSETT_AUTO_ENEMY_ONE') and c in ({}, {'FollowSkillTargetType': True}, {'IsHighSpeedGauge': True}):
                 return '적' + (' 1명' if tt.endswith('_ONE') else ' 전체') + '(자동 지정)'
             if tt in ('NSETT_AUTO_ALLY', 'NSETT_AUTO_ALLY_ONE') and (
                     c in ({'IsBoss': True}, {'IsNotSuperArmorBreak': True}) or
                     set(c) == {'IsSpecificBuff'}):
                 return '아군' + (' 1명' if tt.endswith('_ONE') else ' 전체') + '(자동 지정)'
+            if getattr(self, 'native', False) and tt in ('NSETT_AUTO_ALLY_ONE', 'NSETT_AUTO_ENEMY_ONE'):
+                return ('아군' if 'ALLY' in tt else '적') + ' 1명(자동 지정)'
             if c == {'IsLastDamageTarget': True}:
                 return '적 1명(자동 지정)'
             if set(c) == {'IsSpecificBuff'} and len(c['IsSpecificBuff']) == 1:
@@ -340,6 +360,9 @@ class SeConverter:
             lab = self.stat_labels.get(nst)
             if lab is None:
                 raise Unconvertible('속성 %s 의 데이터북 이름을 모름' % nst)
+            # RATE_DAMAGE_REDUCE의 고정 가산값도 만분율임.
+            if nst == 'NST_RATE_DAMAGE_REDUCE' and kind == 'VALUE' and getattr(self, 'native', False):
+                kind = 'RATE'
             parts.append('%s %s%%' % (lab, sgn(v / 100.0)) if kind == 'RATE' else '%s %s' % (lab, sgn(v)))
         return ', '.join(parts)
 
@@ -485,6 +508,9 @@ class SeConverter:
             if 'SuperArmorUpValue' not in row:
                 raise Unconvertible('강인도 회복 형식')
             return dict(line='%s %s 강인도 %d 회복' % (head, who, row['SuperArmorUpValue']), gl=None, collapse='none', kind='armor', se=se_id)
+        if buff.get('SpeedGaugeChangeDown') and row.get('SpeedGaugeRate') == 0:
+            return dict(line='%s %s 행동 게이지가 0%%보다 높으면 0%%로 낮춤' % (head, who),
+                        gl=None, collapse='none', kind='gauge', se=se_id)
         if buff.get('SpeedGaugeUp') or buff.get('SpeedGaugeDown'):
             if 'SpeedGaugeRate' not in row:
                 raise Unconvertible('행동 게이지 값(SpeedGaugeRate) 없음')

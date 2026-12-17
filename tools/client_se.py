@@ -19,9 +19,16 @@ def convert_skill(tb, conv, lv):
                               speed_zero=any(s.get('StatTypeFix') == 'NST_TURN_SPEED' and s.get('StatTypeFixValue') == 0 for s in buff.get('FixStats', [])),
                               armor_ban=bool(buff.get('SuperArmorDamageBan'))))
         meta['buff']['unlimited'] = bool(buff.get('IsLevel') and not buff.get('BuffLevelMax'))
+        if row.get('AfterActiveSkillSe'):
+            meta['after_active'] = True
         if row.get('AutoTargetId'):
             meta['auto'] = dict(one=row['m_BuffTargetType'].endswith('_ONE'), ally='ALLY' in row['m_BuffTargetType'],
                                 f=filters(tb.auto_target[row['AutoTargetId']], names))
+        for flag, field in [('m_bForceCritical', 'force_crit'), ('SilenceSpecial', 'silence_special')]:
+            if buff.get(flag):
+                meta['buff'][field] = True
+        if buff.get('DispelCondition') == 'DC_ATTACK':
+            meta['buff']['dispel_attack'] = True
         if buff.get('AddDamage'):
             meta['chain'] = dict(buff=buff['m_BuffID'], retarget=False)
             meta['damage_type'] = 'ADT_STAT_TRUE' if row.get('AddTrueDamageByStat') else 'ADT_NORMAL'
@@ -29,7 +36,11 @@ def convert_skill(tb, conv, lv):
             meta['cool_reset'] = True
         if buff.get('EnforceSkill'):
             from tools.build_foe_auto import self_enforce_spec
-            meta['enforce_self'] = self_enforce_spec(row, tb.auto_target, names, 1001)
+            spec = self_enforce_spec(row, tb.auto_target, names, 1001)
+            if meta['target'] == 'NSETT_SELF':
+                meta['enforce_self'] = spec
+            else:
+                meta['auto']['enforce'] = dict(slot=spec['slot'], enemy_f=spec['f'])
         lines.append(it['line'])
         if it['gl']:
             glossary.append(it['gl'])

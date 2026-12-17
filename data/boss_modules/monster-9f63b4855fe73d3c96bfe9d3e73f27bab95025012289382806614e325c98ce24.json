@@ -1,0 +1,686 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     15
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "티리아",
+    "r": "스트라이커",
+    "el": "태양",
+    "g": "보스",
+    "k": "참격",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "종언의 서곡",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 1,
+    "d1": "대검을 들고 적에게 돌진하여 공격합니다. 100% 확률로 적의 행동 게이지를 30% 감소시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 스킬 대상에게 행동 게이지 30%p 감소 {효과 적중 판정}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_ATTACK_01",
+      "ef": "[스킬 사용 후] 스킬 대상에게 행동 게이지 30%p 감소 {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "행동 게이지 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×80%"
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "참극의 레퀴엠",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 3,
+    "ab": 2,
+    "d1": "가시나무로 속박하고 대검을 우아하게 휘둘러 공격합니다. 자신을 제외한 아군 전체의 행동 게이지를 25% 증가시킵니다. 행동 게이지가 가장 높은 적에게 3턴 간 100% 확률로 [타임 패러독스]를 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 자신 제외 아군 전체에게 행동 게이지 25%p 증가",
+     "[스킬 사용 후] 적 전체(자동 지정)에게 〈타임 패러독스〉 (3턴 / 속도% -300%, 피해 감소 -100%)"
+    ],
+    "gl": [
+     {
+      "n": "타임 패러독스",
+      "k": "약화",
+      "d": "속도가 0으로 고정되고 받는 피해량이 100% 증가합니다. 누군가 턴 종료 시 턴 수가 차감됩니다.",
+      "x": "속도% -300%, 피해 감소 -100% / 3턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_SPECIAL_01",
+      "ef": "[스킬 사용 후] 자신 제외 아군 전체에게 행동 게이지 25%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_MYTEAM_ALL_NOT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_SPECIAL_02",
+      "ef": "[스킬 사용 후] 적 전체(자동 지정)에게 〈타임 패러독스〉 (3턴 / 속도% -300%, 피해 감소 -100%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_AUTO_ENEMY",
+       "buff": {
+        "name": "타임 패러독스",
+        "category": "debuff",
+        "clock": "any_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": false,
+        "ally": false,
+        "f": [
+         "high_gauge"
+        ]
+       }
+      }
+     }
+    ],
+    "dm": "공격력×95%"
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "비탄의 크레센도",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 4,
+    "ab": 2,
+    "d1": "대검으로 공간을 베어 모든 적에게 피해를 입힙니다. 자신에게 2턴 간 [속도 증가]를 발생시키고 행동 게이지를 30% 증가시킵니다. 자신이 보유한 약화 효과를 모두 해제합니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈속도 증가〉 (2턴 / 속도% +20%)",
+     "[스킬 사용 후] 자신에게 행동 게이지 30%p 증가",
+     "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)"
+    ],
+    "gl": [
+     {
+      "n": "속도 증가",
+      "k": "강화",
+      "d": "속도가 20% 증가합니다.",
+      "x": "속도% +20% / 2턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_HYPER_01",
+      "ef": "[스킬 사용 후] 자신에게 〈속도 증가〉 (2턴 / 속도% +20%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "속도 증가",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_HYPER_02",
+      "ef": "[스킬 사용 후] 자신에게 행동 게이지 30%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_HYPER_03",
+      "ef": "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "디버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×320%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_03_PASSIVE1",
+    "sl": "패시브",
+    "n": "티리아의 장난감",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 자신에게 [수호(해제불가)]를 발생시킵니다. 스킬 사용 후 시계태엽 인형을 소환합니다. 시계태엽 인형은 최대 2마리 까지 소환됩니다.",
+    "ef": [
+     "[웨이브 시작 시] 자신에게 〈수호(해제불가)〉 (지속 무한 / 피해 분담(수호) +30%) {해제 불가}",
+     "[스킬 사용 후] 자신에게 소환: 시계태엽 인형 ×2"
+    ],
+    "gl": [
+     {
+      "n": "수호(해제불가)",
+      "k": "강화",
+      "d": "아군이 받는 피해의 30%를 자신이 대신 받습니다. 피해량 분배 효과는 가장 높은 효과만 적용됩니다.",
+      "x": "피해 분담(수호) +30% / 지속 무한 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+      "ef": "[웨이브 시작 시] 자신에게 〈수호(해제불가)〉 (지속 무한 / 피해 분담(수호) +30%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "수호(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_03_PASSIVE1_02",
+      "ef": "[스킬 사용 후] 자신에게 소환: 시계태엽 인형 ×2",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": null,
+       "buff": {
+        "name": "소환",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "시계 마법",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "아군 사망 시 자신에게 [어긋난 시계바늘(해제불가)]을 발생시킵니다. 최대 3회 중첩됩니다. 피격 시 [어긋난 시계바늘(해제불가)]이 최대 중첩이면 [어긋난 시계바늘(해제불가)]을 모두 해제하고 자신에게 4턴 간 [타임 패러독스]를 발생시킵니다. 전체 공격에 피격 시 자신이 [타임 패러독스] 상태이면 자신에게 [어긋난 시계바늘(해제불가)]을 발생시킵니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 타임 패러독스]) 자신에게 〈어긋난 시계바늘(해제불가)〉 (지속 무한) {해제 불가, 최대 3중첩}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 〈타임 패러독스〉 (4턴 / 속도% -300%, 피해 감소 -100%)",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 '어긋난 시계바늘(해제불가)' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 '트리거 버프' 해제",
+     "[스킬 사용 후] (조건: 적 행동 후 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+     "[사망 시] (조건: 아군 사망 시) 자신에게 〈어긋난 시계바늘(해제불가)〉 (지속 무한) {해제 불가, 최대 3중첩}",
+     "[턴 시작 시] (조건: 아군 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+     "[턴 시작 시] (조건: 아군 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+     "[턴 시작 시] (조건: 적 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}"
+    ],
+    "gl": [
+     {
+      "n": "어긋난 시계바늘(해제불가)",
+      "k": "약화",
+      "d": "티리아의 시간축이 어긋나고 있습니다. 최대 3회 중첩됩니다.",
+      "x": "지속 무한 / 최대 3중첩 / 해제 불가"
+     },
+     {
+      "n": "타임 패러독스",
+      "k": "약화",
+      "d": "속도가 0으로 고정되고 받는 피해량이 100% 증가합니다. 누군가 턴 종료 시 턴 수가 차감됩니다.",
+      "x": "속도% -300%, 피해 감소 -100% / 4턴"
+     },
+     {
+      "n": "어긋난 시계바늘(해제불가)",
+      "k": "약화",
+      "d": "티리아의 시간축이 어긋나고 있습니다. 최대 3회 중첩됩니다.",
+      "x": "지속 무한 / 최대 3중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [스킬 대상 유형: 적 전체; 자신이 보유: 타임 패러독스]) 자신에게 〈어긋난 시계바늘(해제불가)〉 (지속 무한) {해제 불가, 최대 3중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "어긋난 시계바늘(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 〈타임 패러독스〉 (4턴 / 속도% -300%, 피해 감소 -100%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "타임 패러독스",
+        "category": "debuff",
+        "clock": "any_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 '어긋난 시계바늘(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 트리거 버프]) 자신에게 '트리거 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+      "ef": "[스킬 사용 후] (조건: 적 행동 후 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "트리거 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+      "ef": "[사망 시] (조건: 아군 사망 시) 자신에게 〈어긋난 시계바늘(해제불가)〉 (지속 무한) {해제 불가, 최대 3중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "어긋난 시계바늘(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+      "ef": "[턴 시작 시] (조건: 아군 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "트리거 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+      "ef": "[턴 시작 시] (조건: 아군 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "트리거 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 8,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+      "ef": "[턴 시작 시] (조건: 적 턴 시작 시 [자신이 보유: 어긋난 시계바늘(해제불가); 중첩수: 3]) 자신에게 〈트리거 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "트리거 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "집행자",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "스킬 사용 후 피해량이 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈집행자의 유희〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 최대 99중첩}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_TYRIA_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+      "ef": "[스킬 사용 후] 자신에게 〈집행자의 유희〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 최대 99중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "집행자의 유희",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "티리아",
+ "role": "스트라이커",
+ "element": "태양"
+}

@@ -308,6 +308,7 @@ def test_index_uses_merged_opts():
 _EXPECTED_MC_OPTS_KEYS = frozenset([
     'guard_1203', 'guard_1217', 'penetration_1217',
     'carnelia_1065',
+    "boss_passive_1217",
     "client_se_27103103",
     'superarmor_damage_ban', 
     'fixed_true_formula', 'counter_slot_timing',

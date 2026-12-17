@@ -1,0 +1,257 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     50000,
+     5255,
+     1500,
+     0,
+     2000,
+     3500,
+     17000,
+     7000,
+     0,
+     4
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "올베로스의 하수인",
+    "r": "어쌔신",
+    "el": "혼돈",
+    "g": "일반",
+    "k": "공허",
+    "sk": [
+     0,
+     1
+    ],
+    "im": [],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_SHADOW_FORCE_BLACK_COSMO_ATTACK",
+    "sl": "기본기",
+    "n": "돌격",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 0,
+    "d1": "올베로스의 명령에 따라 적을 공격합니다. 자신이 강인도 격파 상태이면 공격력이 0으로 고정되며 스킬 사용 후 사망합니다.",
+    "ef": [
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 약화]) 자신에게 〈즉시 피해〉 (0턴)"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_SHADOW_FORCE_BLACK_COSMO_ATTACK_01",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 약화]) 자신에게 〈즉시 피해〉 (0턴)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "즉시 피해",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×95%"
+   },
+   {
+    "id": "NKM_UNIT_MON_SHADOW_FORCE_BLACK_COSMO_PASSIVE1",
+    "sl": "패시브",
+    "n": "고대의 원령",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "속도가 0으로 고정됩니다. 자신의 강인도 격파 시 올베로스에게 [영웅의 혼(해제불가)]을 발생시킵니다. 최대 4회 중첩됩니다. 사망 시에는 발생하지 않습니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 아군 1명(자동 지정)에게 〈영웅의 혼(해제불가)〉 (지속 무한) {해제 불가, 최대 4중첩}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈약화〉 (1턴 / 공격력% -1000%) {해제 불가}",
+     "[등장 후] 자신에게 〈속도 감소 비율 스탯(무한 턴)〉 (지속 무한 / 속도% -1000%) {해제 불가}"
+    ],
+    "gl": [
+     {
+      "n": "영웅의 혼(해제불가)",
+      "k": "약화",
+      "d": "영웅들의 단말이 울려 퍼집니다. 최대 4회 중첩됩니다.",
+      "x": "지속 무한 / 최대 4중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_SHADOW_FORCE_BLACK_COSMO_PASSIVE1_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 아군 1명(자동 지정)에게 〈영웅의 혼(해제불가)〉 (지속 무한) {해제 불가, 최대 4중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "영웅의 혼(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         "high_max_hp"
+        ]
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_SHADOW_FORCE_BLACK_COSMO_PASSIVE1_02",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 자신에게 〈약화〉 (1턴 / 공격력% -1000%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "약화",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_SHADOW_FORCE_BLACK_COSMO_PASSIVE1_03",
+      "ef": "[등장 후] 자신에게 〈속도 감소 비율 스탯(무한 턴)〉 (지속 무한 / 속도% -1000%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "속도 감소 비율 스탯(무한 턴)",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [
+   [
+    "패시브",
+    "[피해 처리 후] (조건: 내가 피격될 때 [대상 브레이크: 예]) 아군 1명(자동 지정)에게 〈영웅의 혼(해제불가)〉 (지속 무한) {해제 불가, 최대 4중첩}",
+    {
+     "one": true,
+     "f": [
+      "high_max_hp"
+     ],
+     "ally": true
+    }
+   ]
+  ],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "올베로스의 하수인",
+ "role": "어쌔신",
+ "element": "별"
+}

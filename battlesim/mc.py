@@ -716,7 +716,7 @@ class Unit:
         return any(self.on(n) for n in INVINCIBLE_NAMES if n in self.eff)
 
     def native_flag(self, flag):
-        if not self.b.mc.get('client_se_27103103'):
+        if flag not in ('force_crit', 'silence_special') and not self.b.mc.get('client_se_27103103'):
             return False
         return any(self.on(n) and e.src is not None and
                    getattr(e.src.d, 'effect_info', {}).get(n, {}).get(flag)
@@ -793,7 +793,10 @@ def _add_prop(m, k, v, stacks):
         else:
             m[key] += val
         return
-    if k == '효과 저항':
+    if k in ('행동 게이지 증가율', '행동 게이지 감소율', '방어 관통 저항'):
+        key = {'행동 게이지 증가율': 'gauge_up', '행동 게이지 감소율': 'gauge_down', '방어 관통 저항': 'pen_resist'}[k]
+        m[key] = m.get(key, 0.0) + val
+    elif k == '효과 저항':
         m['er'] += val
     elif k == '절대 저항':
         m['der'] += val
@@ -1322,6 +1325,15 @@ class Battle:
         if lv > 0:
             self.log(sudden=lv + 1, global_turn=self.global_turns)
 
+    @staticmethod
+    def _gauge_delta(x, value):
+        # NKM:5207-5226,18153-18159. Only relative SE changes use these rates.
+        rate = x.mods().get('gauge_up' if value > 0 else 'gauge_down', 0)
+        if not rate:
+            return value
+        scaled = max(0, int(abs(value)) * (10000 + round(rate * 10000)) // 10000)
+        return scaled if value > 0 else -scaled
+
     def set_gauge(self, u, value, keep_frac=False):
         """Gauge buffs may exceed 100%; overflow orders already-ready actors.
 
@@ -1730,7 +1742,7 @@ class Battle:
                     and not (rule['gauge'] > 0 and self._gauge_up_blocked(u))):
                 # 오비탈 게이지 증가도 SE 행(SE_TEMPLET_ORBITAL_ARRAY 102011, 비강제) → BI_SPEED_GAUGE_UP(2002) 버프라
                 # 행동 게이지 증가 면역(억류·들러리)이면 거부(NKM:4412-4416, mc.gauge_up_immune)
-                self.set_gauge(u, u.gauge + rule['gauge'])
+                self.set_gauge(u, u.gauge + self._gauge_delta(u, rule['gauge']))
                 if u is actor:
                     self.rule_hits['break_gauge_actor'] += 1
                     self.log(bskill_actor_gauge=u.gauge, unit=u.name)
@@ -1836,6 +1848,8 @@ class Battle:
                 continue
             sk = getattr(u.d, 'client_named_skills', {}).get(sk.name, sk)
             if sk.ty == '트리거':
+                continue
+            if slot == '특수기' and u.native_flag('silence_special'):
                 continue
             if silenced and sk.cd:
                 continue
@@ -2937,6 +2951,8 @@ class Battle:
             base /= _rules.AOE_DIV
         cr = min(1.0, max(0.0, d.stats['cr'] / 10000.0 + d.passive['cr'] + m['cr'] + ctx.cr))
         cdv = min(3.0, d.stats['cd'] / 10000.0 + d.passive['cd'] + m['cd'] + ctx.cd)
+        if a.native_flag('force_crit'):
+            ctx.force_crit = True
         # NKM:18525-18547,19193-19207. 관통은 저항 차감 전에 100%로 자르지 않음.
         old_pen = self.mc['penetration_1217'] != 'client'
         pen = m['pen'] + ctx.pen
@@ -3013,6 +3029,9 @@ class Battle:
             a.last_target = ctx.hit_targets[-1]
         # 표 이름(동명 혼재로 빠진 여유로운 응수는 기존 확인분 DISPEL_ON_ATTACK 로 보탬)
         # 〈공격 시 해제〉(DispelCondition=DC_ATTACK): 공격 스킬의 모든 타격·대상 처리 뒤, 피격 반응 전에 시전자에게서 지움(NKM 15580). 반격·협공도 이 경로
+        for name, info in getattr(a.d, 'effect_info', {}).items():
+            if info.get('dispel_attack') and a.eff.pop(name, None) is not None:
+                self.dirty(a)
         for nm in DISPEL_ON_ATTACK + tuple(n for n in buff_flags()['dispel_attack'] if n not in DISPEL_ON_ATTACK):
             if a.eff.pop(nm, None) is not None:
                 self.dirty(a)
@@ -3272,7 +3291,9 @@ class Battle:
             dec -= _rules.BREAK_DEC          # 브레이크 대상: 감소 합 −15%p 후 상한(databook #d-break)
         local_critred = hctx.local[v].get('critred', 0.0) if hctx is not None and hctx.local is not None else 0.0
         mult = self._damage_mult(inc, dec, max(0.0, cdv - vm['critred'] - local_critred) if crit else 0.0)
-        dmg = base * (1 - dr) * mult * r * self.pen[a.side]
+        # NKM:18550-18565. 같은 편에 가한 즉시 피해에는 전투력 보정이 없음.
+        scale = 1.0 if a is v and getattr(a.d, 'native_se', False) else self.pen[a.side]
+        dmg = base * (1 - dr) * mult * r * scale
         return max(1.0, math.floor(dmg))
 
     def _role_damage_terms(self, attacker, victim, ctx=None, *, chain=False):
@@ -3568,7 +3589,7 @@ class Battle:
     def _instant_damage(self, owner, x):
         """〈즉시 피해〉 DAMAGE_INSTANT(클라 피해 컨트롤러 ഊഉഋഈ….cs:181 → 유닛 피해 함수 (a=T, b=T)):
         무적 → 〈스킬 피해 무효〉(1회 소모) → 보호막 → 불사 순으로 거친다(apply_damage).
-        피해량 = DT_BUFF_INSTANT(AtkFactor 10000·HpFactor 100000) = 시전자 공격력 100% + 최대 생명력 1000%, 대상 방어율만 적용
+        데이터북 구버전 피해량 = DT_BUFF_INSTANT(AtkFactor 10000·HpFactor 100000) = 시전자 공격력 100% + 최대 생명력 1000%, 대상 방어율만 적용
         (근사: 치명·난수·피해 증감·수호 분담 없음 — 생명력 10배라 결과는 사실상 같음)."""
         if not (owner.side == x.side and owner is not x):
             # NKM:8119 → 17733 → 18150·18163: 즉시 피해도 계산(OBF_7777)에서 대상 피격 결과를 NormalHit 로 덮음 — 무적·무효
@@ -3576,6 +3597,14 @@ class Battle:
             x.hit_evaded = False
             self.rule_hits['dot_hit_result'] += 1
         def amount():
+            if owner is x and getattr(owner.d, 'native_se', False):
+                # 올베로스 하수인의 돌격. DT_BUFF_INSTANT:3694-3696,
+                # NKM:8214-8216,18330-18384,18468-18475. 단일 일반 명중.
+                base = (self.atk_stat(owner) + owner.maxhp * 10.0) * _rules.BASE_MULT
+                _, shared = self._chain_guard(x, base)
+                hit = Ctx(owner, owner, owner.d.skills['기본기'])
+                return self.final_dmg(owner, x, base - shared, hit, False, 0,
+                                      owner.mods()['pen'], self.rand(owner.side), None)
             return max(1.0, math.floor((self.atk_stat(owner) + owner.maxhp * 10.0) * (1 - _stat.def_rate(self.def_stat(x)))))
 
         def stat(value):
@@ -4155,6 +4184,8 @@ class Battle:
         # 재현된 HP 이하·약화 보유 조건만 대상 집합으로 확장한다.
         # NKM:9446-9479,10480-10504: 공격 후에는 한 피격 기록이 조건 전부를 만족해야 함.
         keys = ('대상 HP% 이하', '대상 약화효과 보유')
+        if getattr(ln, 'eff', {}).get('boss_passive') and ln.phase == '스킬 사용 시작 시':
+            keys += ('대상이 보유',)  # 31075: 보호막이 있는 대상 하나면 참 (NKM:9730-9731).
         if (len(ctx.targets) > 1
                 and any(k in keys for k, _ in ln.params)):
             self.rule_hits['target_condition_set'] += 1
@@ -4496,6 +4527,8 @@ class Battle:
     def line_ok(self, owner, ln, ctx):
         if getattr(owner.d, 'native_se', False) and not self.mc['client_se_27103103']:
             return False
+        if ln.eff.get('boss_passive') and not self.mc['boss_passive_1217']:
+            return False
         rule = ln.eff.get('rule_key')
         if rule:
             self.rule_hits[rule] += 1
@@ -4652,6 +4685,8 @@ class Battle:
         eff = ln.eff
         if getattr(owner.d, 'native_se', False):
             self.rule_hits['client_se_27103103'] += 1
+        if eff.get('boss_passive'):
+            self.rule_hits['boss_passive_1217'] += 1
         kd = eff['kind']
         if kd == 'foe_change_skill':
             before = owner.d.client_named_skills[eff['before']]
@@ -4915,7 +4950,7 @@ class Battle:
                     continue
                 if eff['val'] > 0 and not forced and self._gauge_up_blocked(x):
                     continue
-                self.set_gauge(x, x.gauge + eff['val'] * 100.0)
+                self.set_gauge(x, x.gauge + self._gauge_delta(x, eff['val'] * 100.0))
             return
         if kd == 'gauge_set_if':
             # 「행동 게이지가 N%보다 높으면 M%로 낮춤」(티리아 시계태엽 인형): 조건부 게이지 설정
@@ -4971,6 +5006,10 @@ class Battle:
                     return
             sk = actor.d.skills.get(eff['slot']) or actor.d.trigger_skills.get(eff['slot'])
             espec = self.self_enforce_spec(owner, ln) if actor is owner else None
+            if actor is not owner:
+                auto = getattr(owner.d, 'client_se', {}).get((ln.slot, ln.raw), {}).get('auto', {})
+                if auto.get('enforce'):
+                    espec = {'f': auto['enforce']['enemy_f']}
             if sk is not None and espec is not None:
                 # build 26610546 NKM.decompiled.cs:5014-5030·13175-13183: 자신 대상 BI_ENFORCE 는 EnforceAutoTargetId(0 이면 구원자 1·적 1001)의
                 # 대상 규칙을 예약에 저장하고, 적은 실행할 때 그 규칙으로 고른다(«자신이 최근에 때린 적»이 아님 — 그건 규칙 6).
@@ -5361,7 +5400,7 @@ class Battle:
                 if (down and self._harm_immune(x)) or (dv > 0 and self._gauge_up_blocked(x)):
                     continue
                 self._fired(owner)
-                self.set_gauge(x, x.gauge + dv)
+                self.set_gauge(x, x.gauge + self._gauge_delta(x, dv))
             return
         m = RX_EXTRA_P.match(rest)
         if m:
@@ -5822,7 +5861,7 @@ class Battle:
         if not khan_hit and needs_hit:
             if not self.roll_hit(owner, ctx, x, None if forced else name):
                 return
-        if not forced and self._cc_immune(x, name):
+        if not forced and self._cc_immune(x, '침묵' if info.get('silence_special') else name):
             return
         dot = eff.get('dot')
         if dot is None and name in _rules.KNOWN_DOT and not eff['props']:

@@ -1,0 +1,10 @@
+{
+ "key": "olbers",
+ "name": "올베로스",
+ "element": "달",
+ "role": "디펜더",
+ "title": "공허체",
+ "attackKind": "참격",
+ "unitId": 110083,
+ "immuneGroup": 1001
+}
