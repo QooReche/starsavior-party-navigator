@@ -14,6 +14,7 @@ from battlesim.rules import MC_OPTS
 from battlesim.starsavior import cosmo_raid as C
 from battlesim.starsavior.data import get_db
 from battlesim.starsavior.foe import stage_waves, sudden_death, extra_boss_kill
+from battlesim.starsavior.parser import Line
 
 FAST = ['lacy', 'bell', 'ceres-sun-supporter', 'harley']
 PARTY = ['wedding-carmen', 'bunny-charlotte', 'amora', 'tyria']
@@ -81,11 +82,21 @@ class Content1217(unittest.TestCase):
         original = Battle.exec_line
         hits = set()
         def track(b, owner, ln, ctx):
-            if ln.eff.get('boss_passive'):
-                hits.add(ln.eff['boss_passive'])
-            return original(b, owner, ln, ctx)
+            passive = ln.eff.get('boss_passive')
+            if not passive or ln.eff.get('name') != effect:
+                return original(b, owner, ln, ctx)
+            target = b.allies[0] if n in (14, 15) else owner
+            before = target.stack(effect)
+            result = original(b, owner, ln, ctx)
+            if target.stack(effect) > before:
+                hits.add(passive)
+            return result
+        # 50-9 standard runs reach the post-attack stack but not a special hit.
+        effects = ['공허 갑각(해제불가)', '공허 조류(해제불가)', '공허 부식(해제불가)',
+                   '공허 잔향(해제불가)', '피해량 증가']
         with patch.object(Battle, 'exec_line', track):
             for n, key in enumerate(STAGES, 12):
+                effect = effects[n - 12]
                 hits.clear()
                 r = api.simulate(FAST, {'stage':key}, dict(seed=7, n_runs=2, build='standard'))
                 self.assertGreater(r['outcome']['progress'], 0, key)
@@ -101,6 +112,29 @@ class Content1217(unittest.TestCase):
                 self.assertFalse(r['unsupported']['runtime'])
                 self.assertFalse(r['unsupported']['static'])
                 self.assertEqual(len(r['cosmo_raid']['score_runs']),2)
+
+    def test_amora_guard_crit(self):
+        for key, count in [('olbers', 4), ('tyria', 2)]:
+            with self.subTest(boss=key):
+                b, boss = battle(key, 18)
+                if key == 'tyria':
+                    b.run_own(boss, context(boss, boss, b.allies[0]), 'own_post')
+                a = next(x for x in b.allies if x.key == 'amora')
+                # Amora ultimate: ATK 265%, area divisor 4, 30% per protected unit.
+                base = b.atk_stat(a) * 2.65 * 1.85 / 4
+                with patch.object(b, 'final_dmg', wraps=b.final_dmg) as damage:
+                    b.cast(a, a.d.skills['궁극기'], target=boss)
+                hits = [c.args for c in damage.call_args_list if c.args[0] is a]
+                self.assertEqual(len(hits), count + 1)
+                for hit in hits[:-1]:
+                    self.assertIsNot(hit[1], boss)
+                    self.assertAlmostEqual(hit[2], base * .7)
+                hit = hits[-1]
+                self.assertIs(hit[1], boss)
+                self.assertAlmostEqual(hit[2], base * (1 + count * .3))
+                self.assertTrue(hit[4])
+                self.assertEqual(boss.taken, b.final_dmg(*hit))
+                self.assertGreater(boss.taken, b.final_dmg(*hit[:4], False, *hit[5:]))
 
     def test_fixed(self):
         for stage, skill in [('op/네뷸라 스테이션/SECTOR 8-26', '공허 광선'),
@@ -132,6 +166,33 @@ class Content1217(unittest.TestCase):
             self.assertEqual(queue.call_count,2)
         _, old = battle(12, boss_passive_1217=False)
         self.assertFalse(old.native_flag('force_crit'))
+
+    def test_12_critical_roll(self):
+        # Single hit and pre-rolled area hits. A normal 20% roll must fail.
+        for slot, count in [('기본기', 1), ('궁극기', 2)]:
+            for enabled, skill_force in [(True, False), (False, False), (False, True)]:
+                with self.subTest(slot=slot, passive=enabled, skill_force=skill_force):
+                    b, u = battle(12, boss_passive_1217=enabled)
+                    ctx = context(u, u, b.allies[0], slot)
+                    ctx.targets = b.allies[:count]
+                    ctx.force_crit = skill_force
+                    with patch.object(b.R(u.side), 'random', return_value=.99) as roll, \
+                         patch.object(b, 'final_dmg', wraps=b.final_dmg) as damage:
+                        b.deal(u, ctx)
+                    hits = [(c.args[1], c.args[4]) for c in damage.call_args_list]
+                    self.assertEqual(hits, [(v, enabled or skill_force) for v in ctx.targets])
+                    self.assertTrue(all(v.taken > 0 for v in ctx.targets))
+                    self.assertEqual(roll.call_count, 0 if enabled else count)
+
+    def test_gauge_se(self):
+        for n, change, expected in [(13, '감소', 3500), (15, '증가', 5000)]:
+            with self.subTest(passive=n):
+                b, boss = battle(n)
+                x = boss if n == 13 else b.allies[0]
+                x.gauge = 4000
+                line = Line(f'[스킬 사용 후] 자신에게 행동 게이지 20%p {change}', '기본기', 'active')
+                b.run_line(x, line, context(x, x, x))
+                self.assertEqual(x.gauge, expected)
 
     def test_13(self):
         b,u = battle(13)
@@ -183,10 +244,18 @@ class Content1217(unittest.TestCase):
         x = b.allies[-1]
         u.last_damager = x
         ctx = context(u,x,u,'특수기')
+        def damage(pen):
+            return b.final_dmg(x, u, 10000, ctx, False, 0, pen, 1, None)
+        full, reduced = damage(.5), damage(.3)
+        self.assertGreater(reduced, 0)
         with patch.object(b,'roll_hit',return_value=True):
             b.fire(u,'hit_self',ctx)
             self.assertTrue(u.has('공격력 증가'))
+            self.assertTrue(u.has('공허 장막(해제불가)'))
             self.assertAlmostEqual(u.mods()['pen_resist'],.2)
+            shielded = damage(.5)
+            self.assertLess(shielded, full)
+            self.assertEqual(shielded, reduced)
             self.assertTrue(x.native_flag('silence_special'))
             self.assertEqual(x.eff['공허 봉인(해제불가)'].dur,3)
             x.cd.update({'궁극기':2, '특수기':0})

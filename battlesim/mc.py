@@ -2910,6 +2910,17 @@ class Battle:
         evade = max(0, math.floor(v.d.stats.get('evade', 0) + v.mods()['evade'] * 10000))
         return min(1.0, max(0.0, (10000 - hit + evade) / 10000.0))
 
+    def _roll_hit_result(self, a, v, ctx, cr):
+        ev = self.evade_rate(a, v, ctx)
+        if ev > 0 and self.R(a.side).random() < ev:
+            return True, False
+        # 27438453 NKM:8385-8405. ForceCritical skips the critical roll.
+        # Legacy still draws before applying a skill's forced critical.
+        if ctx.force_crit and self.mc['boss_passive_1217']:
+            return False, True
+        crit = self.R(a.side).random() < min(1.0, cr + ctx.local_by[v]['cr'])
+        return False, crit or ctx.force_crit
+
     def deal(self, a, ctx):
         sk = ctx.skill
         combined = self.mc['guard_1217'] == 'client'
@@ -2968,9 +2979,7 @@ class Battle:
             for v in ctx.targets:
                 if v.dead:
                     continue
-                ev = self.evade_rate(a, v, ctx)
-                evaded = ev > 0 and self.R(a.side).random() < ev
-                crit = not evaded and (self.R(a.side).random() < min(1.0, cr + ctx.local_by[v]['cr']) or ctx.force_crit)
+                evaded, crit = self._roll_hit_result(a, v, ctx, cr)
                 ctx.hit_results[v] = (evaded, crit)
                 if combined:
                     v.hit_evaded = evaded
@@ -3010,9 +3019,7 @@ class Battle:
             if ctx.hit_results is not None:
                 evaded, crit = ctx.hit_results[v]
             else:
-                ev = self.evade_rate(a, v, ctx)
-                evaded = ev > 0 and self.R(a.side).random() < ev
-                crit = (not evaded) and (self.R(a.side).random() < min(1.0, cr + by['cr']) or ctx.force_crit)
+                evaded, crit = self._roll_hit_result(a, v, ctx, cr)
             ctx.crit = ctx.crit or crit
             if crit:
                 ctx.crit_targets.add(v)

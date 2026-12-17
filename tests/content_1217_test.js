@@ -1,7 +1,9 @@
 'use strict';
 const assert = require('node:assert/strict');
 const C = require('../cosmo_raid'), S = require('../cosmo_search');
-const archived = require('../data/cosmo_seasons/1025.json');
+const fs = require('node:fs');
+const archived = JSON.parse(fs.readFileSync(__dirname + '/../data/cosmo_seasons/1025.json', 'utf8'),
+  (_, v) => v && v.$module ? {...require('../data/boss_modules/' + v.$module + '.json'), ...v} : v);
 const current = require('../data/cosmo_raid.json');
 const raid = current.season.id === archived.season.id ? current : archived;
 assert.deepEqual(raid.season, archived.season);
@@ -27,5 +29,6 @@ function verify(bosses) {
   }
 }
 verify(raid.bosses);
+if (raid !== archived) verify(archived.bosses);
 assert.throws(() => verify(raid.bosses.map(b => ({...b, defaultStep:3}))));
-console.log('PASS 1025 current season, EX search jobs and score');
+console.log('PASS 1025 season archive, EX search jobs and score');
