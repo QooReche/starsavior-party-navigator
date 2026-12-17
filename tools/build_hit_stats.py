@@ -47,6 +47,6 @@ if __name__ == '__main__':
     args = ap.parse_args()
     out = build(args.tables, load_foe())
     (ROOT / 'data/hit_stats.json').write_text(json.dumps(
-        {'_note': 'PC 26752678. 이름+기본 스탯 지문별 [명중, 회피], 만분율. tools/build_hit_stats.py',
+        {'_note': 'PC 27438453. 이름+기본 스탯 지문별 [명중, 회피], 만분율. tools/build_hit_stats.py',
          'units': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('HIT/EVADE:', len(out))

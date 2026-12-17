@@ -12,9 +12,8 @@ from tools.build_guild_bfb import validate_kill_reset, Changed
 
 class BridalKillTest(unittest.TestCase):
     def test_standard_encounter_reaches_kill_reset(self):
-        # 실제 1단계·공개 standard·seed 1. HP/피해/보스 진입을 조작하지 않음.
-        # 판 번호는 기본 규칙에서 처치 초기화까지 가는 장면(옛 wave_carry=keep 고정은 스위치 삭제로 뺌)
-        b, _ = battle(level=1, seed=13)
+        # 광역 판정 선처리(27438453 NKM:8338-8360,15823-15868)에서도 실제 1단계에서 신부를 처치하는 판.
+        b, _ = battle(level=1, seed=11)
         b.run()
         self.assertEqual(b.wave_i, 1)
         self.assertGreater(b.progress(), .5)

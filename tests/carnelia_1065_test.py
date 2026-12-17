@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests')]
 from battlesim.api import _norm_party, simulate
 from battlesim.mc import Battle, Ctx, support_report
+from battlesim.starsavior import cosmo_raid
 from battlesim.starsavior.data import get_db
 from battlesim.starsavior.savior_ids import CLIENT_KEYS, PENDING_CLIENT_IDS, uid_resolver
 from battlesim.starsavior.parser import Skill
@@ -123,6 +124,9 @@ class CarneliaTest(unittest.TestCase):
                ('75bc51a832bcfda1f4ff594824f08cd831436f67b4099a7aa8ac214f72573a97',
                 ['wedding-carmen','bunny-charlotte','amora','tyria'],{'cosmo_raid':{'boss':'carnelia','level':6}})]
         # 시작 커밋 503457c에서 저장한 공개 standard 3판의 결과 해시. 새 값으로 갱신하지 않음.
+        self.addCleanup(cosmo_raid.use_data, cosmo_raid._DATA_FILE)
+        cosmo_raid.use_data(ROOT / 'data/cosmo_seasons/1024.json')
+        self.assertEqual(cosmo_raid.load()['season']['id'], 1024)
         for want,party,enc in cases:
             for enabled in (False,True):
                 r=simulate(party,enc,{'n_runs':3,'seed':7,'build':'standard','rules_override':{**_KEEP,'carnelia_1065':enabled}})

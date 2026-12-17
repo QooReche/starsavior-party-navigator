@@ -19,7 +19,7 @@ CUBE = {'name': '큐브 과부하', 'level': 5}
 DOMAIN = '치트 매트릭스'
 
 
-def run_stage(mode, runs=4, **overrides):
+def run_stage(runs, seed, **overrides):
     seen = []
     original = Battle.run
 
@@ -30,7 +30,7 @@ def run_stage(mode, runs=4, **overrides):
 
     with patch.object(Battle, 'run', spy):
         result = simulate(PARTY, {'stage': 'clo/태양 회랑/FLOOR 250'},
-                          {'build': 'standard', 'n_runs': runs, 'seed': 3,
+                          {'build': 'standard', 'n_runs': runs, 'seed': seed,
                            'rules_override': dict(**overrides)})
     return result, seen
 
@@ -214,8 +214,8 @@ class ShieldTest(unittest.TestCase):
 
         with patch.object(Battle, '_act_turn', watch_act):
             # power_penalty 는 off 고정: 11/15 기본 model 이면 FLOOR 250(이 편성 전투력 비율 78.67%) 이 아군 x0.786·적 x1.214 라 흡수 장면이 사라짐(보정과 무관한 보호막 경로 시험)
-            # 11/15 SKILL_END 교정도 동일한 보호막 장면을 고정할 때만 옛 값 사용.
-            result, battles = run_stage('client', 40, power_penalty='off')
+            # 수호 개별 분담 난수 분리(27438453 NKM:17939,18069-18072) 뒤에도 보호막 흡수가 발생하는 40판.
+            result, battles = run_stage(runs=40, seed=1, power_penalty='off')
         self.assertGreater(result['outcome']['progress'], 0)
         self.assertGreater(sum(b.rule_hits['shield_owner_absorb'] for b in battles), 0)
         self.assertGreater(boundaries['start'], 0)

@@ -20,7 +20,7 @@ import random
 import sys
 from pathlib import Path
 from unittest.mock import patch
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 
 ROOT = os.environ.get('SSPN_ROOT') or str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, ROOT)
@@ -259,7 +259,10 @@ def _ult_damage(remaining_total, with_immunity=False, normalize_fangs=True, rema
     hp_before = sum(a.hp for a in b.allies)
     boss.cd['궁극기'] = 0
     boss.acting = True
-    with healing_log(b) as heals:
+    # 광역 판정 선처리(27438453 NKM:8338-8360)로 기존 시드에서 한 명이 치명타를 맞음.
+    # 카운팅 증가율만 비교할 때는 가산 항인 치명타도 제거함(NKM:8385-8405).
+    critical = patch.dict(boss.d.stats, cr=0) if normalize_fangs else nullcontext()
+    with healing_log(b) as heals, critical:
         b.cast(boss, boss.d.skills['궁극기'])
     boss.acting = False
     lost = sum(a.taken - x for x, a in zip(before, b.allies))

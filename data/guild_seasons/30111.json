@@ -608,7 +608,7 @@
    "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
    "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
    "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
-   "data/hit_stats.json": "json:78ab3a59165313cd11cb85636784d3ca95cd3faf53addfeab8612708d27badaf",
+   "data/hit_stats.json": "json:ab0dc1b18c595345fd8d1782795d7d26b0544ba19ac930f0860d0d0dfb9695ae",
    "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
    "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
    "data/buff_count.json": "json:431ab094eeefe6a72d3a053f2d54cf795580c54746612faf09c02cecf93cbe74",
@@ -2728,7 +2728,7 @@
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
   "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
   "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
-  "data/hit_stats.json": "json:78ab3a59165313cd11cb85636784d3ca95cd3faf53addfeab8612708d27badaf",
+  "data/hit_stats.json": "json:ab0dc1b18c595345fd8d1782795d7d26b0544ba19ac930f0860d0d0dfb9695ae",
   "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
   "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
   "data/buff_count.json": "json:431ab094eeefe6a72d3a053f2d54cf795580c54746612faf09c02cecf93cbe74",
@@ -2746,5 +2746,5 @@
   "data/foe_equip.json": "json:1de917f93c62b315d800381f28efd1e797c655606c678661bd4f7f8aaeb7c5bf",
   "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
  },
- "dataVersion": "a0b395d612b76afbf7de9f3bb7ce9c4f233ab31f00e8ee693f748e0fed8f44bb"
+ "dataVersion": "9047a5870ed4f14d4d6e727d90869fe7f2d8d268e3f8c698e012536a900dfe4c"
 }

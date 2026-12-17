@@ -141,8 +141,8 @@ class TargetConditionsTest(unittest.TestCase):
             ln = Line(f'[스킬 사용 후] (조건: 내 공격 후 [{condition}]) 자신에게 행동 게이지 10%p 증가', '기본기', 'active')
             self.assertFalse(b.cond_ok(a, ln, ctx))
     def test_real_reproductions_execute_effects(self):
-        # 판 번호는 엔진 다이어트 4단계(옛 스위치 hit_ally_skill_end 등 삭제)에서 기본 규칙으로 다시 고름
-        for floor, seed, key, effect in [(250, 12, 'dana', '로로카!(해제불가)'),
+        # 광역 판정 선처리(27438453 NKM:8338-8360,15823-15868)에서도 주 대상 외 조건으로 중첩이 오르는 판.
+        for floor, seed, key, effect in [(250, 6, 'dana', '로로카!(해제불가)'),
                                          (200, 1, 'lydia', '공허의 추구자'),
                                          (200, 1, 'frey', '전력지원 생명력 체크용 버프')]:
             hits = []
@@ -152,7 +152,11 @@ class TargetConditionsTest(unittest.TestCase):
                     probe = copy.copy(ctx)
                     probe.targets = [ctx.target]
                     if not b._cond_values(owner, ln, probe):
-                        hits.append(ln.raw)
+                        before = owner.stack(effect)
+                        result = original(b, owner, ln, ctx)
+                        if owner.stack(effect) > before:
+                            hits.append(ln.raw)
+                        return result
                 return original(b, owner, ln, ctx)
             with patch.object(Battle, '_exec_line', record):
                 r = simulate(dict(units=['dana', 'lydia', 'frey', 'hilde'], leader=0),
@@ -181,6 +185,7 @@ def mutations():
     # An execution guard must observe state, not merely that a line was attempted.
     extra = [('lost victim event', '_strike', lose_victim_event, 'test_enemy_hit_break_is_victim_and_only_new_event'),
              ('wrong recipient', '_exec_line', wrong_recipient, 'test_dana_self_buff_on_second_low_hp_target'),
+             ('lost multi-target effect', '_exec_line', drop_reproduced_effect, 'test_real_reproductions_execute_effects'),
              ('lost effect', '_exec_line', drop_reproduced_effect, 'test_frey_checks_before_heal_and_gauges_all_allies')]
     for name, attr, fn, test in extra:
         with patch.object(Battle, 'strike' if attr == '_strike' else attr, fn):

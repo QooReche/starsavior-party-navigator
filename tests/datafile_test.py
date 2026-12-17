@@ -41,6 +41,10 @@ class DataFile(unittest.TestCase):
             self.assertEqual(datafile.load('auto_skill', d, {}), {})
             self.assertEqual(mc.auto_skill_order(d), {})
             self.assertEqual(mc.ally_auto_lines(d), {})
+            # 추가 층 병합의 입력만 두고 선택 자료 sudden_death와 모든 조각은 비워 둠.
+            os.mkdir(os.path.join(d, 'rawdata'))
+            with open(os.path.join(d, 'rawdata', 'foe.js'), 'w', encoding='utf-8') as f:
+                f.write('__SSD.foe={"g":[],"u":[],"s":[],"x":[],"ak":[]};')
             self.assertEqual(foe.sudden_death(d), {'groups': {}, 'stages': {}})
             with self.assertRaises(FileNotFoundError):
                 datafile.load('auto_skill', d)

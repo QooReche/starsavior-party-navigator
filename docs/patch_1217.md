@@ -1,4 +1,4 @@
-﻿# 12/17 패치 대조 — PC 빌드 27438453
+# 12/17 패치 대조 — PC 빌드 27438453
 
 [12/17 공지](https://starsavior.com/kr/news/01a27886-eabb-724c-af01-f962fc87d437)의 구원자·아르카나와 공통 피해식을 대조했음. 설치본 buildid와 디컴파일 DLL 10개가 일치했음(`check_build.py` 종료 0). 이전 빌드는 27103103임. 표 경로는 27438453 추출본 `T/` 기준이며 NKM과 NKM.Templets는 `decomp/clean/<DLL>/<DLL>.decompiled.cs`를 가리킴. 코스모·적·스테이지 변경은 별도 작업임.
 

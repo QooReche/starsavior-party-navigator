@@ -137,7 +137,7 @@ def mutations():
         ('evade_rate', "a.d.stats.get('hit', 10000)", '10000', 'test_base_hit_and_force_flags'),
         ('evade_rate', 'if force_hit != force_evade:', 'if force_hit or force_evade:', 'test_base_hit_and_force_flags'),
         ('evade_rate', "max(0, math.floor(v.d.stats.get('evade', 0) + v.mods()['evade'] * 10000))", "math.floor(v.d.stats.get('evade', 0) + v.mods()['evade'] * 10000)", 'test_hit_evade_nonnegative_final_stats'),
-        ('deal', 'self.evade_rate(a, v, ctx)', '0.5', 'test_evade_damage_and_debuff_integration'),
+        ('_roll_hit_result', 'self.evade_rate(a, v, ctx)', '0.5', 'test_evade_damage_and_debuff_integration'),
         ('run_special', 'x.reset_initial_cooldowns()', 'None', 'test_revived_spawn_cooldowns_before_after_spawn'),
         ('cast', "buff_flags()['cc']['aggro']['effects']", "['도발']", 'test_all_aggro_flag_effects_cleanup'),
         ('fixed_true_damage', 'damage * self.guard_share(share)', 'damage * min(1.0, share)', 'test_guard_over_100_and_fixed_fraction'),

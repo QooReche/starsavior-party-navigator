@@ -15,7 +15,7 @@
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
   "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
   "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
-  "data/hit_stats.json": "json:78ab3a59165313cd11cb85636784d3ca95cd3faf53addfeab8612708d27badaf",
+  "data/hit_stats.json": "json:ab0dc1b18c595345fd8d1782795d7d26b0544ba19ac930f0860d0d0dfb9695ae",
   "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
   "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
   "data/buff_count.json": "json:431ab094eeefe6a72d3a053f2d54cf795580c54746612faf09c02cecf93cbe74",
@@ -2676,5 +2676,5 @@
    "client"
   ]
  },
- "dataVersion": "8efa2d080920c85ce85cc55fc4239edc9f174e2311c46d3a15a5fafe755c74e4"
+ "dataVersion": "3593e93d1abc4c0787b4ca4db8ce9da6938cc0ae9e3540d7a90616771a8835a8"
 }

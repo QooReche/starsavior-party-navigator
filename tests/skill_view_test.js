@@ -50,6 +50,8 @@ assert(html.includes('변형 스킬'));
 const escaped=View.render([{...custom,n:'<img onerror="bad">',d1:'[용어] <script>',dx:'',gl:[['용어','강화','<img>']],lv:[[1,'<script>']]}],{special:1});
 assert(!escaped.includes('<img'));assert(!escaped.includes('<script>'));
 assert(escaped.includes('aria-expanded="false"'));assert(escaped.includes('&lt;img&gt;'));
-assert.equal(raw.length,60);assert.equal(all.length-raw.length,8);
-assert(raw.some(u=>u.id===1064));assert(!raw.some(u=>u.id===1065));
-console.log('PASS: 60 public units, base/bloom separation, compact conversion, levels, cumulative cooldowns, descriptions, variants, escaping');
+// 27438453 CLIENT_BANNER_TEMPLET.json:1231–1243. 카넬리아 1065 공개, 기존 1005와 별도 기본 행.
+assert.equal(raw.length,61);assert.equal(all.length-raw.length,8);
+for(const id of [1005,1064,1065])assert.equal(raw.filter(u=>u.id===id).length,1);
+assert.equal(data[1065].find(s=>s.sl==='궁극기').n,'여명과 함께 춤을');
+console.log('PASS: 61 public units, base/bloom separation, compact conversion, levels, cumulative cooldowns, descriptions, variants, escaping');

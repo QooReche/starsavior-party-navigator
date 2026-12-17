@@ -249,9 +249,8 @@ WAVE_EXTRA = ['elisa', 'emily', 'epindel', 'fei']  # FLOOR 250(power_penalty off
 
 class StandardTest(unittest.TestCase):
     def test_wave_and_turn_start_paths(self):
-        # «추가 턴 예약을 가진 채 웨이브 전환» 장면: 옛 self_enforce_target=last_target 고정은 스위치 삭제로 빼고
-        # 기본 규칙에서 장면이 나는 편성(WAVE_EXTRA)으로 바꿈. power_penalty off 는 11/15 이전 흐름 고정(웨이브 경로와 무관).
-        r = measured(WAVE_EXTRA, 'clo/태양 회랑/FLOOR 250', power_penalty='off')
+        # seed 28 첫 판에서 추가 턴 예약을 보유한 채 웨이브 전환. 전투력 보정은 기존대로 끔.
+        r = measured(WAVE_EXTRA, 'clo/태양 회랑/FLOOR 250', seed=28, power_penalty='off')
         self.assertGreater(r['hits'].get('wave_extra_turn', 0), 0)
         r = measured(CERES, 'clo/태양 회랑/FLOOR 200')
         self.assertGreater(r['hits'].get('turn_start_order', 0), 0)
@@ -278,7 +277,7 @@ class StandardTest(unittest.TestCase):
         self.assertGreater(r['hits'].get('dead_keep_dnp_revive', 0), 0)
 
 
-def measured(party, stage, runs=24, **rules):
+def measured(party, stage, runs=24, seed=3, **rules):
     counts = collections.Counter()
     original = Battle.run
 
@@ -289,7 +288,7 @@ def measured(party, stage, runs=24, **rules):
 
     with patch.object(Battle, 'run', watch):
         encounter = stage if isinstance(stage, dict) else {'stage': stage}
-        r = simulate(party, encounter, {'build': 'standard', 'n_runs': runs, 'seed': 3, 'rules_override': rules})
+        r = simulate(party, encounter, {'build': 'standard', 'n_runs': runs, 'seed': seed, 'rules_override': rules})
     assert r['outcome']['progress'] > 0, r['outcome']
     return {'outcome': r['outcome'], 'hits': dict(counts)}
 

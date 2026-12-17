@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """코스모 게이트 시즌 전투 시험(battlesim/starsavior/cosmo_raid.py, mc.cosmo_raid_boss, data/cosmo_raid.json, cosmo_raid.js).
 실행: python -X utf8 -I tests/cosmo_raid_test.py
-새 클라 표 폴더(CLIENT_ 접두 추출본)가 환경변수 COSMO_TABLES 에 있으면 data/cosmo_raid.json 이 표와 같은지도 확인한다(공개 저장소에는 표 원문이 없음)."""
+새 클라 표 폴더(CLIENT_ 접두 추출본)가 환경변수 COSMO_TABLES 에 있으면 시즌 1022 보관본이 표와 같은지도 확인한다(공개 저장소에는 표 원문이 없음)."""
 import collections
 import json
 import math
@@ -374,12 +374,8 @@ def test_simulate_belgras_path_taken():
 
 
 def test_simulate_challenge_paths_and_level_scale():
-    # 티리아 SE10253015의 반복별 선택·부여로 난수 소비 횟수가 달라짐.
-    # 이전 seed=2는 legacy에서 응징 1회, client에서는 0회였음.
-    # 끝없는 저주 무제한 중첩 뒤에도 양쪽 대상 선택에서 실제 응징·출혈을 검사함.
-    # level_max_source 옛 값(legacy) 두 경우는 스위치 삭제(엔진 다이어트 4단계)로 뺌.
-    # auto_se_reselect 옛 값(legacy, seed 5) 경우는 스위치 삭제(최종 리뷰 반영)로 뺌 — 기본(client) seed 10 만.
-    r = run('카넬리아', 3, 18, n=10, seed=10)
+    # 수호 개별 분담 난수 분리(27438453 NKM:17939,18069-18072) 뒤에도 응징과 출혈이 모두 발생하는 10판.
+    r = run('카넬리아', 3, 18, n=10, seed=17)
     ctl = r['cosmo_raid']['ctl']
     assert r['outcome']['progress'] > 0
     assert ctl.get('punish', 0) > 0 and ctl.get('bleed', 0) > 0, ctl
@@ -722,20 +718,37 @@ def test_data_matches_tables():
         from tools.runtime import skip_note
         skip_note('cosmo_raid_test.test_data_matches_tables: COSMO_TABLES 없음')
         return
-    out = os.path.join(tempfile.mkdtemp(), 'c.json')
-    p = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'build_cosmo_raid.py'), '--tables', tables, '--season', '1022',
-                        '--build', str(G['gameBuild']), '--out', out], capture_output=True, text=True, encoding='utf-8')
-    assert p.returncode == 0, p.stdout + p.stderr
-    new = json.load(open(out, encoding='utf-8'))
+    with tempfile.TemporaryDirectory() as tmp:
+        out = os.path.join(tmp, 'c.json')
+        p = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'build_cosmo_raid.py'),
+                            '--tables', tables, '--season', '1022', '--build', str(G['gameBuild']), '--out', out],
+                           capture_output=True, text=True, encoding='utf-8')
+        assert p.returncode == 0, p.stdout + p.stderr
+        with open(out, encoding='utf-8') as f:
+            new = json.load(f)
     cur = json.loads(json.dumps(G))
-    for d in (new, cur):  # 표에 없는 값: 공지 날짜·출처, 빌더 계산 가능 표시, 탐색 설정
+    # 1022 보관 당시 생략된 필드만 보완함. 27438453에서도 세 보스 모두 배치=Step,
+    # 마지막 Step 기본·별의 도전 해금 필요, 벨그라스 소환물 둘은 면역 그룹 없음.
+    for boss in cur['bosses']:
+        boss.setdefault('defaultStep', boss['steps'][-1]['step'])
+        boss.setdefault('requiresStarChallengeUnlock', True)  # CLIENT_DIFFICULTY_LEVEL_GROUP.json:2909,4817,5294
+        for step in boss['steps']:
+            step.setdefault('stage', step['step'])
+    for key in ('recorder', 'executioner'):
+        unit = cur['belgras']['minions'][key]['unit']
+        if unit['immuneGroup'] is None:  # 구 표의 null은 현재 면역 그룹 없음(0)
+            unit['immuneGroup'] = 0
+    for d in (new, cur):  # 표 밖의 생성일·안내 문구·공지·시뮬 지원 표시·탐색 설정
+        d.pop('asOf')
+        d.pop('howToUpdate')
+        d['score'].pop('note')
         for k in ('start', 'end', 'settleEnd', 'src'):
             d['season'].pop(k, None)
         for b in d['bosses']:
             b.pop('sim', None)
             b.pop('simNote', None)
         d.pop('search', None)
-    assert new == cur, '표에서 다시 뽑은 값이 data/cosmo_raid.json 과 다름'
+    assert new == cur, '표에서 다시 뽑은 값이 시즌 1022 보관본과 다름'
 
 
 TESTS = [test_data_shape, test_stage_stats_match_existing_cosmo, test_build_waves_and_scale, test_switch_off_no_controller, test_season_buffs,

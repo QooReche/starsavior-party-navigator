@@ -223,10 +223,14 @@ class VampirismTest(unittest.TestCase):
         b, a, v = self.setup_hit(count=2)
         give(b.foes[1], '수호', {'피해 분담(수호)': 50})
         ctx = Ctx(a, a, a.d.skills['기본기'])
-        # strike 단독 호출: deal의 대상 수집 때 선정한 수호자를 전달(NKM:15847,15893).
-        ctx.shared_guard = b.foes[1]
+        # 단일 대상은 수호자 본 타격에 합산하지 않고 즉시 분담함(27438453 NKM:8080-8088,18069-18072).
+        ctx.target, ctx.targets = v, [v]
+        guard = b.foes[1]
+        before = guard.hp
         with patch.object(b, 'final_dmg', side_effect=lambda a, v, base, *args: base):
             b.strike(a, v, 10000, ctx, False, 0, 0, [])
+        self.assertEqual(before - guard.hp, 5000)
+        self.assertEqual(b.rule_hits['guard_1217_direct'], 1)
         self.assertEqual(a.hp, 1900)
         self.assertEqual(b.rule_hits['damage_vampirism'], 1)
 

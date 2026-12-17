@@ -111,7 +111,16 @@ class CorridorTest(unittest.TestCase):
         self.assertFalse(limit)  # 119 is a sudden-death boundary, not a turn limit.
         self.assertIn('clo|달 회랑|FLOOR 355', battle_end())
         sd = sudden_death()
-        self.assertEqual(sum(k.startswith('clo|') for k in sd['stages']), 2100)   # 10/29 패치: 1900 -> 2100(새 층 200개도 서든데스 연결)
+        # 27438453 회랑 추가 200층의 SuddenDeathId도 누락 없이 병합함(foe_extension.aux.sudden).
+        limits = {'달 회랑': 550, '별 회랑': 550, '태양 회랑': 550, '성간 회랑': 650}
+        expected = {f'clo|{tab}|FLOOR {i}' for tab, top in limits.items() for i in range(1, top + 1)}
+        self.assertEqual({k for k in sd['stages'] if k.startswith('clo|')}, expected)
+        self.assertTrue(all(sd['stages'][k] in sd['groups'] for k in expected))
+        # CLIENT_BATTLE_TEMPLET_CLOISTER.json:36602-39594,68145-70941,99488-102284,130831-133627.
+        for tab, top in limits.items():
+            for i in range(top - 49, top + 1):
+                key = f'clo|{tab}|FLOOR {i}'
+                self.assertEqual(sd['stages'][key], '404', key)
         b = Battle([unit()], waves, random.Random(7), sudden=sd['groups'][meta['sudden_death']])
         for turn, hp in [(36, 0), (42, 0), (119, 0), (120, -.1)]:
             b.global_turns = turn
