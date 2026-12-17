@@ -20,5 +20,5 @@ assert.deepEqual(Share.parse(Share.stringify({dp:d}),[],[]).dp.slots.map(s=>s?.k
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
 const payload=JSON.parse(html.match(/const D=(\{[^\n]+\});/)[1]);
 const lacy=payload.roster.find(u=>u.uid===1064),old=payload.roster.find(u=>u.uid===1049);
-assert(lacy.name.includes('버터플라이 드림'));assert.equal(lacy.guideStatus,'DB 미반영');assert.equal(lacy.img,'assets/savior/lacy-sun-assassin_face.webp');assert.equal(lacy.art,'');assert.notEqual(lacy.key,old.key);
+assert(lacy.name.includes('버터플라이 드림'));assert.equal(lacy.guideStatus,'DB 미반영');assert.equal(lacy.img,'assets/savior/lacy-sun-assassin_face.webp');assert.equal(lacy.art,'assets/savior/lacy-sun-assassin_art.webp');assert.notEqual(lacy.key,old.key);
 console.log('PASS two Lacy IDs, learned potentials, stats, direct slots, rendered roster');

@@ -193,15 +193,21 @@ def build(static, book):
         entry=dict(id=pot['PotenId'],n=tb.ko(pot['PotenName']),cat='고유',
                    d=clean_markup(tb.ko(pot['PotenDesc'])),role='전용',wcc=pot['CharacterCategoryNum'],lv=levels)
         book['dict']['pot']=[p for p in book['dict']['pot'] if p['id']!=pot['PotenId']]+[entry]
-    arcana=next(a for a in table(static,'ARCANA_TEMPLET') if a['ArcanaId']==7106401)
-    # 추천이 아니라 클라의 전용 아르카나 식별 정보. 여정 고유 보너스는 arcana_unique에서 생성한다.
-    # 27103103 ARCANA_EVENT_GROUP:847→JOURNEY_EVENT:17988/17995
-    # →JOURNEY_REWARD:6411/6413: 710640103의 보상 110640이 잠재력 11064임.
-    entry=dict(id=arcana['ArcanaId'],c=tb.ko(arcana['ArcanaTitle']),n=tb.ko(arcana['ArcanaName']),
-               g=arcana['ArcanaGrade'],cc=arcana['CharacterCategoryNum'],tag={'JST_POWER':'힘'}[arcana['ArcanaTag']],
-               cls={'ACT_SAVIOR':'구원자 전용'}[arcana['ArcanaClassTag']],
-               pt=[p for p in book['dict']['pot'] if p['id']==11064])
-    book['arcana']=[a for a in book['arcana'] if a['id']!=arcana['ArcanaId']]+[entry]
+    # 27438453 T/CLIENT_JOURNEY_EVENT_TEMPLET:17988-17995,18039-18046
+    # → CLIENT_JOURNEY_REWARD_TEMPLET:6411-6413,6425-6427. 여정 보상은 static 배포 표에서 제외됨.
+    events = table(static, 'ARCANA_EVENT_GROUP_TEMPLET')
+    arcanas = {a['ArcanaId']: a for a in table(static, 'ARCANA_TEMPLET')}
+    for aid, event, pid in ((7106401, 710640103, 11064), (7106501, 710650103, 11065)):
+        arcana = arcanas[aid]
+        if not any(e['ArcanaEventGroupId'] == arcana['ArcanaEventGroupId'] and
+                   e['JourneyEventGroupId'] == event for e in events):
+            raise ValueError(f'{aid}: 여정 보상 이벤트 {event} 연결 확인 필요')
+        pot = next(p for p in book['dict']['pot'] if p['id'] == pid)
+        entry = dict(id=aid, c=tb.ko(arcana['ArcanaTitle']), n=tb.ko(arcana['ArcanaName']),
+                     g=arcana['ArcanaGrade'], cc=arcana['CharacterCategoryNum'],
+                     tag={'JST_POWER':'힘', 'JST_HEALTH':'체력'}[arcana['ArcanaTag']],
+                     cls={'ACT_SAVIOR':'구원자 전용'}[arcana['ArcanaClassTag']], pt=[pot])
+        book['arcana'] = [a for a in book['arcana'] if a['id'] != aid] + [entry]
     return book
 
 

@@ -1,4 +1,4 @@
-"""미공개 1065: PC 클라 효과·이격 식별·습득 잠재력의 실행 회귀."""
+"""1065: PC 클라 효과·이격 식별·습득 잠재력의 실행 회귀."""
 import json
 import hashlib
 from pathlib import Path
@@ -15,6 +15,7 @@ from battlesim.starsavior.savior_ids import CLIENT_KEYS, PENDING_CLIENT_IDS, uid
 from battlesim.starsavior.parser import Skill
 from simkit import battle, unit
 
+_KEEP = {'guard_1217':'legacy', 'penetration_1217':'legacy'}
 KEY=CLIENT_KEYS[1065]
 MELODY='멜로디(해제불가)'
 
@@ -30,9 +31,10 @@ def setup(pots=(), **kw):
                   [unit('foe',hp=10**9,sa=50)],opts={'coop':False,'nova':False},**kw)
 
 class CarneliaTest(unittest.TestCase):
-    def test_identity_and_pending(self):
+    def test_public_identity(self):
         db=get_db();old,new=definition('carnelia'),definition()
-        self.assertEqual(bool(db.units[KEY].get('client_pending')),1065 in PENDING_CLIENT_IDS)
+        self.assertNotIn(1065,PENDING_CLIENT_IDS)
+        self.assertNotIn('client_pending',db.units[KEY])
         self.assertEqual([db.units[k]['id'] for k in ('carnelia',KEY)],[1005,1065])
         self.assertEqual([db.units[k]['cc'] for k in ('carnelia',KEY)],[1005,1005])
         self.assertEqual(db.units[KEY]['a'],'달')
@@ -49,7 +51,7 @@ class CarneliaTest(unittest.TestCase):
         for level,cd in ((1,8),(10,8)):
             for passive in (0,1):
                 d=definition(level=level,passive=passive)
-                d.immune=['스킬 쿨타임 증가']  # 미공개 1065 시작 효과의 강제 적용을 검증함.
+                d.immune=['스킬 쿨타임 증가']  # 1065 시작 효과의 강제 적용을 검증함.
                 b=battle([d],[unit('foe')]);a=b.allies[0]
                 b.fire(a,'battle_start',Ctx(a,a,None))
                 self.assertEqual(a.cd['궁극기'],cd if passive else 0)
@@ -100,7 +102,7 @@ class CarneliaTest(unittest.TestCase):
         if static is None:self.skipTest('STARSAVIOR_STATIC 필요')
         unlock=[r for r in table(static,'LIMIT_BREAK_TEMPLET') if r['UnitId']==1065 and r.get('UniquePassiveSkillId')]
         self.assertEqual([(r['LimitGrade'],r['UniquePassiveSkillId']) for r in unlock],[(1,'NKM_UNIT_S_DRESS_LANTERN_UNIQUE_PASSIVE')])
-        self.assertFalse(any(r['ArcanaId']==7106501 for r in table(static,'ARCANA_TEMPLET')))
+        self.assertTrue(any(r['ArcanaId']==7106501 for r in table(static,'ARCANA_TEMPLET')))
         cv=SaviorConverter(Tables(static))
         start=next(r for r in cv.tb.se.values() if r.get('m_BuffStrID')=='BI_HYPER_COOL_TURN_UP_FORCE'
                    and r.get('SkillCoolturnUpValue')==0 and 'DRESS_LANTERN' in r['m_SEStrID'])
@@ -123,7 +125,7 @@ class CarneliaTest(unittest.TestCase):
         # 시작 커밋 503457c에서 저장한 공개 standard 3판의 결과 해시. 새 값으로 갱신하지 않음.
         for want,party,enc in cases:
             for enabled in (False,True):
-                r=simulate(party,enc,{'n_runs':3,'seed':7,'build':'standard','mc':{'carnelia_1065':enabled}})
+                r=simulate(party,enc,{'n_runs':3,'seed':7,'build':'standard','rules_override':{**_KEEP,'carnelia_1065':enabled}})
                 sig={k:r[k] for k in ('outcome','per_unit')}
                 self.assertEqual(hashlib.sha256(json.dumps(sig,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),want)
 
@@ -172,8 +174,12 @@ class CarneliaTest(unittest.TestCase):
                 self.assertFalse(b.unsup)
         arcs={a['id']:a for a in get_db().main['arcana']}
         self.assertEqual(arcs[7100501]['n'],'꽃들에게 죽음을')
-        # 미공개 7106501 본체·여정 보상 연결은 현재 클라 표에 없음. 임의 생성 금지.
-        self.assertNotIn(7106501,arcs)
+        self.assertEqual((arcs[7106501]['n'],arcs[7106501]['tag']),('여명의 무도','체력'))
+        self.assertEqual([p['id'] for p in arcs[7106501]['pt']],[11065])
+        combat=json.loads((ROOT/'data/myinfo_combat.json').read_text(encoding='utf8'))
+        self.assertEqual(combat['arcana_unique']['7106501'],dict(
+            name='여명의 고동', arcanas={'7106501':'여명의 무도'}, status='journey'))
+        self.assertNotIn('삶의 감각',[p['n'] for p in arcs[7100501]['pt']])
 
     def test_nova(self):
         for slot in ('기본기','특수기','궁극기'):

@@ -138,13 +138,13 @@ class CoverageTests(unittest.TestCase):
 
     def test_new_arcana_unique_promotes_are_journey_only(self):
         data = combat.combat_data()['arcana_unique']
-        self.assertEqual(len(data), 51)
+        self.assertEqual(len(data), 52)
         self.assertTrue(all(row['status'] == 'journey' and row['arcanas'] for row in data.values()))
-        for aid in ('7102001', '7106101', '7106401'):
+        for aid in ('7102001', '7106101', '7106401', '7106501'):
             self.assertEqual(data[aid]['status'], 'journey')
             self.assertIn(aid, data[aid]['arcanas'])
         # Arcana ownership does not grant the event reward before it is learned.
-        u = {'arcana': [7102001, 7106101], 'gauntlet': {'potentials': []}}
+        u = {'arcana': [7102001, 7106101, 7106501], 'gauntlet': {'potentials': []}}
         self.assertEqual(combat.combat_input(u)['potentials'], [])
         u['gauntlet']['potentials'] = [[25004, 1, 0, 0]]
         self.assertEqual(combat.combat_input(u)['potentials'], [[25004, 1]])

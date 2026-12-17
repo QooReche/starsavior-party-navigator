@@ -1,4 +1,4 @@
-// 미공개 1065: 같은 계정의 두 카넬리아를 ID·키로 분리함.
+// 1065: 같은 계정의 두 카넬리아를 ID·키로 분리함.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const Stats=require('../myinfo_stats'),Reco=require('../myinfo_reco'),Direct=require('../direct_party'),Share=require('../share_state');
 const growth=require('../data/growth.json'),index=require('../data/saviors_index.json');
@@ -21,7 +21,7 @@ for(const who of [0,1]) {
 }
 assert.equal(book.dict.pot.find(p=>p.id===11065).wcc,1005);
 assert.equal(book.arcana.find(a=>a.id===7100501).cc,1005);
-assert(!book.arcana.some(a=>a.id===7106501)); // 미공개 아르카나 본체 행 없음.
+assert.deepEqual(book.arcana.find(a=>a.id===7106501).pt.map(p=>p.id),[11065]);
 assert.notEqual(skills[1005][0].n,skills[1065][0].n);
 assert.equal(skills[1065][0].n,'달의 전령');
 let d=Direct.empty();roster.forEach((u,i)=>d=Direct.edit(d,{type:'put',key:u.key,slot:i}));
@@ -36,4 +36,4 @@ assert.equal(fresh.el,'moon');assert.equal(fresh.guideStatus,'DB 미반영');
 assert.equal(fresh.img,'');assert.equal(fresh.art,'');assert(old.img);
 const reco=require('../data/savior_reco.json').saviors.find(s=>s.key===keys[1]);
 assert.deepEqual(reco.slots,[]);assert.deepEqual(reco.equipment,{});
-console.log('PASS unreleased Carnelia: two IDs, learned potentials, skills, direct/share slots, names, no image/recommendation');
+console.log('PASS Carnelia 1065: two IDs, learned potentials, skills, direct/share slots, names, no image/recommendation');

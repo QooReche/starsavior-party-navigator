@@ -34,7 +34,6 @@ class LacyTest(unittest.TestCase):
         db = get_db()
         self.assertEqual([db.units[k]['id'] for k in ('lacy', KEY)], [1049, 1064])
         self.assertEqual(db.units[KEY]['a'], '태양')
-        # 미공개 1065는 준비 브랜치에서 명시적으로 표시한 채 활성화함.
         self.assertEqual(bool(db.units[CLIENT_KEYS[1065]].get('client_pending')),1065 in PENDING_CLIENT_IDS)
         resolve = uid_resolver(json.loads((ROOT / 'data/saviors_index.json').read_text(encoding='utf8')))
         self.assertEqual([resolve(k, '레이시') for k in ('lacy', KEY)], [1049, 1064])
