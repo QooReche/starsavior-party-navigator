@@ -308,7 +308,7 @@ COND_KEYS = set(['사용 스킬', '추가발동 스킬', '추가발동 스킬이
                  '대상 효과 중첩수', '대상 약화효과 보유', '대상 강화효과 보유', '대상 강인도 없음', '대상 브레이크', '결과',
                  '대상 HP% 초과', '대상 HP% 미만', '대상 HP% 이상', '대상 HP% 이하', '적 처치', '적을 처치하지 못함', '내 턴', '자신 포함', '시전자 속성', '시전자가 보유',
                  '자신에게 약화효과 없음', '자신 약화효과 보유', '자신 강화효과 보유', '스킬 쿨타임 아님', '턴 유닛이 보유',
-                 '스킬 대상 유형', '단일 대상 공격', '대상 속성', '적 약화효과 보유', '적 강화효과 보유', '특정 효과 보유 적 존재',
+                 '스킬 대상 유형', '단일 대상 공격', '단일 적 대상 유형', '타격 기록 존재', '대상 속성', '적 약화효과 보유', '적 강화효과 보유', '특정 효과 보유 적 존재',
                  '턴 유닛 속성', 'EnemyAdjustType', 'NotEnemyAdjustType', 'IsTargetSuperArmor',
                  '피해 증가(조건부)', 'NotTargetPositiveBuff', 'NotEnemyPositiveBuff', 'ExistAllySpecificBuff', '이번 타격 격파', '대상 클래스'])
 
@@ -4355,6 +4355,16 @@ class Battle:
                 single = sk is not None and sk.is_attack and not sk.all
                 if single != (v == '예'):
                     return False
+            elif k == '단일 적 대상 유형':
+                # 미공개 1065: 대상 수가 아닌 클라 target enum을 검사함.
+                # client_members도 NSTT_REACT_ENEMY_TARGET을 '적 단일'로 정규화함.
+                single = sk is not None and sk.tg in ('적 단일', '반응 대상(적)')
+                if not self.mc['carnelia_1065'] or single != (v == '예'):
+                    return False
+            elif k == '타격 기록 존재':
+                # 미공개 1065의 AfterAllyAttack: NKM:9589-9621,10925-11017.
+                if not self.mc['carnelia_1065'] or bool(ctx.hit_targets) != (v == '예'):
+                    return False
             elif k in ('EnemyAdjustType', 'NotEnemyAdjustType'):   # 공격해 온 상대(시전자)의 속성이 v 인가(가정: 데이터 내부 키 이름)
                 same = ctx.src is not None and ctx.src.element == v
                 if same != (k == 'EnemyAdjustType'):
@@ -5148,7 +5158,7 @@ class Battle:
         if m:   # 스킬 쿨타임 N턴 증가: 대상의 쿨타임 있는 스킬 전부(assumed). 면역 「스킬 쿨타임 증가」면 무시
             explicit_slot = re.search(r'(기본기|특수기|궁극기) 쿨타임', rest)
             for x in self.resolve(owner, m.group(1), ctx) or []:
-                if '스킬 쿨타임 증가' in getattr(x.d, 'immune', ()):
+                if '스킬 쿨타임 증가' in getattr(x.d, 'immune', ()) and '강제 적용' not in rest:
                     continue
                 if x.side != owner.side and self._harm_evaded(x, ctx):
                     continue
@@ -5159,7 +5169,9 @@ class Battle:
                 for slot, sk in x.d.skills.items():
                     selected = explicit_slot[1] if explicit_slot else ln.eff.get('cd_slot')
                     if sk.cd and (not selected or slot == selected):
-                        up = x.cd.get(slot, 0) + int(m.group(2))
+                        amount = int(m.group(2))
+                        # 미공개 1065의 시작 궁극기: 클라 cool-up 0은 최대 쿨로 설정함.
+                        up = sk.cd if amount == 0 and self.mc['carnelia_1065'] else x.cd.get(slot, 0) + amount
                         if up > sk.cd:
                             # PC 26752678 OBF_18296(NKM:2043-2058)·OBF_32846(3100-3117): 증가 뒤 값은 그 칸 최대 쿨(OBF_14012)을 넘지 않음.
                             up = sk.cd
