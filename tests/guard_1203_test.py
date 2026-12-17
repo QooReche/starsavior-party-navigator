@@ -17,7 +17,7 @@ from tools.tables import rows, table
 def setup(mode='client'):
     b = battle([unit('attacker', skills=[dict(slot='궁극기',dm=100,all=True)])],
                [unit('guard',df=0),unit('less',df=0),unit('target',df=0)],
-               mc={'guard_1203':mode,'toughness':'off'}, break_skill={'name':'행성 정화','level':1})
+               mc={'guard_1217':'legacy','guard_1203':mode,'toughness':'off'}, break_skill={'name':'행성 정화','level':1})
     give(b.foes[0],'수호',{'피해 분담(수호)':50})
     give(b.foes[1],'수호',{'피해 분담(수호)':20})
     return b
