@@ -52,10 +52,27 @@ def build_kinds(dbm, overrides):
     return kinds
 
 
+def update_foes(src):
+    if os.path.exists(os.path.join(ROOT, "rawdata", "foe.js")):
+        if os.environ.get('STARSAVIOR_STATIC'):
+            run(os.path.join('tools', 'build_foe_immunity.py'))
+        run(os.path.join("tools", "build_foe.py"))
+        run(os.path.join("tools", "build_gimmicks.py"), "--savior", src)
+        run(os.path.join("tools", "pack_gimmicks.py"))
+        run(os.path.join("tools", "sim_damage.py"), "index", "--out", os.path.join(ROOT, "tools", "raw", "damage_index.json"))
+        run(os.path.join("tools", "pack_damage.py"))
+    else:
+        print("rawdata/foe.js 없음 -> 적 정보(data/foe_stages.json)는 그대로 둠")
+
+
 def main():
     low_priority()
     args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] != "--sim-workers"]
     src = os.path.abspath(args[0]) if args else os.path.join(ROOT, "rawdata", "databook_main.json")
+    if '--foe-only' in sys.argv:
+        update_foes(src)
+        run(os.path.join("tools", "build_quick_data.py"))
+        return
     if os.environ.get('STARSAVIOR_STATIC') and not args:
         run(os.path.join('tools','build_savior_client.py'))
     old_syn = load(os.path.join(ROOT, "data", "synergy_pairs.json"))
@@ -74,16 +91,7 @@ def main():
 
     run("synergy_tags.py", src)
     run(os.path.join("tools", "build_synergy_pairs.py"), src)
-    if os.path.exists(os.path.join(ROOT, "rawdata", "foe.js")):
-        if os.environ.get('STARSAVIOR_STATIC'):
-            run(os.path.join('tools', 'build_foe_immunity.py'))
-        run(os.path.join("tools", "build_foe.py"))
-        run(os.path.join("tools", "build_gimmicks.py"), "--savior", src)
-        run(os.path.join("tools", "pack_gimmicks.py"))
-        run(os.path.join("tools", "sim_damage.py"), "index", "--out", os.path.join(ROOT, "tools", "raw", "damage_index.json"))
-        run(os.path.join("tools", "pack_damage.py"))
-    else:
-        print("rawdata/foe.js 없음 -> 적 정보(data/foe_stages.json)는 그대로 둠")
+    update_foes(src)
 
     new_syn = load(os.path.join(ROOT, "data", "synergy_pairs.json"))
     key = lambda p: (p["a"], p["b"], p["type"])
