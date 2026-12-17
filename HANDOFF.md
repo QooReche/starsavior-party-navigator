@@ -1,27 +1,28 @@
 # 인수인계
 
-갱신 2026-12-03(12/03 게임 패치 반영 — 빌드 27103103). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
+갱신 2026-12-17(12/17 게임 패치 반영 — 빌드 27438453). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
 
 ## 다시 꺼낼 때 (11/24 마무리 — 신규 구원자·잠재력·콘텐츠·보스 패치 대응)
 
 11/24에 활발한 개발을 멈추고 정리했음. 마지막 배포 = `e3b7275`(main = GitHub Pages). 다음은 게임 패치가 나올 때 시작점.
 1. **최신 받기**: 이 저장소·`starsavior-static-data`(비공개)·`starsavior-myinfo`·`starsavior-packet-ref` 를 `git pull`. 다른 PC면 [docs/PORTING.md](docs/PORTING.md) §1~§3·§5.
-2. **클라 재추출·디컴파일**(게임 PC): static-data `DECOMPILE.md`·`INDEX.md` 2b → 표 갱신. 전투 코드 차이는 직전 빌드 디컴파일(`E:\AI_mk2\_builds\26752678\decomp`·`rebuild`, 도구 `E:\AI_mk2\_env\tools\ilspy`·`dotnet`)과 대조(11/19 방식, HISTORY «11/19 패치 대조»).
+2. **클라 재추출·디컴파일**(게임 PC): static-data `DECOMPILE.md`·`INDEX.md` 2b → 표 갱신. 전투 코드·표 차이는 `<workspace>\_env\tools\patch-pipeline` 의 `run.ps1 -New <새 buildid> -Old <직전 buildid>`(디컴파일·난독화 정렬·코드 diff·`patch_report.md`, 결과 `<workspace>\_builds\<buildid>\`)로 뽑음(12/17 사용).
 2-1. **내 정보 추출 스키마**: `starsavior-myinfo` 에서 `tools/gen_schema.py` 로 새 디컴파일 스키마를 만들어 `tools/schema_diff.py` 로 내장 스키마와 대조, 차이가 있으면 내장 교체·`$BuildLabel` 갱신(12/03 LOGIN_ACK 필드 추가로 추출 실패 사례, 절차 `docs/FORMAT.md`).
 3. **신규 구원자·잠재력**: PORTING §4 «패치 때마다 먼저 확인» — 가이드 DB `SAVIORS` 확인 → `savior_reco.json`·`saviors_index.json`·그림(자동 갱신 안 됨, 10/29 누락 사고) → `tools/fetch_sources.py` → `tools/update.py` → `--static` 빌더(연쇄 피해 `build_chain_damage.py`·`build_auto_skill.py`). 잠재력 목록은 `tools/potential_catalog.py`. 새 문구가 엔진에 안 맞으면 미지원 관문(`tools/unsupported_allowlist.py --diff`)에 뜸 → 클라 근거로 확정하거나 사유 등록.
 4. **신규 콘텐츠·보스**: 일반 스테이지 적은 `tools/build_foe*.py`(격전 `build_foe_clash`, 코스모 `build_foe_cosmo`) → `update.py`. 시즌제는 PORTING §4-1 길드(11/25부터 시즌 보관 `data/guild_seasons/<id>.json` + 현재 시즌 `data/guild_current.json`, `guild_defense.json` 은 생성 사본 — 새 시즌 = `tools/build_guild_seasons.py` 추출 → 현재 시즌 전환 → `tools/build_guild_sim.py` → 시험)·§4-2 코스모(`tools/build_cosmo_raid.py --season`, 새 `SET_NN`·`BOSS_SCRIPT_KEY`). 새 콘텐츠 종류는 `party_contents.json`.
-5. **검증·배포**: `tools/build_simpack.py`(엔진 고쳤으면) → `python -X utf8 -I tools/run_tests.py`(11/28 322통과) → e2e `tests/e2e/test_page.py`(11/28 79/79 — `test_ux_step12` 간헐 실패는 화면 밖 지연 로딩 그웬 그림을 검사에 넣던 시험 판정 문제로 11/28 고침) → `build_party_html.py index.html` → 커밋·푸시. 페이지 «업데이트 내역»(`#update-history`, 마지막 11/21)과 상단 공지(`data-k="update-notice"`, 11/19) 날짜도 갱신.
+5. **검증·배포**: `tools/build_simpack.py`(엔진 고쳤으면) → `python -X utf8 -I tools/run_tests.py`(11/28 322통과) → e2e `tests/e2e/test_page.py`(11/28 79/79 — `test_ux_step12` 간헐 실패는 화면 밖 지연 로딩 그웬 그림을 검사에 넣던 시험 판정 문제로 11/28 고침) → `build_party_html.py index.html` → 커밋·푸시. 페이지 «업데이트 내역»(`#update-history`)과 상단 공지(`data-k="update-notice"`) 날짜도 갱신(둘 다 마지막 12/17).
 6. **공지 글**: 아카라이브 패치 원고 = `E:\AI_mk2\_records\아카라이브-공지\패치내역_YYYYMMDD_*.txt`(마지막 게시 = 12/03 `패치내역_20261203_붙여넣기용.txt` — 다음 공지는 12/04 변경분부터). 그웬 그림 사본 = `<바탕화면>\그웬\사이트그림_1124`.
 - 작업 PC가 느리면 작업자 2개·한 번에 하나씩(11/24 강제 종료 사고). 사용량 기록 = `E:\AI_mk2\_records\token-usage\`(10/20~11/24 약 212시간, 토큰 76억).
 - 11/24 정리로 옮긴 임시 폴더(`_inbox`·`_calibration_keys`·`_forced_gen`·옛 `star-savior-decompiled`·저장소 `_tmp`) 은 PM 지시로 11/24 삭제함(옛 3월판 디컴파일본 포함 — 근거는 static-data `decompiled/`).
 
 ## 현재 상태
 
-- **12/03 패치(빌드 27103103)**: static-data `decompiled/`·표 27103103 으로 갱신(언어별 문자열 `hard/STRING_*_KOR` 등). 반영 범위·근거는 [패치 반영](docs/patch_1203.md)·[기존 콘텐츠 후속 대조](docs/patch_1203_content.md)·HISTORY 2026-12-03.
-  - 코스모 기본 시즌 = 1024(데모라이기스 : 알파·밤의 절망·카넬리아). 보스마다 단계 행 수가 가변(`steps[]` 의 `step`=표 Step, `stage`=전투 스크립트 번호, `difficultyGroup`), 1024 는 Step 1 하나·난이도 그룹 배율·별의 도전 EX 해금 필요(화면 «EX 해금 가정»). 세 보스 모두 클라 표 직행 `client` 어댑터(`battlesim/starsavior/client_members.py`, 스위치 `client_se_27103103`), 밤의 절망 SE 35개 구현. 보관 시즌 1022·1023 은 legacy 결과 그대로. 상세 `docs/cosmo_raid.md`.
-  - 신규 구원자 «버터플라이 드림 : 레이시»(1064, 키 `lacy-sun-assassin`) = 클라 표 직행 빌더 `tools/build_savior_client.py`. 기존 레이시(`lacy`, 1049)와 키·unit id·부제로 구분, 전용 아르카나·고유 잠재력은 클라가 카테고리 1049 기준이라 습득 잠재력 11064 는 두 레이시 모두에 적용. 가이드 DB 미등록 → 추천 세팅만 «DB 미반영».
-  - 엔진: 광역 공격 수호 분배(`guard_1203`), 적 면역 클라 ImmuneInfo 간접 참조(`data/foe_immunity.json`, 회랑 공허절멸자).
-  - 미공개 1065 카넬리아(나이트 폴 이브, 배너 없음)는 넣지 않았음 — 별도 브랜치에서 미리 만들고 픽업 배너 확인 전엔 main 에 넣지 않음.
+- **12/17 패치(빌드 27438453)**: static-data `decompiled/`·표 27438453 으로 갱신. 반영 범위·근거는 [구원자·공통 피해식](docs/patch_1217.md)·[작전·회랑·코스모](docs/patch_1217_content.md)·HISTORY 2026-12-17. 직전 12/03 반영은 [patch_1203](docs/patch_1203.md)·[patch_1203_content](docs/patch_1203_content.md).
+  - 코스모 기본 시즌 = 1025(프리즘 시즌 10, 데모라이기스 : 알파·올베로스·티리아, Step 1 하나·EX 해금 가정). 올베로스 하수인 소환·초즌 재선정, 티리아 인형·시계바늘 처리. 1024 는 보관 시즌(`data/cosmo_seasons/1024.json`). 상세 `docs/cosmo_raid.md`.
+  - 신규 구원자 «나이트폴 이브 : 카넬리아»(1065, 키 `carnelia-moon-striker`) 공개 — 기존 카넬리아(1005)와 키·유닛·스킬 분리, 전용 아르카나 «여명의 무도»(7106501 → 잠재력 11065). 레이시 1064 밸런스(궁극기 계수·자동 회복·속도 증가 2턴·노바 = 상급 공격력 증가). 두 구원자 가이드 DB 미등록 → 추천 세팅만 «DB 미반영».
+  - 콘텐츠: 작전 46~50섹터 180개, 성간 회랑 601~650·태양/달/별 501~550(`data/foe_extension.json`, `tools/build_foe_extension.py`), 보스 공용 패시브 12~16(스위치 `boss_passive_1217`). 오버로드 큐브 6주차는 시뮬 대상 밖.
+  - 엔진: 광역 수호 분담을 본 타격 기본 피해에 합산·대상 정렬 수호자 맨 뒤(`guard_1217`), 방어 관통 저항 차감·관통 100% 상한 제거(`penetration_1217`), 확정 치명타면 치명 추첨 생략. 알려진 차이: 다단 광역 분담은 시전·대상별 합산 근사(patch_1217 «알려진 차이»).
+  - 시험은 static-data 27438453 기준(근거 줄 번호 갱신). 전체 시험이 메모리 부족으로 끊기면 파일별로 차례로 실행.
 
 - **일반 추천 학습 선별 합집합 U360(11/28, 기본 켬)**: 빠른 계산이 전 팀 «못 깸»일 때 «후보 전체 훑기»(풀 24명 조합 전수 1판)는 그대로 두고, 보유 전원 표본 학습(`cosmo_learned.js` 재사용)으로 고른 풀 밖 예측 상위 360팀을 실제 1판 돌려 함께 승격. 설정 `party_contents.json` `recommendation.learnedUnion`(value false 면 옛 경로와 완전히 같음), 구현 `recommend_learned.js`·`recommend_runtime.js`. 근거(실계정 1개·3곳): 회랑 2곳은 F 와 같은 1위, 작전 44-6 은 풀 밖 팀으로 +20~+45%, 브라우저 시간 1.05~1.29배·메모리 약 +11%(`docs/learned_reco_measure.md`). 제품 경로가 측정과 같은 팀·판 수를 고름(`tools/learned_reco_product_check.py`). 다른 계정 자료가 생기면 같은 도구로 재측정.
 
