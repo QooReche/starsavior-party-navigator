@@ -16,4 +16,4 @@ def cosmo_season(season=1023):
 
 
 # These oracles predate the December combat changes. Never recapture their hashes.
-KEEP_RULES = {'guard_1203': 'legacy', 'client_se_27103103': False}
+KEEP_RULES = {'guard_1217': 'legacy', 'guard_1203': 'legacy', 'client_se_27103103': False}

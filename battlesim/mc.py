@@ -850,7 +850,7 @@ class Ctx:
     __slots__ = ('owner', 'src', 'skill', 'extra', 'targets', 'target', 'inc', 'atkp', 'cr', 'cd', 'pen', 'eh', 'crit',
                  'kill', 'coop_used', 'heal_give', 'heal_recv', 'local', 'nb', 'hit_victim', 'acc', 'evaded', 'recv_by',
                  'local_by', 'inc_role', 'tough', 'tough_fixed', 'inc_break', 'force_crit', 'via', 'parent', 'hit_targets',
-                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism', 'shared_guard', 'shared_raw')
+                 'crit_targets', 'break_targets', 'markers', 'dead_targets', 'tough_targets', 'vamp_damage', 'guild_bridal_targets', 'end_targets', 'hit_vampirism', 'shared_guard', 'shared_raw', 'hit_results')
 
     def __init__(self, owner, src, skill, extra=False):
         self.owner, self.src, self.skill, self.extra = owner, src, skill, extra
@@ -863,6 +863,7 @@ class Ctx:
         self.dead_targets = set()
         self.vamp_damage = defaultdict(float)
         self.hit_vampirism = 0.0
+        self.hit_results = None
         self.targets, self.target = [], None
         self.inc = self.atkp = self.cr = self.cd = self.pen = self.eh = self.acc = 0.0
         self.tough = self.tough_fixed = self.inc_break = 0.0   # P5 「이번 스킬에만」 강인도 (고정) 피해·브레이크 대상 피해 증가
@@ -2897,7 +2898,8 @@ class Battle:
 
     def deal(self, a, ctx):
         sk = ctx.skill
-        if self.mc['guard_1217'] == 'client':
+        combined = self.mc['guard_1217'] == 'client'
+        if combined:
             # OBF_16099 marks only the last receiver for accumulation. Even
             # a filtered multi-target list gets the team's guardian appended.
             ctx.shared_guard, ctx.shared_raw = None, 0.0
@@ -2941,21 +2943,23 @@ class Battle:
         if old_pen:
             pen = min(1.0, max(0.0, pen))
         ctx.crit = False
-        prepared = None
         rates = [ln.eff['rate'] for ln in self.lines_of(a)
                  if ln.eff['kind'] == 'hit_vampirism' and ln.eff['slot'] == sk.slot]
-        if rates:
-            # NSEAT_HIT is fired once AFTER collecting every target result,
-            # BEFORE any damage (15668-15687). MyAttackHit tests ANY result.
-            prepared = {}
+        if rates or (combined and len(ctx.targets) > 1):
+            # 27438453 NKM:8338-8360,15823-15868. NSEAT_HIT 전에 전원 판정.
+            # 개별 분담으로 수신자의 판정이 바뀌면 뒤의 본 타격도 그 값을 읽음.
+            ctx.hit_results = {}
             for v in ctx.targets:
                 if v.dead:
                     continue
                 ev = self.evade_rate(a, v, ctx)
                 evaded = ev > 0 and self.R(a.side).random() < ev
                 crit = not evaded and (self.R(a.side).random() < min(1.0, cr + ctx.local_by[v]['cr']) or ctx.force_crit)
-                prepared[v] = (evaded, crit)
-            if any(crit for _, crit in prepared.values()):
+                ctx.hit_results[v] = (evaded, crit)
+                if combined:
+                    v.hit_evaded = evaded
+        if rates:
+            if any(crit for _, crit in ctx.hit_results.values()):
                 ctx.hit_vampirism = sum(rates)
             self.rule_hits['potential_11026_vampirism'] += 1
         # build 26610546 NKM:15669-15689: remember all skill victims before
@@ -2987,8 +2991,8 @@ class Battle:
             ctx.target = v
             # 회피하면 치명 없음·감소 합 +50%·해당 시점의 비강제 약화 거부.
             by = ctx.local_by[v]
-            if prepared is not None:
-                evaded, crit = prepared[v]
+            if ctx.hit_results is not None:
+                evaded, crit = ctx.hit_results[v]
             else:
                 ev = self.evade_rate(a, v, ctx)
                 evaded = ev > 0 and self.R(a.side).random() < ev
@@ -3124,6 +3128,14 @@ class Battle:
                 shared_normal = w is guard
                 if combined and shared_normal:
                     w.hit_evaded = False
+                    ctx.evaded.discard(w)  # 이미 본 타격을 받은 경우도 약화 거부 해제(NKM:4620-4627)
+                    if ctx.hit_results is not None:
+                        ctx.hit_results[w] = (False, False)  # NormalHit(NKM:18340-18346)
+                    # 본 타격 뒤 분담을 받았으면 대기 중인 피격 반응도 NormalHit를 봄.
+                    for victim, pending in reactions:
+                        if victim is w:
+                            pending.crit = False
+                            pending.evaded.discard(w)
                     self.rule_hits['guard_1217_direct'] += 1
                 # OBF_17222 is called separately for a direct share (NKM:17939,18072).
                 roll = self.rand(a.side) if combined and shared_normal else r

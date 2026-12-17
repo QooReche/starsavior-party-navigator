@@ -142,6 +142,45 @@ class Patch1217(unittest.TestCase):
         self.assertEqual([u.taken for u in (v,w,g)], [231+92+138,370,555])
         self.assertEqual(b.rule_hits['guard_1217_direct'],2)
 
+    def test_reselected_guard_normal_hit(self):
+        # 타격 순서는 v → w → g. v 또는 w의 피격 직전에 다른 한 명이 수호를 넘겨받음.
+        for before, evade in ((False, True), (False, False), (True, True), (True, False)):
+            with self.subTest(share_before_main=before, initially_evaded=evade):
+                b = guarded()
+                a, (g, v, w) = b.allies[0], b.foes
+                ctx = Ctx(a, a, a.d.skills['궁극기'])
+                ctx.targets, ctx.target = [v, w, g], v
+                trigger, receiver = (v, w) if before else (w, v)
+                ctx.local_by[receiver]['cr'] = 1
+                a.d.stats['cd'] = 10000
+                fire = b.fire
+                rolled = []
+                at_change = []
+                def rate(src, x, c):
+                    rolled.append(x)
+                    return int(x is receiver and evade)
+                def change(x, event, c):
+                    fire(x, event, c)
+                    if x is trigger and event == 'prehit_self':
+                        at_change.extend(rolled)
+                        g.eff.pop('수호')
+                        b.dirty(g)
+                        give(receiver, '수호', {'피해 분담(수호)':20})
+                with patch.object(b, 'fire', change), patch.object(b, 'evade_rate', rate), \
+                     patch.object(b, 'reaction_skills', wraps=b.reaction_skills) as react:
+                    b.deal(a, ctx)
+                self.assertEqual(b.rule_hits['guard_1217_direct'], 2)
+                # 먼저 맞았으면 본 타격 피해는 유지. 뒤에 맞으면 회피·치명 모두 NormalHit로 교체.
+                prior_hit = 115 if evade else 462
+                self.assertEqual(receiver.taken, 92 + 462 + 92 if before else prior_hit + 92 + 138)
+                self.assertFalse(receiver.hit_evaded)
+                self.assertFalse(b._evade_rejects(a, receiver, ctx))
+                self.assertNotIn(receiver, ctx.evaded)
+                self.assertEqual([c.args[3:] for c in react.call_args_list if c.args[0] is receiver],
+                                 [(False, False)])
+                self.assertEqual(at_change, [v, w, g])
+                self.assertEqual(rolled, at_change)
+
     def test_single_normal_recipient(self):
         b = battle([unit('a', cr=10000)], [unit('v',df=0),unit('g',df=0)])
         a,(v,g) = b.allies[0],b.foes
