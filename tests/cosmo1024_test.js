@@ -1,6 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const G=require('../data/cosmo_raid.json'),C=require('../cosmo_raid'),D=require('../cosmo_direct'),S=require('../cosmo_search');
+const archive=JSON.parse(fs.readFileSync(__dirname+'/../data/cosmo_seasons/1024.json','utf8'),
+ (_,v)=>v&&v.$module?{...require('../data/boss_modules/'+v.$module+'.json'),...v}:v);
+const G=archive,C=require('../cosmo_raid'),D=require('../cosmo_direct'),S=require('../cosmo_search');
 const season={id:G.season.id,levelMax:18,bosses:G.bosses};
 const keys=['gwen','fei','amora','tyria'],roster=keys.map(key=>({key,cls:'캐스터'}));
 const results=Object.fromEntries(keys.map(key=>[key,{power:1000,stats:{atk:1000},combat:{}}]));

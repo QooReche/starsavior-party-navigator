@@ -213,6 +213,7 @@ def build(T, season_id, game_build):
     eff_rows = {r['BattleEffectId']: r for r in load(T / 'CLIENT_BATTLE_EFFECT_TEMPLET.json')}
     se_battle = {r['m_SEStrID']: r for r in load(T / 'CLIENT_SE_TEMPLET_BATTLE_EFFECT.json')}
     effects = {}
+    effect_tables = None
 
     cond_rows = {x['Id']: x for x in load(T / 'plain' / 'SKILL_CONDITION_TEMPLET.json')}
 
@@ -227,6 +228,7 @@ def build(T, season_id, game_build):
         return out
 
     def effect(eid):
+        nonlocal effect_tables
         if eid in effects:
             return
         e = eff_rows[eid]
@@ -308,12 +310,14 @@ def build(T, season_id, game_build):
                      and c['MyEffectiveDamageStart']['EnemyPositiveBuff'] is True and c['MyEffectiveDamageStart']['BuffCountLess'] > 0,
                      'few_buff_guard SE·조건 구조 변경')
                 params = {'pct': se['Stats'][0]['NKM_STAT_TYPE_RATE'] // 100, 'maxBuffs': c['MyEffectiveDamageStart']['BuffCountLess']}
-        if kind is None and season_id == 1024:
+        if kind is None and season_id in (1024, 1025):
             from tools.build_foe_cosmo import ClientTables
             from tools.build_foe_clash import SeConverter
             from tools.client_se import convert_skill
-            tb = ClientTables(T)
-            tb.se.update(se_battle)
+            if effect_tables is None:
+                effect_tables = ClientTables(T)
+                effect_tables.se.update(se_battle)
+            tb = effect_tables
             conv = SeConverter(tb)
             conv.native = True
             ef, gl, entries = convert_skill(tb, conv, {'SkillLevelSE': e['BattleEffectSeStrId']})
@@ -381,7 +385,7 @@ def build(T, season_id, game_build):
         name = plain(r3['BattleName'])
         sim = cosmo_adapter(key) != 'stage' or all(databook_stage_ok(name, s['stage']) for s in steps)
         adapter, blockers = cosmo_adapter(key), []
-        if season_id == 1024:
+        if season_id in (1024, 1025):
             adapter = 'client'
         # Single API steps may use a different databook stage. Validate that
         # bridge, then fall back to exact client extraction if it does not match.
@@ -394,7 +398,7 @@ def build(T, season_id, game_build):
                 sp = script['Waves'][0]['TeamBSpawnList']
                 if season_id == 1024 and cosmo_adapter(key) == 'stage':
                     st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
-                if adapter == 'stage':
+                if adapter == 'stage' or (season_id == 1025 and cosmo_adapter(key) == 'stage'):
                     try:
                         st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
                     except (KeyError, ValueError) as ex:
@@ -405,8 +409,18 @@ def build(T, season_id, game_build):
                     script = load(T / 'plain' / battle['BattleTempletFileName'].replace('.txt', '.json'))
                     sp = script['Waves'][0]['TeamBSpawnList']
                     st['waves'], failed = client.extract_wave(sp, battle['BattleLevel'])
+                    # fe93306 reordered the databook adjustment keys. The 1024
+                    # archive embedded the previous order, with no indexed variants.
+                    if season_id == 1024:
+                        for wave in st['waves']:
+                            for member in wave:
+                                d = member.get('definition')
+                                if d and not d['x']:
+                                    d['ak'] = sorted(d['ak'], key=lambda k: k[1] == 'NST_SUPER_ARMOR')
                     st['deck'] = battle.get('DeckSlotMax', 'BATTLE_SLOT_4')
                     blockers.extend(failed)
+                    if summons := list(client.summons(sp, battle['BattleLevel'])):
+                        st['summons'] = summons
             sim = not blockers
         bosses.append(dict(key=key, name=name, sim=sim,
                            simNote=None if sim else '%s은(는) 공개 데이터북에 적 정의(스킬·패턴)가 없어 아직 계산할 수 없음' % name, raidGroupId=gid, element=boss_meta['element'], role=boss_meta['role'],
@@ -552,6 +566,7 @@ def main():
     ap.add_argument('--end', default=None, help='공지로 확인한 플레이 종료(ISO). 결산 중에는 플레이 불가라 게이트는 이 값을 «종료»로 본다')
     ap.add_argument('--settle-end', default=None, help='결산 종료(ISO, 기록용)')
     ap.add_argument('--period-src', default='notice', help='날짜 출처 표시(기본 notice)')
+    ap.add_argument('--notice-url')
     ap.add_argument('--start-note', default=None, help='점검 종료 예정 시각 등 시작 날짜의 한계')
     a = ap.parse_args()
     low_priority()
@@ -603,6 +618,8 @@ def main():
         out['season'].update(start=a.start, end=a.end, settleEnd=a.settle_end, src=[a.period_src])
         if a.start_note:
             out['season']['startNote'] = a.start_note
+    if a.notice_url:
+        out['sources']['notice'] = dict(name='코스모 게이트 시즌 공지', url=a.notice_url)
     save_season(out, a.out)
     print('저장', a.out, '보스', [b['key'] for b in bosses], '효과', len(effects))
 

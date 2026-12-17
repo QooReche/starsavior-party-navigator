@@ -289,6 +289,12 @@ def client_model_waves(b, cfg, st, row, src):
     for wave in waves:
         for d in wave:
             d.cosmo = dict(cfg, isBoss=d.boss)
+    for group in st.get('summons', []):
+        owner = next(d for d in waves[0] if d.game_slot == group['owner'])
+        members = client_member_waves(dict(group, deck=st['deck']), cfg, lambda s: s, 'cosmo', src)[0]
+        for d in members:
+            d.cosmo = dict(cfg, isBoss=False)
+        owner.summon_groups = [dict(slots=[dict(pos=d.game_slot, foe_def=d) for d in members])]
     return waves
 
 

@@ -1,9 +1,9 @@
 {
-  "source": "PC 27103103 시즌 1024 관문 고정 조건. 공개 standard 편성만 사용함. 밤의 절망을 포함한 세 보스를 실제 전투로 검사함. 길드 표본은 기존 공개 표본을 유지함.",
+  "source": "PC 27438453 시즌 1025 관문 고정 조건. 공개 standard 편성만 사용함. 올베로스을 포함한 세 보스를 실제 전투로 검사함. 길드 표본은 기존 공개 표본을 유지함.",
   "bosses": [
     "demoraigis_alpha",
-    "night_despair",
-    "carnelia"
+    "olbers",
+    "tyria"
   ],
   "fill": [
     "carmen",
@@ -41,7 +41,7 @@
       }
     },
     {
-      "encounter": "night_despair",
+      "encounter": "olbers",
       "party": [
         "carmen",
         "asherah-order-striker",
@@ -51,7 +51,7 @@
       "leader": 0,
       "spec": {
         "cosmo_raid": {
-          "boss": "night_despair",
+          "boss": "olbers",
           "step": 1,
           "level": 18
         }
@@ -64,7 +64,7 @@
       }
     },
     {
-      "encounter": "carnelia",
+      "encounter": "tyria",
       "party": [
         "white-pearl-luna",
         "lydia",
@@ -74,7 +74,7 @@
       "leader": 0,
       "spec": {
         "cosmo_raid": {
-          "boss": "carnelia",
+          "boss": "tyria",
           "step": 1,
           "level": 8
         }

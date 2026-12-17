@@ -55,7 +55,10 @@ def pack_cosmo(value, root=ROOT):
         definition = {k: boss.pop(k) for k in fields if k in boss}
         boss.update(register('cosmo', definition, root))
         for step in boss.get('steps', []):
-            for wave in step.get('waves', []):
+            waves = list(step.get('waves', []))
+            for group in step.get('summons', []):
+                waves.extend(group['waves'])
+            for wave in waves:
                 for member in wave:
                     if '$module' not in member:
                         definition = {k: member.pop(k) for k in MONSTER_FIELDS if k in member}

@@ -1,0 +1,251 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     30000,
+     2630,
+     1000,
+     0,
+     2000,
+     3500,
+     17000,
+     7000,
+     0,
+     4
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "시계태엽 인형",
+    "r": "스트라이커",
+    "el": "태양",
+    "g": "일반",
+    "k": "충격",
+    "sk": [
+     0,
+     1
+    ],
+    "im": [],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_DOLL_BOMBER_COSMO_ATTACK",
+    "sl": "기본기",
+    "n": "태엽 감기",
+    "ty": "액티브",
+    "tg": "자신",
+    "cd": 0,
+    "ab": 0,
+    "d1": "마법이 걸린 시계 태엽을 감습니다. 공격력이 가장 높은 아군 대상의 행동 게이지를 50% 증가시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 아군 1명(자동 지정)에게 행동 게이지 50%p 증가"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DOLL_BOMBER_BLACK_COSMO_ATTACK_01",
+      "ef": "[스킬 사용 후] 아군 1명(자동 지정)에게 행동 게이지 50%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_AUTO_ALLY_ONE",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "auto": {
+        "one": true,
+        "ally": true,
+        "f": [
+         "not_self",
+         "high_atk"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_DOLL_BOMBER_COSMO_PASSIVE",
+    "sl": "패시브",
+    "n": "되감기",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "속도가 0으로 고정됩니다. 아군 혹은 적 누군가 턴 종료 시 자신의 행동 게이지를 25% 증가시킵니다. 피격 시 자신의 행동 게이지가 0%로 초기화됩니다.",
+    "ef": [
+     "[턴 시작 시] (조건: 아군 턴 시작 시) 자신에게 행동 게이지 25%p 증가",
+     "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 25%p 증가",
+     "[피해 처리 후] 자신에게 행동 게이지가 0%보다 높으면 0%로 낮춤"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DOLL_BOMBER_BLACK_COSMO_PASSIVE1_01",
+      "ef": "[턴 시작 시] (조건: 아군 턴 시작 시) 자신에게 행동 게이지 25%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DOLL_BOMBER_BLACK_COSMO_PASSIVE1_02",
+      "ef": "[턴 시작 시] (조건: 적 턴 시작 시) 자신에게 행동 게이지 25%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DOLL_BOMBER_BLACK_COSMO_PASSIVE1_03",
+      "ef": "[피해 처리 후] 자신에게 행동 게이지가 0%보다 높으면 0%로 낮춤",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 초기화",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [
+   [
+    "기본기",
+    "[스킬 사용 후] 아군 1명(자동 지정)에게 행동 게이지 50%p 증가",
+    {
+     "one": true,
+     "f": [
+      "not_self",
+      "high_atk"
+     ],
+     "ally": true
+    }
+   ]
+  ],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "시계태엽 인형",
+ "role": "스트라이커",
+ "element": "태양"
+}

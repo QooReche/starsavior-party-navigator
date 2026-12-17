@@ -58,6 +58,20 @@ class CosmoMembers(ClientMembers):
             members.append(member)
         return [members], blockers
 
+    def summons(self, spawn, level):
+        for sp in spawn:
+            tb = self.tb
+            ids = {tb.se[e]['SummonGroupId'] for sid in tb.units[sp['UnitStrId']]['m_listSkill']
+                   for lv in tb.level[tb.skill[sid]['SkillLevelGroup']] for e in lv.get('SkillLevelSE', [])
+                   if tb.se[e].get('SummonGroupId')}
+            if len(ids) > 1:
+                raise ValueError('한 유닛의 여러 소환 그룹 선택 미확인')
+            for gid in ids:
+                waves, failed = self.extract_wave(tb.summon[gid]['SummonData'], level)
+                if failed:
+                    raise ValueError(failed)
+                yield dict(owner=sp['SpawnPosIndex'], group=gid, waves=waves)
+
     def verify_stage(self, name, stage, spawn):
         """Match actual client units/skills/layout to the databook stage before reuse."""
         tb = self.tb
@@ -74,6 +88,11 @@ class CosmoMembers(ClientMembers):
                     or d.game_slot != sp['SpawnPosIndex'] or d.spawn != spawn_flag(sp)
                     or [s['n'] for s in skills] != [tb.ko(s['m_SkillName']) for s in expected]):
                 raise ValueError('유닛/스킬/배치 불일치: ' + sp['UnitStrId'])
+            stats = self.member(sp, st.get('lv', 1))['stats']
+            for key, field in zip(('hp','atk','def','spd','cr','cd','eh','er','der','sa'),
+                                  ('hp','atk','def','spd','crit','critdmg','hit','evade','abs_evade','tough')):
+                if d.stats[key] != stats[field]:
+                    raise ValueError('배치 능력치 불일치: %s %s' % (sp['UnitStrId'], key))
             # Names alone do not distinguish skill variants. Check damage, cooldown,
             # target and break damage against the client skill selected by UnitStrId.
             for actual, sk in zip(skills, expected):
