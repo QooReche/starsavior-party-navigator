@@ -216,12 +216,15 @@ def merge_guide(book, reco, index):
     for uid,key in CLIENT_KEYS.items():
         u=next(u for u in book['units'] if u['id']==uid)
         prior_key=index.get(str(uid),{}).get('key')
-        reco['saviors']=[r for r in reco['saviors'] if not (r.get('guideStatus') and
-            (r.get('clientUnitId')==uid or r['key']==prior_key))]
+        is_old=lambda r:r.get('guideStatus') and (r.get('clientUnitId')==uid or r['key']==prior_key)
+        old=next((r for r in reco['saviors'] if is_old(r)),None)
+        # 12/18: 가이드가 세팅 «미정»인 구원자는 가이드 사이트 기본 구성을 임시로 채워 두므로(사용자 지시) 자리표시를 다시 만들 때 그 값을 보존함
+        carried={f:old[f] for f in ('affiliation','slots','alternatives','potential','statPriority','equipment')} if old and old.get('slots') else {}
+        reco['saviors']=[r for r in reco['saviors'] if not is_old(r)]
         if not any(r['key']==key for r in reco['saviors']):
             element = {'태양':'sun','달':'moon','별':'star','질서':'order','혼돈':'chaos'}[u['a']]
-            reco['saviors'].append(dict(key=key,name=u['n'],subtitle=u['ti'],grade=u['g'],element=element,className=u['r'],
-                                       affiliation='',slots=[],alternatives=[],potential='',statPriority=[],equipment={},guideStatus='DB 미반영',clientUnitId=uid))
+            reco['saviors'].append(dict(dict(key=key,name=u['n'],subtitle=u['ti'],grade=u['g'],element=element,className=u['r'],
+                                       affiliation='',slots=[],alternatives=[],potential='',statPriority=[],equipment={},guideStatus='DB 미반영',clientUnitId=uid),**carried))
         if str(uid) not in index or index[str(uid)].get('guideStatus'):
             images={k:v for k,v in index.get(str(uid),{}).get('profile',{}).items() if k in ('portrait','illustration')}
             index[str(uid)]=dict(key=key,id=uid,slug=key,profile=dict(name=u['n'],subtitle=u['ti'],grade=u['g'],element=u['a'],className=u['r'],**images),guideStatus='DB 미반영')

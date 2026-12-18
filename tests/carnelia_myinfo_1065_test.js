@@ -35,5 +35,7 @@ assert.equal(old.name,'카넬리아');assert.equal(fresh.key,keys[1]);
 assert.equal(fresh.el,'moon');assert.equal(fresh.guideStatus,'DB 미반영');
 assert.equal(fresh.img,'');assert.equal(fresh.art,'');assert(old.img);
 const reco=require('../data/savior_reco.json').saviors.find(s=>s.key===keys[1]);
-assert.deepEqual(reco.slots,[]);assert.deepEqual(reco.equipment,{});
-console.log('PASS Carnelia 1065: two IDs, learned potentials, skills, direct/share slots, names, no image/recommendation');
+// 12/18: 가이드 DB 가 세팅 «미정»이라 가이드 사이트 기본 구성(5칸·장비)을 임시로 쓰되 «DB 미반영» 표시·이름 구분은 유지
+assert.equal(reco.slots.length,5);assert(Object.keys(reco.equipment).length>0);
+assert.equal(reco.guideStatus,'DB 미반영');assert.equal(reco.clientUnitId,1065);
+console.log('PASS Carnelia 1065: two IDs, learned potentials, skills, direct/share slots, names, no image, default (unconfirmed) recommendation');

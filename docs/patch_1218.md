@@ -17,3 +17,9 @@
 - `tests/content_1217_test.py`: 패시브 보스가 남은 스테이지로 옮겼음(`STAGES`를 46-36·47-36·48-36·49-36·50-36으로). 47-36·49-36·50-36은 표준 육성 진행도가 0이라 진행도 단언을 빼고 패시브의 실제 중첩 증가(`hits`)로만 확인함(12/17 때는 47-6·49-9·50-9로 진행도 > 0 이었음).
 - `tests/potential_coverage_test.py`·`tests/myinfo_stats_test.py`의 재생성 비교는 `data/growth.json` 의 빌드 번호·입력 해시가 달라 실패했으며 `tools/build_myinfo_combat.py` → `tools/build_growth.py` 로 다시 만들어 맞춤.
 - 실제 서버 전투 결과와의 일치는 미확인임. 하향 대상 스테이지 표는 공지에 이미지로만 있어 읽지 못했고, 위 대응은 표의 변경 파일 380개와 공지 구간(작전 46~50·성간 601~650·속성 501~550 = 180+50+150)이 같은 것으로 확인함.
+
+## 추천 세팅(`data/savior_reco.json`) 갱신
+
+- 가이드 DB 가 11/12 이후 구원자 45명의 추천 아르카나·대체·잠재력·장비를 고쳤음(슬롯 구성이 바뀐 구원자 42명). 여정 저장소 `assets/savior_reco.json`(12/17 자동 갱신, 가이드 사이트 최종 화면 재현)으로 갱신했음. 데이터북·가이드 사본(`rawdata/`)은 다시 받았다가 되돌렸고, 이 갱신은 `update.py`·`build_myinfo_combat.py`·`build_growth.py`·`build_party_html.py` 로 재생성함(`data/growth.json` 은 변화 없음, 시뮬 팩만 바뀜).
+- 나이트폴 이브 카넬리아·버터플라이 드림 레이시는 가이드 DB 항목의 소개문이 «PVE 세팅 정보는 미정»임. 두 구원자의 5칸·잠재력·스탯 우선순위·장비는 가이드 사이트가 미정 구원자에게 보여 주는 기본 구성이며 실제 추천이 아닐 수 있음(사용자 지시로 임시 사용). 가이드 사이트가 실제 세팅을 채우면 다시 갱신할 것.
+- 두 구원자는 `data/savior_reco.json` 에 `guideStatus: DB 미반영`·`clientUnitId` 를 유지한 채 슬롯을 채움(이름 뒤 «· 부제» 구분과 «추천 세팅: DB 미반영» 표시가 이 표시에 의존함). `tools/build_savior_client.py` 의 `merge_guide` 는 자리표시를 다시 만들 때 기존 슬롯·대체·잠재력·스탯 우선순위·장비를 보존하도록 고쳤음(이전에는 `update.py` 가 빈 칸으로 되돌림). `tests/carnelia_myinfo_1065_test.js` 는 «슬롯 비어 있음» 대신 기본 구성 5칸과 미반영 표시를 확인함.

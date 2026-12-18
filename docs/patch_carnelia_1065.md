@@ -7,7 +7,7 @@
 - `carnelia-moon-striker` / 1065 / `NKM_UNIT_S_DRESS_LANTERN`을 클라 직행 로스터에 추가했음. 달·스트라이커·정신 공격이며 한국어 문자열의 부제는 **나이트폴 이브**임.
 - 기존 `carnelia` / 1005 / 방랑자·캐스터와 키·ID·스킬·표시 이름을 분리했음. 카테고리 1005는 공유함. 코스모 시즌 1024 보스 `carnelia`는 보스 등록과 배치 ID로 별도 처리됨.
 - 레벨별 스킬 SE·계수·쿨타임, 돌파 패시브, 성장·공명·별 등급, 노바 버스트를 클라 표에서 생성했음. 모든 신규 실행 SE를 지원하며 `sim=false`나 근사 효과를 넣지 않았음.
-- 추천은 `DB 미반영`, 추천 장비·아르카나 슬롯은 비어 있음. 가이드의 `savior-detail-assets/1065-portrait.webp`가 조사 시 HTTP 404라 그림 없음으로 처리했음. 임의 이미지는 없음.
+- 추천은 `DB 미반영`이었고 슬롯이 비어 있었음 → 12/18부터 가이드 사이트의 기본 구성(여정 저장소 12/17 갱신본)을 임시로 채움. 가이드의 `savior-detail-assets/1065-portrait.webp`가 조사 시 HTTP 404라 그림 없음으로 처리했음. 임의 이미지는 없음.
 - `T/CLIENT_BANNER_TEMPLET.json:1231–1243,1246–1258`에서 MAIN_OPEN과 DATE_OBSERVE_PICK_UP_S_DRESS_LANTERN의 구원자·아르카나 연결을 확인해 `PENDING_CLIENT_IDS = set()`으로 전환했음.
 
 ## 클라 근거
