@@ -141,7 +141,7 @@ def test_content_registration():
     lines = []
     pr.recommend(gd.CONTENT_NAME, out=lines.append)
     txt = "\n".join(lines)
-    assert "적 속성: 달" in txt and txt.count("[전열]") == 2 and txt.count("[후열]") == 2, txt
+    assert "적 속성: 태양" in txt and txt.count("[전열]") == 2 and txt.count("[후열]") == 2, txt
     lines2 = []
     pr.recommend(gd.CONTENT_NAME, stage="3단계", out=lines2.append)
     assert "3단계" in "\n".join(lines2) and "보호막 생성" not in "\n".join(lines2)

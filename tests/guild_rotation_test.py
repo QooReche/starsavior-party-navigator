@@ -45,13 +45,13 @@ class GuildRotationTest(unittest.TestCase):
 
     def test_archives_and_version_gate(self):
         import guild_defense as gd
-        for sid in range(30101,30113):
+        for sid in range(30101,30114):
             g=load(sid)
             self.assertEqual(g['season']['id'],sid)
-            self.assertEqual(g['provenance']['build'],'27103103')
+            self.assertEqual(g['provenance']['build'],'27623727')
             self.assertEqual(gd.validate(g),[])
             self.assertIn('dataVersion',gd.page_payload(g))
-        self.assertEqual(load()['season']['id'],30112)
+        self.assertEqual(load()['season']['id'],30113)
         with self.assertRaisesRegex(ValueError,'자료 버전'):
             build_waves({'seasonId':30101,'dataVersion':'wrong'})
         with self.assertRaisesRegex(ValueError,'보관되지 않은'):

@@ -1,0 +1,2682 @@
+{
+ "schema": 1,
+ "asOf": "2026-12-24",
+ "gameBuild": "27623727",
+ "dependencies": {
+  "rawdata/databook_main.json": "json:25cdea7204f5f8e6980ff14407c5926fab98b469875bf2b501397221cd6815ec",
+  "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
+  "data/foe_spawn.json": "json:e4f61e7a9641c2e8c777b66fd791217393304e9917be72cc5669fab72a35cc5a",
+  "rawdata/guide_app-core.js": "fe5349b9c4fa305d4b1fcef81a3602a6e250fd7702fb613f9af3009655b1a782",
+  "data/synergy_tags.json": "json:1135120ecc202e7cbb75acdea9fc94f3ad6a47d3b4a2fc692457f87413e7251c",
+  "data/myinfo_combat.json": "json:1dece14ad6209541c9fca1b0c34eca124168bb2768ad3344c6c1275d18979729",
+  "data/auto_skill.json": "json:6acd3d952ea032b3f2263513b33444147aa206e1326f405d037d31d60b30579b",
+  "data/foe_auto.json": "json:ef1566ff224ac4c1101eac9f327f8010f3b0cb037427193cabfb8662a821acef",
+  "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
+  "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
+  "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
+  "data/chain_damage.json": "json:99fa4fa4bcd97f4f08310d8f40a71074f58eefc013d0b2721caab38359015e3f",
+  "data/hit_stats.json": "json:ab0dc1b18c595345fd8d1782795d7d26b0544ba19ac930f0860d0d0dfb9695ae",
+  "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
+  "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
+  "data/buff_count.json": "json:431ab094eeefe6a72d3a053f2d54cf795580c54746612faf09c02cecf93cbe74",
+  "data/buff_step.json": "json:3165ad27c42e74adb2643ffc184fc32b86c35ef477a024fa1504690f171d2ada",
+  "data/buff_force.json": "json:79f76e30cf5ed7f06bdfcc2af9fb752c69b19346b3594c759179e9e327ef90b3",
+  "data/buff_immune_pass.json": "json:d9dc779aa4fd257be47118063fb967d65a39cc9f4337354f2fc5c74f3cf2cc56",
+  "data/buff_global_turn.json": "json:e242a7eb657030d0bf113b5976609ebeb4f1c8045de63d3a2583a0410565748e",
+  "data/foe_react.json": "json:293928e5e589dbff164ce41b4b53957960929ef899cb85a078e74955fed7b0f2",
+  "data/foe_client.json": "json:7e5321a5e37e7941912bdbfb97f7f0783e895a37c9dfab4c79a14e91e2819be2",
+  "data/foe_summon.json": "json:745f8243fdfe878cbfea61b70b633257ffe688d6265c6b2efc1d6d171b5b5271",
+  "data/foe_clash.json": "json:577d552072973ebdda15b32d68303802e7b895503cbf6c12e446786f1817dbac",
+  "data/buff_dead_keep.json": "json:c4b881a1619efb2792b0eedc68e9b33b363ee8562f1286e849d97f6fecb67416",
+  "data/buff_flags.json": "json:269678109c442c284d289a42abe4522e564d631d8e34c1efea36de16d89ac4f8",
+  "data/foe_cosmo_extra.json": "json:d1cb14d8ef7eb1df8732d15b37a3c124923e6e5512c3bc200334b2e10eefc495",
+  "data/foe_equip.json": "json:1de917f93c62b315d800381f28efd1e797c655606c678661bd4f7f8aaeb7c5bf",
+  "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
+ },
+ "provenance": {
+  "kind": "current-client-extraction",
+  "build": "27623727",
+  "note": "27623727 클라에서 추출. 당시 빌드 재현본이 아님.",
+  "source": "tables/GUILD_DUNGEON_SEASON_TEMPLET.json:548"
+ },
+ "season": {
+  "id": 30113,
+  "label": "시즌6",
+  "name": "프리즘 시즌 6",
+  "intervals": {
+   "play": "DATE_GUILD_DUNGEON_SEASON_P6",
+   "settlement": "DATE_GUILD_DUNGEON_REWARD_SEASON_P6"
+  },
+  "boss": {
+   "$module": "guild-b143bf4d0faef32f43fad472639886f48172f2f6b6acb2319979a15bb8c41e61"
+  },
+  "conf": "확인",
+  "src": [
+   "client",
+   "notice1224"
+  ],
+  "start": "2026-12-24",
+  "end": "2026-12-31T04:00:00+09:00",
+  "settleEnd": "2027-01-07T04:00:00+09:00"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "ex": false,
+   "battleId": 3011301,
+   "battle": "GUILD_DUNGEON_P6_01",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_01",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 45,
+   "power": 8300,
+   "base": 2000,
+   "bossKill": 375,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 1650,
+       "atk": 360,
+       "def": 200,
+       "spd": 85,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 45,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116709",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 1650,
+       "atk": 360,
+       "def": 200,
+       "spd": 85,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 45,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116499",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 1650,
+       "atk": 360,
+       "def": 200,
+       "spd": 85,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 45,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116709",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 2700,
+       "atk": 432,
+       "def": 230,
+       "spd": 95,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 45,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116709",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 24000,
+       "atk": 960,
+       "def": 460,
+       "spd": 110,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 10
+      },
+      "level": 45,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118907",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_01",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 2700,
+       "atk": 432,
+       "def": 230,
+       "spd": 95,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 45,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116709",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2358"
+  },
+  {
+   "step": 2,
+   "ex": false,
+   "battleId": 3011302,
+   "battle": "GUILD_DUNGEON_P6_02",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_02",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 120,
+   "power": 21000,
+   "base": 2000,
+   "bossKill": 750,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 2750,
+       "atk": 735,
+       "def": 350,
+       "spd": 95,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 120,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116739",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 2750,
+       "atk": 735,
+       "def": 350,
+       "spd": 95,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 120,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116529",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 2750,
+       "atk": 735,
+       "def": 350,
+       "spd": 95,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 120,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116739",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 4500,
+       "atk": 882,
+       "def": 402,
+       "spd": 105,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 120,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116739",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 42000,
+       "atk": 1920,
+       "def": 805,
+       "spd": 120,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 10
+      },
+      "level": 120,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118939",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_02",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 4500,
+       "atk": 882,
+       "def": 402,
+       "spd": 105,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 11000,
+       "evade": 1000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 120,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116739",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2388"
+  },
+  {
+   "step": 3,
+   "ex": false,
+   "battleId": 3011303,
+   "battle": "GUILD_DUNGEON_P6_03",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_03",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 175,
+   "power": 29500,
+   "base": 2000,
+   "bossKill": 1500,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 3850,
+       "atk": 1050,
+       "def": 500,
+       "spd": 110,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 12000,
+       "evade": 2000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 175,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116769",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 3850,
+       "atk": 1050,
+       "def": 500,
+       "spd": 110,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 12000,
+       "evade": 2000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 175,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116559",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 3850,
+       "atk": 1050,
+       "def": 500,
+       "spd": 110,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 12000,
+       "evade": 2000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 175,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116769",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 6300,
+       "atk": 1260,
+       "def": 575,
+       "spd": 120,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 12000,
+       "evade": 2000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 175,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116769",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 72000,
+       "atk": 2640,
+       "def": 1150,
+       "spd": 130,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 11
+      },
+      "level": 175,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118971",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_03",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 6300,
+       "atk": 1260,
+       "def": 575,
+       "spd": 120,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 12000,
+       "evade": 2000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 175,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116769",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2418"
+  },
+  {
+   "step": 4,
+   "ex": false,
+   "battleId": 3011304,
+   "battle": "GUILD_DUNGEON_P6_04",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_04",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 400,
+   "power": 64500,
+   "base": 2000,
+   "bossKill": 3000,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 9900,
+       "atk": 2175,
+       "def": 1000,
+       "spd": 120,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 13000,
+       "evade": 3000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 400,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116799",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 9900,
+       "atk": 2175,
+       "def": 1000,
+       "spd": 120,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 13000,
+       "evade": 3000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 400,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116589",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 9900,
+       "atk": 2175,
+       "def": 1000,
+       "spd": 120,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 13000,
+       "evade": 3000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 400,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116799",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 16200,
+       "atk": 2610,
+       "def": 1150,
+       "spd": 130,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 13000,
+       "evade": 3000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 400,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116799",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 120000,
+       "atk": 6960,
+       "def": 2300,
+       "spd": 150,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 18000,
+       "evade": 8000,
+       "abs_evade": 0,
+       "tough": 12
+      },
+      "level": 400,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119003",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_04",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 16200,
+       "atk": 2610,
+       "def": 1150,
+       "spd": 130,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 13000,
+       "evade": 3000,
+       "abs_evade": 0,
+       "tough": 3
+      },
+      "level": 400,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116799",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2448"
+  },
+  {
+   "step": 5,
+   "ex": false,
+   "battleId": 3011305,
+   "battle": "GUILD_DUNGEON_P6_05",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_05",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 665,
+   "power": 105500,
+   "base": 2000,
+   "bossKill": 6000,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 14850,
+       "atk": 3500,
+       "def": 1500,
+       "spd": 130,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 665,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116829",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 14850,
+       "atk": 3500,
+       "def": 1500,
+       "spd": 130,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 665,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116619",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 14850,
+       "atk": 3500,
+       "def": 1500,
+       "spd": 130,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 665,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116829",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 24300,
+       "atk": 4200,
+       "def": 1725,
+       "spd": 140,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 665,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116829",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 180000,
+       "atk": 11040,
+       "def": 3450,
+       "spd": 170,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 20000,
+       "evade": 8000,
+       "abs_evade": 0,
+       "tough": 13
+      },
+      "level": 665,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119035",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_05",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 24300,
+       "atk": 4200,
+       "def": 1725,
+       "spd": 140,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 14000,
+       "evade": 4000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 665,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116829",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2478"
+  },
+  {
+   "step": 6,
+   "ex": false,
+   "battleId": 3011306,
+   "battle": "GUILD_DUNGEON_P6_06",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_06",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 1047,
+   "power": 164800,
+   "base": 2000,
+   "bossKill": 12000,
+   "kill": 200,
+   "eliteKill": 200,
+   "difficultyGroupId": null,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 18150,
+       "atk": 5410,
+       "def": 2500,
+       "spd": 150,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1047,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116859",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 18150,
+       "atk": 5410,
+       "def": 2500,
+       "spd": 150,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1047,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116649",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 18150,
+       "atk": 5410,
+       "def": 2500,
+       "spd": 150,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1047,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116859",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 29700,
+       "atk": 6492,
+       "def": 2875,
+       "spd": 160,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1047,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116859",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 240000,
+       "atk": 17400,
+       "def": 5175,
+       "spd": 210,
+       "crit": 1500,
+       "critdmg": 3000,
+       "hit": 22000,
+       "evade": 8000,
+       "abs_evade": 0,
+       "tough": 15
+      },
+      "level": 1047,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119067",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_06",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 29700,
+       "atk": 6492,
+       "def": 2875,
+       "spd": 160,
+       "crit": 1000,
+       "critdmg": 1500,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1047,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116859",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2508"
+  },
+  {
+   "step": 7,
+   "ex": true,
+   "battleId": 3011307,
+   "battle": "GUILD_DUNGEON_P6_07",
+   "script": "JSON_GUILD_DUNGEON_BODYGUARD_HANDS_07",
+   "mode": "BM_BOSS_KILL",
+   "turnLimit": 50,
+   "battleLevel": 1275,
+   "power": 200075,
+   "base": 2500,
+   "bossKill": 25000,
+   "kill": 500,
+   "eliteKill": 500,
+   "difficultyGroupId": 2001,
+   "waves": [
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 24750,
+       "atk": 7500,
+       "def": 4000,
+       "spd": 160,
+       "crit": 1500,
+       "critdmg": 2000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1275,
+      "boss": false,
+      "elite": false,
+      "slot": 1,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116889",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_FIGHTER_RED_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_FIGHTER_ATTACK",
+       "NKM_UNIT_MON_CASINO_FIGHTER_SPECIAL"
+      ],
+      "stats": {
+       "hp": 24750,
+       "atk": 7500,
+       "def": 4000,
+       "spd": 160,
+       "crit": 1500,
+       "critdmg": 2000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1275,
+      "boss": false,
+      "elite": false,
+      "slot": 2,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116679",
+      "$module": "monster-2cecca39f94a73d640e38d3886fc68dc38c72fcddacf56c2ff4f11a05a059b64"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 24750,
+       "atk": 7500,
+       "def": 4000,
+       "spd": 160,
+       "crit": 1500,
+       "critdmg": 2000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1275,
+      "boss": false,
+      "elite": false,
+      "slot": 3,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116889",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ],
+    [
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 40500,
+       "atk": 9000,
+       "def": 4600,
+       "spd": 170,
+       "crit": 1500,
+       "critdmg": 2000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1275,
+      "boss": false,
+      "elite": false,
+      "slot": 0,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116889",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     },
+     {
+      "unit": "NKM_UNIT_MON_BODYGUARD_HANDS_BLACK_BOSS_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_ATTACK",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_SPECIAL",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_HYPER",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE1",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE2",
+       "NKM_UNIT_MON_BODYGUARD_HANDS_BOSS_CHALLENGE_PASSIVE3"
+      ],
+      "stats": {
+       "hp": 312000,
+       "atk": 20400,
+       "def": 5347,
+       "spd": 230,
+       "crit": 2000,
+       "critdmg": 3500,
+       "hit": 22000,
+       "evade": 8000,
+       "abs_evade": 0,
+       "tough": 16
+      },
+      "level": 1275,
+      "boss": true,
+      "elite": false,
+      "slot": 2,
+      "spawn": "S",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119099",
+      "$module": "monster-9c03befe8133fce08766c0f84da34329fdf2bbf96e6d175d5692ed27fc85d133"
+     },
+     {
+      "unit": "NKM_UNIT_MON_CASINO_PISTOL_RED_GUILDRAID_07",
+      "skills": [
+       "NKM_UNIT_MON_CASINO_PISTOL_ATTACK",
+       "NKM_UNIT_MON_CASINO_PISTOL_SPECIAL"
+      ],
+      "stats": {
+       "hp": 40500,
+       "atk": 9000,
+       "def": 4600,
+       "spd": 170,
+       "crit": 1500,
+       "critdmg": 2000,
+       "hit": 16000,
+       "evade": 6000,
+       "abs_evade": 0,
+       "tough": 4
+      },
+      "level": 1275,
+      "boss": false,
+      "elite": false,
+      "slot": 4,
+      "spawn": "A",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116889",
+      "$module": "monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d"
+     }
+    ]
+   ],
+   "unavailable": null,
+   "deck": "BATTLE_SLOT_4",
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:2538"
+  }
+ ],
+ "challenge": {
+  "group": 2001,
+  "levels": [
+   {
+    "level": 1,
+    "atk": 10.0,
+    "hp": 5.0,
+    "def": 5.0,
+    "score": 10.0,
+    "skillStack": 3.0,
+    "hpDrain": 0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01_03",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 300
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6790"
+     }
+    ]
+   },
+   {
+    "level": 2,
+    "atk": 20.0,
+    "hp": 10.0,
+    "def": 10.0,
+    "score": 20.0,
+    "skillStack": 4.0,
+    "hpDrain": 0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01_02",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 400
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6769"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "atk": 30.0,
+    "hp": 15.0,
+    "def": 15.0,
+    "score": 30.0,
+    "skillStack": 5.0,
+    "hpDrain": 0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     }
+    ]
+   },
+   {
+    "level": 4,
+    "atk": 40.0,
+    "hp": 20.0,
+    "def": 20.0,
+    "score": 40.0,
+    "skillStack": 5.0,
+    "hpDrain": 3.0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_03",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -300
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
+     }
+    ]
+   },
+   {
+    "level": 5,
+    "atk": 50.0,
+    "hp": 25.0,
+    "def": 25.0,
+    "score": 50.0,
+    "skillStack": 5.0,
+    "hpDrain": 4.0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -400
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6833"
+     }
+    ]
+   },
+   {
+    "level": 6,
+    "atk": 60.0,
+    "hp": 30.0,
+    "def": 30.0,
+    "score": 60.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     }
+    ]
+   },
+   {
+    "level": 7,
+    "atk": 80.0,
+    "hp": 40.0,
+    "def": 40.0,
+    "score": 70.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 10.0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_01",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 1000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6358"
+     }
+    ]
+   },
+   {
+    "level": 8,
+    "atk": 100.0,
+    "hp": 50.0,
+    "def": 50.0,
+    "score": 80.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 20.0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_02",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 2000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6379"
+     }
+    ]
+   },
+   {
+    "level": 9,
+    "atk": 120.0,
+    "hp": 60.0,
+    "def": 60.0,
+    "score": 90.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 30.0,
+    "immune": 0,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 3000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+     }
+    ]
+   },
+   {
+    "level": 10,
+    "atk": 140.0,
+    "hp": 70.0,
+    "def": 70.0,
+    "score": 100.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 30.0,
+    "immune": 1,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 3000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_01",
+      "buff": "BI_DEBUFFBAN_CAN_NOT_DISPEL",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6421"
+     }
+    ]
+   },
+   {
+    "level": 11,
+    "atk": 160.0,
+    "hp": 80.0,
+    "def": 80.0,
+    "score": 110.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 30.0,
+    "immune": 2,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 3000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_02",
+      "buff": "BI_DEBUFFBAN_CAN_NOT_DISPEL",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 2,
+      "stats": [],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6436"
+     }
+    ]
+   },
+   {
+    "level": 12,
+    "atk": 180.0,
+    "hp": 90.0,
+    "def": 90.0,
+    "score": 120.0,
+    "skillStack": 5.0,
+    "hpDrain": 5.0,
+    "speed": 30.0,
+    "immune": 3,
+    "effects": [
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_01",
+      "buff": "BI_STAR_CHALLENGE_EX_1",
+      "phase": "NSEAT_SKILL_END",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+      "buff": "BI_STAR_CHALLENGE_EX_2",
+      "phase": "NSEAT_DAMAGE_END",
+      "chance": 10000,
+      "target": "NSETT_AUTO_ENEMY_ONE",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": -500
+       }
+      ],
+      "maxStacks": 10,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
+      "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 1,
+      "stats": [
+       {
+        "NKM_STAT_TYPE_RATE": 3000
+       }
+      ],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+     },
+     {
+      "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_03",
+      "buff": "BI_DEBUFFBAN_CAN_NOT_DISPEL",
+      "phase": "NSEAT_WAVE_START",
+      "chance": 10000,
+      "target": "NSETT_SELF",
+      "condition": null,
+      "duration": 3,
+      "stats": [],
+      "maxStacks": 1,
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6451"
+     }
+    ]
+   }
+  ],
+  "cumulative": true,
+  "conf": "확인",
+  "src": [
+   "client"
+  ],
+  "effectText": {
+   "skillStack": "보스가 스킬을 쓸 때마다 이후 주는 피해 +{v}%씩 쌓임(최대 10회)",
+   "hpDrain": "보스가 맞으면 때린 쪽의 최대 생명력 -{v}%씩 쌓임(최대 10회)",
+   "speed": "보스 속도 +{v}%",
+   "immune": "전투 시작 시 보스가 {v}턴 면역(해제 불가)"
+  },
+  "note": "클라 난이도 그룹 연결에서 추출함.",
+  "statNote": ""
+ },
+ "supports": [
+  {
+   "id": 40112,
+   "name": "강력한 타격",
+   "special": true,
+   "role": "스트라이커",
+   "effects": [
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_STRIKER_BUFF_ITEM_PROMOTION_02_01",
+     "buff": "BI_STAT_NST_RATE_CRITICAL_DAMAGE_INFINITE",
+     "phase": "NSEAT_BATTLE_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 1,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 5000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1567",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": true,
+      "positive": false,
+      "fixed": true,
+      "buffCount": false,
+      "props": {
+       "치명타 피해": 50.0
+      }
+     }
+    },
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_STRIKER_BUFF_ITEM_PROMOTION_02_02",
+     "buff": "BI_STAT_NST_RATE_DAMAGE_UP_SELF_BUFF_COUNT",
+     "phase": "NSEAT_SKILL_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 0,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 1000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1588",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": false,
+      "positive": false,
+      "fixed": false,
+      "buffCount": true,
+      "props": {
+       "피해 증가": 10.0
+      }
+     }
+    }
+   ],
+   "source": "tables/BATTLE_EFFECT_TEMPLET.json:1173"
+  },
+  {
+   "id": 40041,
+   "name": "결사의 각오",
+   "special": false,
+   "role": "어쌔신",
+   "effects": [
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_ASSASSIN_BUFF_ITEM_01_01",
+     "buff": "BI_STAT_NST_RATE_CRITICAL_DAMAGE_INFINITE",
+     "phase": "NSEAT_BATTLE_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 1,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 5000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:767",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": true,
+      "positive": false,
+      "fixed": true,
+      "buffCount": false,
+      "props": {
+       "치명타 피해": 50.0
+      }
+     }
+    },
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_ASSASSIN_BUFF_ITEM_01_02",
+     "buff": "BI_SPEED_GAUGE_UP",
+     "phase": "NSEAT_SKILL_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": 1003,
+     "duration": 0,
+     "stats": [],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:788",
+     "execution": {
+      "op": "gauge",
+      "checks": {
+       "event": "OnMyAttack",
+       "SelfPositiveBuff": true
+      },
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": false,
+      "positive": false,
+      "fixed": false,
+      "buffCount": false,
+      "props": {},
+      "value": 3000
+     }
+    }
+   ],
+   "source": "tables/BATTLE_EFFECT_TEMPLET.json:977"
+  },
+  {
+   "id": 40021,
+   "name": "가벼운 발놀림",
+   "special": false,
+   "role": "레인저",
+   "effects": [
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_RANGER_BUFF_ITEM_01_01",
+     "buff": "BI_STAT_NST_NV_RATE_TURN_SPEED_INFINITE",
+     "phase": "NSEAT_BATTLE_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 1,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 1000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:686",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": true,
+      "positive": false,
+      "fixed": true,
+      "buffCount": false,
+      "props": {
+       "속도%": 10.0
+      }
+     }
+    },
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_RANGER_BUFF_ITEM_01_02",
+     "buff": "BI_STAT_NST_RATE_DAMAGE_UP",
+     "phase": "NSEAT_SKILL_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": 1007,
+     "duration": 0,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 3000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:707",
+     "execution": {
+      "op": "stat",
+      "checks": {
+       "event": "OnMyAttack",
+       "TargetNegativeBuff": true
+      },
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": false,
+      "positive": false,
+      "fixed": false,
+      "buffCount": false,
+      "props": {
+       "피해 증가": 30.0
+      }
+     }
+    }
+   ],
+   "source": "tables/BATTLE_EFFECT_TEMPLET.json:957"
+  },
+  {
+   "id": 45011,
+   "name": "불의 고동",
+   "special": false,
+   "role": null,
+   "effects": [
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_PARTY_BUFF_ITEM_01_01",
+     "buff": "BI_STAT_NST_NV_RATE_ATK_INFINITE",
+     "phase": "NSEAT_BATTLE_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 1,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 1500
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1172",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": true,
+      "positive": false,
+      "fixed": true,
+      "buffCount": false,
+      "props": {
+       "공격력%": 15.0
+      }
+     }
+    },
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_PARTY_BUFF_ITEM_01_02",
+     "buff": "BI_GUILD_PARTY_BUFF_ITEM_01_01",
+     "phase": "NSEAT_SKILL_END",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 1,
+     "stats": [
+      {
+       "NKM_STAT_TYPE": "NST_RATE_EFFECT_HIT",
+       "NKM_STAT_TYPE_RATE": 600
+      }
+     ],
+     "maxStacks": 5,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1193",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": true,
+      "positive": false,
+      "fixed": false,
+      "buffCount": false,
+      "props": {
+       "효과 적중": 6.0
+      }
+     }
+    }
+   ],
+   "source": "tables/BATTLE_EFFECT_TEMPLET.json:1077"
+  },
+  {
+   "id": 45041,
+   "name": "태산의 의지",
+   "special": false,
+   "role": null,
+   "effects": [
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_PARTY_BUFF_ITEM_04_01",
+     "buff": "BI_STAT_NST_RATE_DAMAGE_UP",
+     "phase": "NSEAT_SKILL_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 0,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 1000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1286",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": 5000,
+      "hpLess": null,
+      "cooldown": 0,
+      "permanent": false,
+      "positive": false,
+      "fixed": false,
+      "buffCount": false,
+      "props": {
+       "피해 증가": 10.0
+      }
+     }
+    },
+    {
+     "id": "COND_BATTLE_EFFECT_GUILD_RAID_PARTY_BUFF_ITEM_04_02",
+     "buff": "BI_STAT_NST_RATE_DAMAGE_REDUCE",
+     "phase": "NSEAT_DAMAGE_START",
+     "chance": 10000,
+     "target": "NSETT_SELF",
+     "condition": null,
+     "duration": 0,
+     "stats": [
+      {
+       "NKM_STAT_TYPE_RATE": 1000
+      }
+     ],
+     "maxStacks": 1,
+     "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:1308",
+     "execution": {
+      "op": "stat",
+      "checks": {},
+      "hpOver": null,
+      "hpLess": 5000,
+      "cooldown": 0,
+      "permanent": false,
+      "positive": false,
+      "fixed": false,
+      "buffCount": false,
+      "props": {
+       "받는 피해 감소": 10.0
+      }
+     }
+    }
+   ],
+   "source": "tables/BATTLE_EFFECT_TEMPLET.json:1104"
+  }
+ ],
+ "defaultStep": 7,
+ "stepsMeta": {
+  "minions": 5,
+  "waveCount": 2,
+  "bossCount": 1,
+  "eliteCount": 0,
+  "bossWave": 1,
+  "conf": "확인",
+  "src": [
+   "client"
+  ],
+  "minionsNote": "현재 클라의 원래 웨이브·배치 기준"
+ },
+ "sources": {
+  "client": {
+   "name": "27623727 PC 클라 추출",
+   "url": ""
+  },
+  "notice1224": {
+   "name": "공식 공지 2026-12-24 (길드 방어전 프리즘 시즌 6)",
+   "url": "https://www.starsavior.com/kr/news/01a29768-374b-7435-82f0-2c8e06785406"
+  }
+ },
+ "sets": {
+  "ui": false,
+  "scope": "가정 계산용",
+  "conf": "확인",
+  "src": [
+   "client"
+  ],
+  "note": "길방에 선택 효과 없음(클라 확인, 서버 처리는 미확인). 클라 표에 효과별 추가 점수(5/10/15%, 4개 최대 +60%)는 정의돼 있으나 길방 화면·전투에는 연결돼 있지 않아 기본은 끔이고, 아래 선택은 가정 계산용임.",
+  "items": [
+   {
+    "name": "소멸",
+    "tiers": [
+     {
+      "add": 5,
+      "text": "보스가 주는 피해 +10%"
+     },
+     {
+      "add": 10,
+      "text": "보스가 주는 피해 +20%"
+     },
+     {
+      "add": 15,
+      "text": "보스가 주는 피해 +30%"
+     }
+    ]
+   },
+   {
+    "name": "불멸",
+    "tiers": [
+     {
+      "add": 5,
+      "text": "보스가 받는 피해 -20%"
+     },
+     {
+      "add": 10,
+      "text": "보스가 받는 피해 -30%"
+     },
+     {
+      "add": 15,
+      "text": "보스가 받는 피해 -40%"
+     }
+    ]
+   },
+   {
+    "name": "쇠락",
+    "tiers": [
+     {
+      "add": 5,
+      "text": "보스가 맞으면 때린 쪽의 최대 생명력 -3%"
+     },
+     {
+      "add": 10,
+      "text": "보스가 맞으면 때린 쪽의 최대 생명력 -4%"
+     },
+     {
+      "add": 15,
+      "text": "보스가 맞으면 때린 쪽의 최대 생명력 -5%"
+     }
+    ]
+   },
+   {
+    "name": "허무",
+    "tiers": [
+     {
+      "add": 5,
+      "text": "보스가 1턴 면역"
+     },
+     {
+      "add": 10,
+      "text": "보스가 2턴 면역"
+     },
+     {
+      "add": 15,
+      "text": "보스가 3턴 면역"
+     }
+    ]
+   }
+  ]
+ },
+ "search": {
+  "_note": "기본은 200c2d3 길드 탐색. newSearch=true면 전원 학습 선별·지원 결합 비교를 켜며 전투력 풀·직업 보충·역할 최소 인원·협공 제외·예선 지원 고정을 적용하지 않음. 새 방식은 32.5분 이내와 독립 재평가 품질을 확인한 뒤 별도 배포하기로 함.",
+  "poolSize": 40,
+  "minPowerRatio": 0.8,
+  "minRole": {
+   "서포터": 6,
+   "디펜더": 3
+  },
+  "minFront": 1,
+  "minDealer": 1,
+  "screen": {
+   "level": 6,
+   "runs": 2,
+   "supporter": "none",
+   "other": "none",
+   "support": "none"
+  },
+  "screen2": {
+   "keep": 400,
+   "runs": 10
+  },
+  "finalists": 12,
+  "final": {
+   "runs": 40,
+   "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "supports": [
+    "none",
+    "40112",
+    "40041",
+    "40021",
+    "45011",
+    "45041"
+   ]
+  },
+  "excludeText": [],
+  "excludeKeys": [],
+  "notes": [],
+  "excludeWhy": "",
+  "newSearch": false,
+  "legacyBaseline": false,
+  "execution": {
+   "chunk": 1
+  },
+  "learned": {
+   "value": true,
+   "S": 3000,
+   "m": 8,
+   "K": 4000,
+   "M": 8,
+   "A": 256,
+   "overlapStarts": 10,
+   "overlapKeep": 8,
+   "folds": 3,
+   "epochs": 40,
+   "ridge": 10,
+   "minCorrelation": 0.1,
+   "missThreshold": 0.04,
+   "note": "계정·보스별 점수 학습 선별. 품질 미달 보스는 전수 상한 이하면 전수, 초과면 후보 확대 복귀.",
+   "maxScoreCombos": 2000000,
+   "maxOverlapChecks": 2000000,
+   "fallbackMultiplier": 4
+  },
+  "placement": {
+   "baseline": false,
+   "enabled": false,
+   "screenRuns": 2,
+   "keep": 2,
+   "auditTeams": 12
+  },
+  "banCoop": false,
+  "preset": "daily",
+  "daily": {
+   "seals": {
+    "max": 3,
+    "costNormal": 1,
+    "costEx": 2,
+    "dailyGrant": 2,
+    "grantCap": 2,
+    "purchaseMax": 1,
+    "purchaseCost": 30
+   },
+   "reset": {
+    "utcOffsetHours": 9,
+    "hour": 4
+   },
+   "exDays": "rules.entryDaysEx",
+   "seed": 1,
+   "screen": {
+    "runs": 2,
+    "exLevel": 6,
+    "normalStep": 6
+   },
+   "rerank": {
+    "keep": 300,
+    "runs": 20
+   },
+   "probe": {
+    "teams": 12,
+    "runs": 10,
+    "levels": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "steps": [
+     6,
+     5,
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   "combine": {
+    "top": 10
+   },
+   "final": {
+    "runs": 40,
+    "closeRuns": 80
+   },
+   "retry": {
+    "keepMultipliers": [
+     1,
+     3
+    ]
+   },
+   "place": {
+    "runs": [
+     20,
+     100,
+     200
+    ],
+    "keep": 3,
+    "margin": 0.025,
+    "recheckRuns": 10
+   },
+   "workers": {
+    "coreFrac": 0.75,
+    "memFrac": 0.5,
+    "perWorkerMB": 250,
+    "unknownMemGB": 4,
+    "min": 1,
+    "max": 24,
+    "mobileMax": 2
+   },
+   "timeCapMin": 90
+  },
+  "supportRole": {
+   "40112": "스트라이커",
+   "40041": "어쌔신",
+   "40021": "레인저"
+  }
+ },
+ "rules": {
+  "turnLimit": 50,
+  "partyCount": 1,
+  "partySize": 4,
+  "conf": "확인",
+  "src": [
+   "client",
+   "notice1224"
+  ],
+  "entryDaysEx": [
+   "화",
+   "목",
+   "토"
+  ],
+  "entryItemEx": 2,
+  "skipEx": false
+ },
+ "score": {
+  "conf": "추정",
+  "src": [
+   "client"
+  ],
+  "note": "클라 기본 점수는 실제 처치·보스별 체력 비율로 계산. 추가 점수 배율의 서버 반올림은 미확인.",
+  "hypotheses": [
+   {
+    "id": "A",
+    "name": "클리어 점수",
+    "desc": "기본 점수 합계 × 추가 점수 배율",
+    "bossExcluded": false
+   }
+  ]
+ },
+ "gimmicks": {
+  "$module": "gimmicks-60c9f75e8968fc347d7486db4f34bdee5726009c6a9b8e0785da933d428d70a4"
+ },
+ "community": {
+  "conf": "낮음",
+  "src": [],
+  "items": [],
+  "note": "이 시즌의 추가 공략 자료 없음"
+ },
+ "exBoss": {
+  "hp": 312000,
+  "atk": 20400,
+  "def": 5347,
+  "speed": 230,
+  "superArmor": 16,
+  "conf": "확인",
+  "src": [
+   "client"
+  ]
+ },
+ "dataVersion": "2f91473b980ffc147be45395bc53adfa5f8d2dd22c6925dd58079710df3b6a61"
+}

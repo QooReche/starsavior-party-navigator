@@ -782,6 +782,7 @@ const EQUIPMENT_SET_IMAGE_NAMES = new Set([
 ]);
 
 const SAVIOR_DETAIL_IDS = {
+  "carnelia-moon-striker": 1065,
   "lacy-sun-assassin": 1064,
   "asherah-order-striker": 1061,
   "gille": 1020,
@@ -1297,6 +1298,7 @@ const JOURNEY_STAT_PRIORITY_EXCEPTIONS = Object.freeze({
   // 어쌔신 예외
   "amora": JOURNEY_STAT_PRIORITY_PATTERNS.focusOffense,
   "sunshine-cat-smile": JOURNEY_STAT_PRIORITY_PATTERNS.focusOffense,
+  "lacy-sun-assassin": [["힘"], ["집중"], ["체력"], ["인내"], ["보호"]],
 
   // 캐스터 예외
   "wedding-epindel": JOURNEY_STAT_PRIORITY_PATTERNS.focusOffense,
@@ -3502,9 +3504,10 @@ const SAVIORS = [
           "necklace": "속도",
           "ring": "공격력%",
           "sets": [
-            "통찰(4) + 투지(2)",
-            "파괴(4) + 투지(2)"
+            "통찰(4) + 적중(2)",
+            "파괴(4) + 적중(2)"
           ],
+          "setNotes": ["적중(2)는 투지(2)로 대체가능."],
           "potential": "AX5 - 치명타 확률이 부족한 경우\nAX6 - 치명타 확률이 95% 이상인 경우",
           "note": ""
         },
@@ -5693,13 +5696,11 @@ const SAVIORS = [
           "necklace": "속도",
           "ring": "공격력%",
           "sets": [
-            "통찰(4) + 적중(2)",
-            "파괴(4) + 적중(2)",
-            "정밀(4) + 적중(2)"
+            "통찰(4) + 투지(2)",
+            "파괴(4) + 투지(2)",
+            "정밀(4) + 투지(2)"
           ],
-          "setNotes": [
-            "적중(2)는 투지(2)로 대체가능."
-          ],
+          "setNotes": ["투지(2)는 적중(2)로 대체가능."],
           "potential": "AX5 - 치명타 확률이 부족한 경우\nAX6 - 치명타 확률이 95% 이상인 경우",
           "note": ""
         },
@@ -5868,6 +5869,20 @@ const SAVIORS = [
     "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
     "guideUrl": "https://ss.espr.gg/ko/database/characters/lacy-sun-assassin"
   }
+  ,{
+  "id": "carnelia-moon-striker",
+  "name": "카넬리아",
+  "subtitle": "나이트폴 이브",
+  "affiliation": "방랑자",
+  "grade": "SSR",
+  "element": "moon",
+  "className": "스트라이커",
+  "role": "스트라이커",
+  "attackType": "정신",
+  "image": "./data/savior-detail-assets/1065-portrait.webp",
+  "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
+  "guideUrl": "https://ss.espr.gg/ko/database/characters/carnelia-moon-striker"
+}
 ];
 
 // 레인저 3명의 추천 슬롯 4를 기본 데이터에 직접 고정합니다.
@@ -8065,7 +8080,7 @@ function createDetailMarkup(savior) {
   const hasCommonArcana = (build.arcana.pve || []).some((arcana) =>
     String(arcana?.name || "").includes("공용 아르카나")
   );
-  const basePveArcana = ["scarlet", "naru", "petra"].includes(savior.id)
+  const basePveArcana = ["scarlet", "naru", "petra"].includes(savior.id) && !savior.detail?.arcana?.individualRangerBuild
     ? COMMON_ARCANA_SLOTS.map((slot, index) =>
         index === 3 ? { name: "끝나지 않는 춤", note: "" } : { ...slot }
       )
@@ -8308,12 +8323,13 @@ function createEquipmentSetPart(part) {
   `;
 }
 
-function createEquipmentSetMarkup(value) {
+function createEquipmentSetMarkup(value, recommended = false) {
+  const badge = recommended ? `<span class="equipment-recommended">${{ko:"추천", en:"Recommended", ja:"おすすめ"}[currentLanguage] || "추천"}</span>` : "";
   const source = String(value || "").trim();
   const parts = source.split(/\s*\+\s*/).filter(Boolean);
 
   if (!parts.length || parts.some((part) => !parseEquipmentSetPart(part))) {
-    return `<span class="equipment-set-plain">${escapeHtml(source)}</span>`;
+    return `<span class="equipment-set-plain">${escapeHtml(source)}${badge}</span>`;
   }
 
   return `
@@ -8324,7 +8340,7 @@ function createEquipmentSetMarkup(value) {
           ${createEquipmentSetPart(part)}
         </span>
       `).join("")}
-    </span>
+    ${badge}</span>
   `;
 }
 
@@ -8346,13 +8362,29 @@ function createEquipmentOptionListMarkup(options, fallbackValue) {
   `;
 }
 
+const equipmentSetOrder = ["통찰", "파괴", "공격", "정밀", "방어", "생명"];
+
+function orderEquipmentOptions(options) {
+  if (!document.documentElement.classList.contains("ui-review") || options.length < 2) return options;
+  const ranked = options.map(option => {
+    const value = String(option?.value ?? option ?? "");
+    const parts = value.split("+");
+    const name = parseEquipmentSetPart(parts[0])?.name;
+    const rank = equipmentSetOrder.indexOf(name);
+    return { option, attackCombination: name === "공격" && parts.length > 1,
+      rank: rank < 0 ? equipmentSetOrder.length : rank };
+  });
+  if (ranked.some(item => item.attackCombination)) return options;
+  return ranked.sort((a, b) => a.rank - b.rank).map(item => item.option);
+}
+
 function createEquipmentSetOptionsMarkup(data) {
   if (Array.isArray(data.setOptions) && data.setOptions.length) {
     return `
       <div class="equipment-set-option-list" style="display:grid;gap:10px;">
-        ${data.setOptions.map((option) => `
+        ${orderEquipmentOptions(data.setOptions).map((option, index) => `
           <div class="equipment-set-option-entry" style="min-width:0;">
-            ${createEquipmentSetMarkup(option?.value || "")}
+            ${createEquipmentSetMarkup(option?.value || "", document.documentElement.classList.contains("ui-review") && data.setOptions.length > 1 && index < (data.recommendedSetCount ?? 2))}
             ${option?.note ? `<small class="build-set-note" style="margin-top:4px;">${escapeHtml(option.note)}</small>` : ""}
           </div>
         `).join("")}
@@ -8362,7 +8394,7 @@ function createEquipmentSetOptionsMarkup(data) {
 
   const sets = Array.isArray(data.sets) ? data.sets : [data.sets];
   return `
-    ${sets.map(createEquipmentSetMarkup).join("")}
+    ${orderEquipmentOptions(sets).map((value, index) => createEquipmentSetMarkup(value, document.documentElement.classList.contains("ui-review") && sets.length > 1 && index < (data.recommendedSetCount ?? 2))).join("")}
     ${Array.isArray(data.setNotes)
       ? data.setNotes.map((note) => `<small class="build-set-note">${escapeHtml(note)}</small>`).join("")
       : data.setNote
@@ -8712,6 +8744,22 @@ function createArcanaMode(title, description, slots, color, minSlots = 5) {
           const rawNoteText = String(arcana.note || "").trim();
           const noteText = /엑셀.*추천/.test(rawNoteText) ? "" : rawNoteText;
 
+          if (document.documentElement.classList.contains("ui-review")) {
+            const required = noteText === "필수";
+            const rows = choices.map(choice => `
+              <div class="review-choice">
+                ${createArcanaImages([choice])}
+                <strong>${createArcanaNameLinks([choice])}</strong>
+              </div>`).join("");
+            return `<div class="review-slot">
+              <div class="review-slot-head"><small>SLOT ${index + 1}</small>
+                ${required ? '<em class="arcana-required">필수</em>' : ''}
+                ${choices.length > 1 ? `<span>${translateString("선택")} · ${choices.length}</span>` : ''}
+              </div>
+              ${noteText && !required ? `<p>${escapeHtml(noteText)}</p>` : ''}
+              <div class="review-choice-list">${rows}</div>
+            </div>`;
+          }
           return `
             <div class="arcana-slot has-arcana-card" style="--slot-color:${color}"
               ${choices.length === 1 && getArcanaDetailUrl(choices[0].name)
@@ -8720,7 +8768,7 @@ function createArcanaMode(title, description, slots, color, minSlots = 5) {
               <div class="arcana-card-copy">
                 <small>SLOT ${index + 1}${choices.length > 1 ? " · 선택" : ""}</small>
                 <strong class="arcana-card-name-links">${createArcanaNameLinks(choices)}</strong>
-                ${noteText ? `<em>${escapeHtml(noteText)}</em>` : ""}
+                ${noteText ? `<em${noteText === "필수" ? ' class="arcana-required"' : ""}>${escapeHtml(noteText)}</em>` : ""}
               </div>
             </div>
           `;
@@ -9672,7 +9720,7 @@ function renderJourneyEntry(entry) {
   return `<article class="journey-entry-card" data-journey-kind="${escapeHtml(entry?.kind || "")}">${renderJourneyRowGroups(rows, entry)}</article>`;
 }
 
-function renderJourneyDatabaseResults() {
+function renderJourneyDatabaseResultsLegacy() {
   const results = document.querySelector("#journey-results");
   if (!results) return;
   const labels = getJourneyLabels();
@@ -9708,7 +9756,7 @@ function updateJourneyControlState() {
   if (clear) clear.hidden = !journeyDatabaseState.query;
 }
 
-async function loadJourneyDatabase() {
+async function loadJourneyDatabaseLegacy() {
   const results = document.querySelector("#journey-results");
   if (!results) return;
   const labels = getJourneyLabels();
@@ -9739,7 +9787,72 @@ async function loadJourneyDatabase() {
   }
 }
 
+function journeyCompactWords() {
+  return ({ko:{compact:"간편 보기",normal:"일반 보기",filter:"필터",detail:"효과 펼치기",relic:"유물 후보"},en:{compact:"Compact",normal:"Full view",filter:"Filters",detail:"Show effects",relic:"Relic candidates"},ja:{compact:"簡易表示",normal:"通常表示",filter:"絞り込み",detail:"効果を表示",relic:"遺物候補"}})[currentLanguage] || {compact:"간편 보기",normal:"일반 보기",filter:"필터",detail:"효과 펼치기",relic:"유물 후보"};
+}
+function journeyCompactMedia() {
+  return window.matchMedia("(max-width: 500px), (max-height: 560px)");
+}
+function updateJourneyCompactMode(rerender=false) {
+  const page=document.querySelector(".journey-page");
+  if(!page)return;
+  const compact=window.__journeyCompactChoice ?? journeyCompactMedia().matches;
+  const changed=page.dataset.compact!==String(compact);
+  page.dataset.compact=String(compact);
+  const button=page.querySelector("#journey-compact-toggle"), words=journeyCompactWords();
+  if(button){button.textContent=compact?words.normal:words.compact;button.setAttribute("aria-pressed",String(compact));}
+  if(changed && rerender && journeyDatabaseState.data)renderJourneyDatabaseResults();
+}
+function bindJourneyCompactControls() {
+  const page=document.querySelector(".journey-page");
+  if(!page)return;
+  const filter=page.querySelector("#journey-compact-filter");
+  filter?.addEventListener("click",()=>{
+    const open=page.dataset.filters!=="open";
+    page.dataset.filters=open?"open":"closed";
+    filter.setAttribute("aria-expanded",String(open));
+  });
+  page.querySelector("#journey-compact-toggle")?.addEventListener("click",()=>{
+    window.__journeyCompactChoice=page.dataset.compact!=="true";
+    page.dataset.filters="closed";
+    filter?.setAttribute("aria-expanded","false");
+    updateJourneyCompactMode(true);
+    window.scrollTo({top:0,behavior:"instant"});
+  });
+  if(!window.__journeyCompactResizeBound){
+    window.__journeyCompactResizeBound=true;
+    journeyCompactMedia().addEventListener("change",()=>updateJourneyCompactMode(true));
+  }
+  updateJourneyCompactMode();
+}
+function decorateJourneyCompactResults(out) {
+  if(out.closest(".journey-page")?.dataset.compact!=="true")return;
+  const words=journeyCompactWords();
+  const wrap=(nodes,label,cls)=>{
+    if(!nodes.length)return;
+    const details=document.createElement("details");
+    details.className=cls;
+    const summary=document.createElement("summary");
+    summary.textContent=label;
+    details.append(summary);
+    nodes[0].before(details);
+    nodes.forEach(node=>details.append(node));
+  };
+  // Keep reward labels, amounts and original effects; collapse only the long descriptions.
+  out.querySelectorAll(".journey-ui-rich > div").forEach(body=>{
+    const effects=Array.from(body.children).filter(el=>el.matches(".journey-inline-effect,p"));
+    wrap(effects,words.detail,"journey-compact-effect");
+  });
+  out.querySelectorAll(".journey-ui-options").forEach(el=>{el.open=false;});
+  // Training choices show relic identifiers before expanding the complete candidate list.
+  out.querySelectorAll(".journey-arcana-reward-alternative > .journey-relic-support-group").forEach(group=>{
+    const codes=Array.from(group.querySelectorAll(".arcana-reward-title > span")).map(el=>el.textContent.trim().match(/(?:[A-I]X|XX[123])$/)?.[0]).filter(Boolean);
+    wrap([group],words.relic+(codes.length?" · "+codes.join(" / "):""),"journey-compact-relic");
+  });
+}
+
 function bindJourneyDatabaseControls() {
+  bindJourneyCompactControls();
   const search = document.querySelector("#journey-search");
   const clear = document.querySelector("#journey-search-clear");
   const arcana = document.querySelector("#journey-type-arcana");
@@ -9784,7 +9897,7 @@ function bindJourneyDatabaseControls() {
 function createJourneyDatabaseMarkup() {
   const labels = getJourneyLabels();
   return `
-    <div class="journey-page">
+    <div class="journey-page" data-compact="false" data-filters="closed">
       <header class="journey-hero">
         <p class="eyebrow">JOURNEY DATABASE</p>
         <h1 data-i18n-source="여정">${escapeHtml(translateString("여정"))}</h1>
@@ -9802,13 +9915,17 @@ function createJourneyDatabaseMarkup() {
               <input id="journey-search" class="journey-search" type="search" autocomplete="off" placeholder="${escapeHtml(labels.search)}">
               <button id="journey-search-clear" class="journey-search-clear" type="button" aria-label="${escapeHtml(labels.clear)}" hidden>×</button>
             </label>
+            <button type="button" id="journey-compact-filter" class="journey-compact-button" aria-expanded="false" aria-controls="journey-extra-filters">${escapeHtml(journeyCompactWords().filter)}</button>
+            <button type="button" id="journey-compact-toggle" class="journey-compact-button" aria-pressed="false">${escapeHtml(journeyCompactWords().compact)}</button>
           </div>
+          <div id="journey-extra-filters" class="journey-extra-filters">
           <div class="journey-type-row">
             <label><input id="journey-type-arcana" type="checkbox" checked> <span>${escapeHtml(labels.arcana)}</span></label>
             <label><input id="journey-type-events" type="checkbox" checked> <span>${escapeHtml(labels.events)}</span></label>
           </div>
           <div class="journey-category-row">
             ${JOURNEY_CATEGORY_KEYS.map((key) => `<button type="button" data-journey-category="${key}" class="journey-category-button${key === "all" ? " is-active" : ""}">${escapeHtml(labels[key])}</button>`).join("")}
+          </div>
           </div>
           <div class="journey-legend">
             <span><i class="success"></i>${escapeHtml(labels.success)}</span>
@@ -9881,7 +9998,7 @@ const ARCANA_RARITY_ORDER = { SSR: 0, SR: 1, R: 2 };
 // ESPR 한국어 아르카나 목록에서 새 항목 위치 확인 (2026-11-12). 기존 항목 간 순서는 유지합니다.
 // ID 크기나 이름으로 출시 순서를 추정하지 않는다.
 const ARCANA_RELEASE_ORDER = new Map([
-  7106101, 7102001, 7105901, 7101401, 7106001, 7104001, 7103901, 7105801, 7101701, 7104601, 7104501, 7100301, 7103302,
+  7106501, 7106401, 7106101, 7102001, 7105901, 7101401, 7106001, 7104001, 7103901, 7105801, 7101701, 7104601, 7104501, 7100301, 7103302,
   7100501, 7105601, 7105501, 7102501, 7102901, 7101602, 7300301,
   7300201, 7300101, 7102601, 7105701, 7103201, 7100901, 7100801,
   7105401, 7103101, 7104301, 7104401, 7101001, 7150101, 7102101,
@@ -11027,13 +11144,9 @@ function handleRerollGuideClick(event) {
 }
 
 function openSimple(section, options = {}) {
-  // 여정 데이터/백업 로직은 유지하되, 사이트 내부 여정 화면은 공개하지 않는다.
-  // 여정 탭 또는 #journey 접근 시 외부 여정 선택 사이트로 이동한다.
   if (section === "journey") {
-    window.location.href = JOURNEY_EXTERNAL_URL;
-    return;
-  }
-  if (section === "arcana") {
+    simpleContent.innerHTML = createJourneyDatabaseMarkup();
+  } else if (section === "arcana") {
     simpleContent.innerHTML = createArcanaDatabaseMarkup();
   } else if (section === "equipment") {
     simpleContent.innerHTML = createEquipmentDatabaseMarkup();
@@ -11071,6 +11184,7 @@ function openSimple(section, options = {}) {
 
   applyLanguageToDOM(simpleView);
   if (section === "arcana") initializeArcanaDatabase();
+  if (section === "journey") initializeJourneyDatabase();
   if (section === "reroll") initializeRerollGuide();
   if (section === "party") initializePartyGuide();
   showOnly("simple");
@@ -11726,3 +11840,213 @@ applyTheme(readSavedTheme() || "dark", { skipSave: true });
 syncFromHash();
 applyLanguageToDOM(document.body);
 if (languageSelect) languageSelect.value = currentLanguage;
+
+
+
+// Local Journey DB 2026-12-03. Uses the existing site's state, controls and CSS.
+function latestJourneyText(v) {
+  const lang = ({ko:'ko-KR',en:'en-US',ja:'ja-JP'})[currentLanguage] || 'ko-KR';
+  return typeof v === 'string' ? v : (v?.[lang] || v?.['ko-KR'] || '');
+}
+function latestJourneyWords() {
+  return ({ko:{condition:'조건',none:'획득 보상 없음',options:'보상 후보',detail:'상세 정보',more:'더 보기',external:'외부 여정 선택지 사이트',count:'검색 결과',variant:'경우',or:'또는',level:'레벨별 효과',stat:'능력치',source:'획득처'},en:{condition:'Condition',none:'No reward',options:'Reward candidates',detail:'Details',more:'Show more',external:'External Journey Choice site',count:'Results',variant:'Variant',or:'or',level:'Effects by level',stat:'Stats',source:'Sources'},ja:{condition:'条件',none:'獲得報酬なし',options:'報酬候補',detail:'詳細',more:'もっと見る',external:'外部旅程選択肢サイト',count:'検索結果',variant:'ケース',or:'または',level:'レベル別効果',stat:'能力値',source:'入手先'}})[currentLanguage] || {condition:'조건',none:'획득 보상 없음',options:'보상 후보',detail:'상세 정보',more:'더 보기',external:'외부 여정 선택지 사이트',count:'검색 결과',variant:'경우',or:'또는',level:'레벨별 효과',stat:'능력치',source:'획득처'};
+}
+function latestJourneyRich(v) {
+  return escapeHtml(latestJourneyText(v)).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>').replace(/&lt;br\s*\/?&gt;/g,'<br>').replace(/&lt;color=(#[0-9a-fA-F]{3,8})&gt;/g,'<span style="color:$1">').replace(/&lt;\/color&gt;/g,'</span>');
+}
+function latestJourneyAsset(path) {
+  return /^images\/[a-zA-Z0-9_./-]+\.webp$/.test(path || '') && !path.includes('..') ? './data/journey-20261203/'+path : '';
+}
+function latestJourneyIcon(ref, fallback) {
+  const src = latestJourneyAsset(ref?.image || fallback); if (!src) return '';
+  const bg = latestJourneyAsset(ref?.frame_bg);
+  return `<span class="journey-arcana-reward-icon" style="${!bg && /^#[0-9a-f]{6}$/i.test(ref?.frame || '') ? 'background:'+ref.frame+';border-radius:5px;' : ''}">${bg ? `<img src="${escapeHtml(bg)}" alt="" loading="lazy">` : ''}<img src="${escapeHtml(src)}" alt="" loading="lazy"></span>`;
+}
+function latestJourneyEntity(ref, doc) {
+  return ref ? (doc._entities?.[ref.kind]?.[String(ref.id)] || ref) : null;
+}
+function latestJourneyStat(s,doc) { return `${latestJourneyText(doc._labels?.[s.type]) || s.type || ''} ${Number(s.value)>=0?'+':''}${s.value ?? ''}`; }
+function latestJourneyDetails(ref,doc,effectOnly=false,inline=false) {
+  const e=latestJourneyEntity(ref,doc); if(!e)return '';
+  const w=latestJourneyWords(); const lines=[];
+  const regularPotential=(ref.kind==='RT_SE_POTEN' || ref.kind==='RT_STAT_POTEN') && e.type==='일반 잠재력';
+  const rich=text=>{
+    const html=latestJourneyRich(text);
+    if(!regularPotential)return html;
+    return html.split(/(<[^>]+>)/g).map(part=>part.startsWith('<')?part:part.replace(/[+-]?\d+(?:[.,]\d+)?\s*[%％]/g,value=>`<span class="journey-potential-percent">${value}</span>`)).join('');
+  };
+  if(!effectOnly) for(const text of [e.desc,e.description]) if(latestJourneyText(text))lines.push(`<div>${rich(text)}</div>`);
+  if(e.turn)lines.push(`<div>${escapeHtml(latestJourneyText(doc._templates?.turn).replace('{0}',e.turn)||String(e.turn))}</div>`);
+  if(ref.kind==='RT_JOURNEY_BUFF' && e.value)lines.push(`<div>${escapeHtml(e.type==='JBT_AP_BONUS'?`+${e.value}`:`${e.value/100}%`)}</div>`);
+  if(e.levels?.length > 1)lines.push(`<div>${escapeHtml(w.level)}</div>`,...e.levels.map(l=>`<div>Lv.${escapeHtml(String(l.level))} ${rich(l.desc)}</div>`));
+  if(e.stat_type)lines.push(`<div>${escapeHtml(latestJourneyStat({type:e.stat_type,value:e.stat_value},doc))}</div>`);
+  if(e.ratio)lines.push(`<div>${escapeHtml(String(e.ratio/100))}%</div>`);
+  if(e.stats?.length)lines.push(`<div>${e.stats.map(s=>escapeHtml(latestJourneyStat(s,doc))).join(' · ')}</div>`);
+  if(e.charm_info?.stat_type)lines.push(`<div>${escapeHtml(latestJourneyStat({type:e.charm_info.stat_type,value:e.charm_info.stat_value},doc))}${e.charm_info.pp ? ' · PP '+escapeHtml(String(e.charm_info.pp)):''}</div>`);
+  if(e.charm_info?.se_list?.length)lines.push(...e.charm_info.se_list.map(t=>`<div>${latestJourneyRich(t)}</div>`));
+  if(e.req_coin)lines.push(`<div>${escapeHtml(latestJourneyText(doc._labels?.RT_COIN))} ${escapeHtml(String(e.req_coin))}</div>`);
+  if(!effectOnly && e.events?.length)lines.push(`<div>${escapeHtml(w.source)}: ${e.events.map(t=>escapeHtml(latestJourneyText(t))).join(' · ')}</div>`);
+  if(!lines.length)return '';
+  if(inline) {
+    const content=`<div class="journey-inline-effect">${lines.map(line=>`<p>${line.replace(/^<div>|<\/div>$/g,"")}</p>`).join("")}</div>`;
+    return regularPotential?`<details class="journey-compact-effect journey-potential-effect"><summary>${escapeHtml(journeyCompactWords().detail)}</summary>${content}</details>`:content;
+  }
+  return `<details class="journey-arcana-reward-description"><summary>${escapeHtml(w.detail)}</summary>${lines.join('')}</details>`;
+}
+
+function latestJourneyRelicGroups(doc) {
+  const choices=doc?.journeys?.['훈련의 방향성']?.choices || [];
+  const ids=[[5370001,5370005,5370006],[5370002,5370003,5370004],[5370007,5370008,5370012],[5370010,5370011,5370009]];
+  return ids.map((items,i)=>({ids:items,token:5270004+i,title:latestJourneyText(choices[i]?.name)}));
+}
+function latestJourneyRelicOptions(refs, renderOption, doc) {
+  const groups=latestJourneyRelicGroups(doc);
+  const byId = new Map(refs.map(ref => [Number(ref.id), ref]));
+  const known = new Set(groups.flatMap(group => group.ids));
+  const grouped = groups.map(group => {
+    const options = group.ids.map(id => byId.get(id)).filter(Boolean);
+    if (!options.length) return '';
+    const title = group.title;
+    return `<section class="journey-relic-support-group" style="margin:8px 0;padding:8px;border:1px solid rgba(128,128,128,.28);border-radius:8px;min-width:0"><div style="font-weight:750;font-size:inherit;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere">${escapeHtml(title)}</div>${options.map(renderOption).join('')}</section>`;
+  }).join('');
+  return grouped + refs.filter(ref => !known.has(Number(ref.id))).map(renderOption).join('');
+}
+
+function latestJourneyTrainingRelics(r,doc,renderOption) {
+  const group=latestJourneyRelicGroups(doc).find(g=>g.token===Number(r.reward_id));
+  if(!group || r.type!=='RT_JOURNEY_ITEM') return null;
+  const words=({ko:{heading:'이후 고대 구원자의 유물 보상 후보',note:'IX는 해당 유물이 등장하는 경우에만 선택 가능'},en:{heading:'Reward candidates in the subsequent Relic of an Ancient Savior event',note:'IX is selectable only when available in the event.'},ja:{heading:'後続の古代救援者の遺物イベントの報酬候補',note:'IXはイベントに出現する場合のみ選択可能。'}})[currentLanguage] || {heading:'이후 고대 구원자의 유물 보상 후보',note:'IX는 해당 유물이 등장하는 경우에만 선택 가능'};
+  const refs=group.ids.map(id=>doc._entities?.RT_JOURNEY_ITEM?.[id]).filter(Boolean).map(e=>({...e,kind:'RT_JOURNEY_ITEM'}));
+  if(!refs.length) return null;
+  return `<div class="journey-arcana-reward-alternative"><section class="journey-relic-support-group" style="margin:6px 0;padding:8px;border:1px solid rgba(128,128,128,.28);border-radius:8px;min-width:0"><div style="font-weight:750;margin-bottom:6px;word-break:keep-all;overflow-wrap:anywhere">${escapeHtml(words.heading)}</div>${refs.map(renderOption).join('')}${group.ids.includes(5370012)?`<div class="journey-arcana-reward-description">${escapeHtml(words.note)}</div>`:''}</section></div>`;
+}
+function latestJourneyReward(r,doc,isAncientRelic=false) {
+  const w=latestJourneyWords(),ref=r.ref || r.target_ref,entity=latestJourneyEntity(ref,doc);
+  const refs=r.option_refs || [];
+  const isTrainingLink=r.type==="RT_JOURNEY_ITEM" && latestJourneyRelicGroups(doc).some(g=>g.token===Number(r.reward_id));
+  const renderOption=o=>{const only=(isAncientRelic || isTrainingLink) && Number(o.id)>=5370001 && Number(o.id)<=5370012;
+    return '<div class="arcana-reward-item is-rich journey-ui-rich">'+latestJourneyIcon(o)+'<div><div class="arcana-reward-title"><span>'+escapeHtml(latestJourneyText(o.name))+'</span></div>'+latestJourneyDetails(o,doc,only,true)+'</div></div>';
+  };
+  const training=latestJourneyTrainingRelics(r,doc,renderOption);
+  if(training) return training;
+  const options=isAncientRelic && r.type==="NT_CHARM" ? latestJourneyRelicOptions(refs,renderOption,doc) : refs.map(renderOption).join('');
+  const statIcons={JST_POWER:"power",JST_HEALTH:"health",JST_ENDURANCE:"endurance",JST_FOCUS:"focus",JST_PROTECT:"protect"};
+  const statIcon=r.type==="RT_STAT" && statIcons[r.reward_stat] ? '<img src="./data/arcana-assets/status/'+statIcons[r.reward_stat]+'.webp" alt="" loading="lazy">' : '';
+  const icon=statIcon || latestJourneyIcon(ref,r.icon);
+  const numeric=String(latestJourneyText(r.text)).match(/^(.*?)\s+([+-]\s*\d+(?:[.,]\d+)?%?(?:\s*[~～–]\s*[+-]?\s*\d+(?:[.,]\d+)?%?)?)$/);
+  const numberMarkup=value=>value?'<strong class="'+(String(value).trim().startsWith("-")?'is-negative':'')+'">'+escapeHtml(value)+'</strong>':'';
+  if(ref || options) {
+    let label=latestJourneyText(r.text), amount="", details="";
+    if(r.type==="RT_JOURNEY_BUFF" && entity?.name) {
+      label=latestJourneyText(entity.name);
+      const template=latestJourneyText(doc._templates?.turn);
+      const turns=Number(r.min);
+      if(Number.isFinite(turns) && turns>0) amount=template.includes('{0}')?template.replace('{0}',turns):String(turns)+({ko:'턴',en:' turns',ja:'ターン'}[currentLanguage]||'');
+      details=latestJourneyText(entity.desc)?'<p>'+latestJourneyRich(entity.desc)+'</p>':latestJourneyDetails(ref,doc,false,true);
+    } else if((r.type==="RT_SE_POTEN" || r.type==="RT_STAT_POTEN") && entity?.name) {
+      label=latestJourneyText(entity.name);
+      // Keep explicit discount/amount qualifiers from the source.
+      const original=latestJourneyText(r.text);
+      if(original && original!==label && original.includes(label)) label=original;
+      details=latestJourneyDetails(ref,doc,false,true);
+    } else {
+      details=latestJourneyDetails(ref,doc,false,true);
+    }
+    return '<div class="arcana-reward-item is-rich journey-ui-rich">'+icon+'<div><div class="arcana-reward-title"><span>'+escapeHtml(label)+'</span>'+numberMarkup(amount)+'</div>'+details+(options?'<details open class="journey-ui-options"><summary>'+escapeHtml(w.options)+' ('+refs.length+')</summary>'+options+'</details>':'')+'</div></div>';
+  }
+  return '<div class="arcana-reward-item">'+icon+'<span>'+escapeHtml(numeric?numeric[1]:latestJourneyText(r.text))+'</span>'+numberMarkup(numeric?.[2])+'</div>';
+}
+function latestJourneyOutcome(groups,tone,doc,isAncientRelic=false) {
+  if(!groups?.length)return '';
+  return '<div class="arcana-choice-result is-'+tone+'"><strong>'+escapeHtml(arcanaUi(tone))+'</strong><div>'+groups.map(g=>'<div class="arcana-reward-group">'+g.map((r,i)=>(i?'<span class="arcana-reward-or">'+escapeHtml(latestJourneyWords().or)+'</span>':'')+latestJourneyReward(r,doc,isAncientRelic)).join('')+'</div>').join('')+'</div></div>';
+}
+function latestJourneyVariants(choice) {
+  const selected=({easy:'SD_EASY',normal:'SD_NORMAL',hard:'SD_HARD'})[journeyDatabaseState.difficulty];
+  return (choice.variants||[]).filter(v=>!selected || !v.difficulty_keys?.length || v.difficulty_keys.includes(selected));
+}
+function latestJourneyEventVisible(e) {return (e.choices||[]).some(c=>latestJourneyVariants(c).length);}
+function latestJourneyEvent(e,doc,eventIndex=0) {
+  const isAncientRelic=e?.name?.['ko-KR']==='고대 구원자의 유물';
+  const w=latestJourneyWords();
+  const list=(e.choices||[]).map((c,i)=>({c,i,vs:latestJourneyVariants(c)})).filter(x=>x.vs.length);
+  const variants=vs=>vs.map((v,i)=>{
+    const meta=[...(v.difficulties||[]),...(v.battle_names||[])].map(latestJourneyText).filter(Boolean).map(t=>'<span class="journey-data-row is-difficulty">'+escapeHtml(t)+'</span>').join(' ');
+    const cond=v.condition?'<div class="arcana-choice-result journey-ui-condition"><strong>'+escapeHtml(w.condition)+'</strong><div>'+latestJourneyReward(v.condition,doc)+'</div></div>':'';
+    const outcomes=latestJourneyOutcome(v.success_rewards,'success',doc,isAncientRelic)+latestJourneyOutcome(v.failure_rewards,'failure',doc,isAncientRelic);
+    return '<div class="journey-ui-variant">'+(vs.length>1?'<div class="journey-ui-variant-label">'+escapeHtml(w.variant)+' '+(i+1)+'</div>':'')+meta+cond+(outcomes||'<div class="journey-data-row">'+escapeHtml(w.none)+'</div>')+'</div>';
+  }).join('');
+  return '<article class="arcana-event journey-ui-event"><h3><span>'+(eventIndex+1)+'</span>'+escapeHtml(latestJourneyText(e.name))+'</h3>'+((e.times||[]).map(t=>'<span class="journey-data-row is-difficulty">'+escapeHtml(String(t))+'</span>').join(''))+'<div class="arcana-choice-list">'+list.map(({c,i,vs})=>'<div class="arcana-choice"><h4><span>'+(i+1)+'</span>'+escapeHtml(latestJourneyText(c.name)||arcanaUi('automatic'))+'</h4>'+variants(vs.slice(0,15))+(vs.length>15?'<details><summary>'+escapeHtml(w.more)+' ('+(vs.length-15)+')</summary>'+variants(vs.slice(15))+'</details>':'')+'</div>').join('')+'</div></article>';
+}
+function latestJourneyNormalizeSearch(v) {
+  return String(v || '').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+}
+function latestJourneySearchFields(entry, doc) {
+  const fields=[];
+  const add=value=>{
+    const label=latestJourneyText(value);
+    if(label) fields.push(latestJourneyNormalizeSearch(label));
+  };
+  const addRef=ref=>{if(ref) add(ref.name || latestJourneyEntity(ref,doc)?.name);};
+  const addReward=(r, isRelic)=>{
+    if(!r) return;
+    const training=latestJourneyRelicGroups(doc).find(g=>g.token===Number(r.reward_id) && r.type==='RT_JOURNEY_ITEM');
+    if(training) {
+      for(const id of training.ids) add(doc._entities?.RT_JOURNEY_ITEM?.[id]?.name);
+      return;
+    }
+    add(r.text); addRef(r.ref); addRef(r.target_ref);
+    for(const ref of r.option_refs || []) addRef(ref);
+    if(isRelic && r.type==='NT_CHARM') {
+      const ids=new Set((r.option_refs || []).map(ref=>Number(ref.id)));
+      for(const group of latestJourneyRelicGroups(doc)) if(group.ids.some(id=>ids.has(id))) add(group.title);
+    }
+  };
+  const event=e=>{
+    add(e.name);
+    const isRelic=e.name?.['ko-KR']==='고대 구원자의 유물';
+    for(const c of e.choices || []) {
+      const variants=latestJourneyVariants(c);
+      if(!variants.length) continue;
+      add(c.name);
+      for(const v of variants) {
+        addReward(v.condition,isRelic);
+        for(const name of v.battle_names || []) add(name);
+        for(const group of [...(v.success_rewards || []),...(v.failure_rewards || [])])
+          for(const reward of group || []) addReward(reward,isRelic);
+      }
+    }
+  };
+  add(entry.name); add(entry.char_name);
+  if(Array.isArray(entry.events)) {
+    for(const e of entry.events) if(latestJourneyEventVisible(e)) event(e);
+  } else event(entry);
+  return fields;
+}
+function latestJourneySearchMatches(entry, doc, query) {
+  return !query || latestJourneySearchFields(entry,doc).some(field=>field.includes(query));
+}
+function renderLatestJourneyResults() {
+  const out=document.querySelector('#journey-results'); if(!out)return;
+  const s=journeyDatabaseState,d=s.data,l=getJourneyLabels(),w=latestJourneyWords();
+  if(!d){out.innerHTML=`<div class="journey-status">${escapeHtml(l.loading)}</div>`;return;}
+  const q=latestJourneyNormalizeSearch(s.query);
+  const matches=v=>latestJourneySearchMatches(v,d,q);
+  const a=s.showArcana && s.category==='all' ? (d.arcanas||[]).filter(x=>matches(x)&&x.events.some(latestJourneyEventVisible)).map(x=>({a:x})) : [];
+  const e=s.showEvents ? Object.entries(d.journeys||{}).filter(([k,v])=>(s.category==='all'||d._categories[k]===s.category)&&matches(v)&&latestJourneyEventVisible(v)).map(([k,v])=>({e:v})) : [];
+  const cards=[...a,...e];
+  const key=JSON.stringify([currentLanguage,s.query,s.category,s.difficulty,s.showArcana,s.showEvents]);
+  if(s.latestKey!==key){s.latestKey=key;s.latestLimit=20;}
+  const limit=s.latestLimit||20;
+  out.innerHTML=`<div class="journey-data-row">${escapeHtml(w.count)}: ${cards.length}</div>`+(cards.length?cards.slice(0,limit).map(({a,e})=>a?`<article class="journey-entry-card journey-arcana-card"><div class="journey-data-row is-title">[${escapeHtml(l.arcana)}] ${escapeHtml(latestJourneyText(a.name))}</div><div class="journey-data-row">${escapeHtml(a.rarity||'')} · ${escapeHtml(latestJourneyText(a.char_name))}</div><div class="arcana-section-title-row journey-ui-heading"><h2>${escapeHtml(arcanaUi("events"))}</h2><span>${a.events.filter(latestJourneyEventVisible).length}${escapeHtml(arcanaUi("eventCount"))}</span></div><div class="arcana-event-list">${a.events.filter(latestJourneyEventVisible).map((ev,i)=>latestJourneyEvent(ev,d,i)).join('')}</div></article>`:`<article class="journey-entry-card"><div class="arcana-event-list">${latestJourneyEvent(e,d)}</div></article>`).join(''):`<div class="journey-status">${escapeHtml(l.empty)}</div>`)+(cards.length>limit?`<button type="button" id="journey-latest-more" class="journey-category-button">${escapeHtml(w.more)} (${cards.length-limit})</button>`:'');
+  decorateJourneyCompactResults(out);
+  out.querySelector('#journey-latest-more')?.addEventListener('click',()=>{s.latestLimit=limit+20;renderLatestJourneyResults();});
+}
+async function loadLatestJourneyDatabase() {
+  const out=document.querySelector('#journey-results');if(!out)return;
+  const s=journeyDatabaseState,l=getJourneyLabels(),token=++s.requestToken;
+  s.data=null;out.innerHTML=`<div class="journey-status">${escapeHtml(l.loading)}</div>`;
+  try{const res=await fetch('./data/journey-20261203/journey-choice.json?v=20261217');if(!res.ok)throw Error(`HTTP ${res.status}`);const d=await res.json();if(!Array.isArray(d.arcanas)||!d.journeys)throw Error('Invalid Journey data');if(token!==journeyDatabaseState.requestToken)return;s.data=d;renderLatestJourneyResults();}catch(error){if(token===journeyDatabaseState.requestToken)out.innerHTML=`<div class="journey-status error">${escapeHtml(l.loadError)}<small>${escapeHtml(error.message||'')}</small></div>`;}
+}
+
+function renderJourneyDatabaseResults() { return renderLatestJourneyResults(); }
+async function loadJourneyDatabase() { return loadLatestJourneyDatabase(); }

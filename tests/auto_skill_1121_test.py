@@ -107,17 +107,17 @@ class ClientEvidenceTest(unittest.TestCase):
         self.assertIn('AllyHpRateLessThan', nkm[7587 - 1])
         self.assertIn('10000f', nkm[7591 - 1])
         self.assertIn('NST_ACTIVE', nkm[7202 - 1])
-        self.assertIn('OBF_10273(OBF_28657 ', nkm[14557 - 1])
-        self.assertIn('OBF_9910 + 1', nkm[17261 - 1])
-        level_up = [i + 1 for i, s in enumerate(nkm) if s.strip().endswith('.OBF_26935.OBF_31376();')]
-        self.assertEqual(level_up, [14621])   # 노바 버스트 레벨 증가는 요청 처리기 한 곳뿐
-        self.assertIn('OBF_6477(OBF_1956, OBF_23788: true)', nkm[13241 - 1])
+        self.assertIn('OBF_12313(OBF_15761 ', nkm[14504 - 1])
+        self.assertIn('OBF_26029 + 1', nkm[17192 - 1])
+        level_up = [i + 1 for i, s in enumerate(nkm) if s.strip().endswith('.OBF_30718.OBF_11723();')]
+        self.assertEqual(level_up, [14568])   # 노바 버스트 레벨 증가는 요청 처리기 한 곳뿐
+        self.assertIn('OBF_10536(OBF_18463, OBF_12590: true)', nkm[13192 - 1])
 
     def test_nkc_lines(self):
         nkc = self._lines('NKC')
         self.assertIn('NBIT_NOVA_BURST', nkc[154869 - 1])
         self.assertIn('TS_WAIT_SKILL_INPUT', nkc[154869 - 1])
-        self.assertIn('new OBF_28657()', nkc[27317 - 1])
+        self.assertIn('new OBF_15761()', nkc[27317 - 1])
         self.assertIn('TS_IDLE', nkc[27038 - 1])
 
 

@@ -6,24 +6,24 @@
    "per_run": "1b6024fb0c722462a9f8",
    "prog": 1.0,
    "raw_runs": "1634c8429b556bce40aa",
-   "result": "de3ed4bf3e44597c204f",
-   "web": "76401e8e9a3a6579c436"
+   "result": "da56e6929e209bb94b6e",
+   "web": "66d2668c7feb26d6f50e"
   },
   "clo_moon100/A/s2": {
    "clear": 1.0,
    "per_run": "1a2139adb4a64d40989e",
    "prog": 1.0,
    "raw_runs": "8887818106e4b3c1495d",
-   "result": "0e21ac86a76ceffdff5d",
-   "web": "1b92f79a559177bade22"
+   "result": "7f37e5796df7fca1c80d",
+   "web": "ec6dc0088719d910ca38"
   },
   "clo_moon100/A/s3": {
    "clear": 1.0,
-   "per_run": "f2aeb42eefb03e26208d",
+   "per_run": "6b9ecac4fa031ca0e40f",
    "prog": 1.0,
-   "raw_runs": "824d65c564fe80eea023",
-   "result": "c8a6859cd6691845fca6",
-   "web": "fce83f482bed064e885b"
+   "raw_runs": "4b475fc6584c28ed5741",
+   "result": "72d6e0eb4e1ffa4690e6",
+   "web": "08217c44507e78a141df"
   },
   "clo_moon100/B/s1": {
    "clear": 1.0,
@@ -50,28 +50,28 @@
    "web": "11ea64bb83c1eb31b667"
   },
   "clo_sun250/A/s1": {
-   "clear": 0.75,
-   "per_run": "a0a9e0c11fcdbf672126",
-   "prog": 0.9747,
-   "raw_runs": "446cb212398a2d0f12f3",
-   "result": "65b752df3be8fa1338ed",
-   "web": "0e23ad6824436fd7952d"
+   "clear": 0.5,
+   "per_run": "a7e4fea5b625624b5dec",
+   "prog": 0.9372,
+   "raw_runs": "bfeb7cf3d2f7bab88194",
+   "result": "0da5e1ad74b3fe96626b",
+   "web": "bd9f276624618de78f7f"
   },
   "clo_sun250/A/s2": {
    "clear": 0.625,
-   "per_run": "fe029f4955361634666f",
-   "prog": 0.9504,
-   "raw_runs": "359f7d113d238170dd43",
-   "result": "676d3aa7e447a6c5fc68",
-   "web": "4af38aadf9ef87333a35"
+   "per_run": "e96dc1c9674e23ae8b49",
+   "prog": 0.9506,
+   "raw_runs": "65434febf2f5a569ee09",
+   "result": "36ba5e51ae0313fb43cb",
+   "web": "fdfcf8cf117948ed42e8"
   },
   "clo_sun250/A/s3": {
-   "clear": 0.625,
-   "per_run": "83f677e7a000d408df00",
-   "prog": 0.9621,
-   "raw_runs": "5a3298069ef908a3280d",
-   "result": "c7373eb627b2d0134f1e",
-   "web": "de1108e2a0a3842690ac"
+   "clear": 0.5,
+   "per_run": "80537054225d440f6bcc",
+   "prog": 0.9567,
+   "raw_runs": "cde65afe2ab105155744",
+   "result": "63770a71b25c8c3c7e3e",
+   "web": "8ec24e2047a344c4b324"
   },
   "clo_sun250/B/s1": {
    "clear": 0.125,
@@ -99,27 +99,27 @@
   },
   "cosmo_gille1/A/s1": {
    "clear": 1.0,
-   "per_run": "658ec6de12bf0aaf420d",
+   "per_run": "39af2222be56ebf8eebf",
    "prog": 1.0,
-   "raw_runs": "e65ef3be0be16263664c",
-   "result": "03c9d5bd555f2d120710",
-   "web": "cc8bbcfcfebbe6b4b65b"
+   "raw_runs": "26e08ec8ffb055fe51a6",
+   "result": "83ef668bd4f88993e426",
+   "web": "79cc1330518f3eb313da"
   },
   "cosmo_gille1/A/s2": {
    "clear": 1.0,
-   "per_run": "8d6ca322a8702bae071a",
+   "per_run": "4a02e0e2037aa2cacbcf",
    "prog": 1.0,
-   "raw_runs": "46f900f0865295d379f1",
-   "result": "8e6f67fc98f8ecb53473",
-   "web": "46239ce0564e82b8cd28"
+   "raw_runs": "b575235be006b9a75961",
+   "result": "cb689331ff1816682ecb",
+   "web": "7e9db3db2cdbfcb98867"
   },
   "cosmo_gille1/A/s3": {
    "clear": 1.0,
    "per_run": "66b5ace3f0c287fcd667",
    "prog": 1.0,
    "raw_runs": "0ebf8aaa49a34be2a3da",
-   "result": "f95952980735a4c9247a",
-   "web": "23a51a0586ba460183b1"
+   "result": "3e5e78438556a8d2ff25",
+   "web": "35566a14f6d20418937e"
   },
   "cosmo_gille1/B/s1": {
    "clear": 1.0,
@@ -148,26 +148,26 @@
   "cosmo_raid_bask3/A/s1": {
    "clear": 0.0,
    "per_run": "d151b72360acf4b2b812",
-   "prog": 0.5113,
-   "raw_runs": "5bb404217107fdb24d63",
-   "result": "4209d96aa41ec5f9c62b",
-   "web": "095c7b268c296dd6abfc"
+   "prog": 0.5181,
+   "raw_runs": "6d0d914ceba62d9d4470",
+   "result": "b1daf93e036101cb3db1",
+   "web": "3290cd36c3e32d0de264"
   },
   "cosmo_raid_bask3/A/s2": {
    "clear": 0.0,
    "per_run": "d151b72360acf4b2b812",
-   "prog": 0.4599,
-   "raw_runs": "ac97ba776dcc7f93875b",
-   "result": "b43e705c56f6f53a36c4",
-   "web": "b74332acdfca24521e55"
+   "prog": 0.4655,
+   "raw_runs": "5a9990433867f9661e6c",
+   "result": "7beec84c7c63ee86e4c3",
+   "web": "7061e29350eb2d6873d2"
   },
   "cosmo_raid_bask3/A/s3": {
    "clear": 0.0,
    "per_run": "d151b72360acf4b2b812",
-   "prog": 0.4303,
-   "raw_runs": "7917c7bf9c21f8c284f6",
-   "result": "17767ffcc319e698cd1d",
-   "web": "7feb320a2d712c877534"
+   "prog": 0.4377,
+   "raw_runs": "c54ff68d222e61df4adb",
+   "result": "d4b148d8d9a465b0fd17",
+   "web": "30a2d40036a27f437b75"
   },
   "cosmo_raid_bask3/B/s1": {
    "clear": 0.0,
@@ -196,26 +196,26 @@
   "guild_l1/A/s1": {
    "clear": 0.0,
    "per_run": "d583c25afb77d0f9c416",
-   "prog": 0.5419,
-   "raw_runs": "e5e14a4e0ae5bb728bfc",
-   "result": "22396a2f82ab9d5a4702",
-   "web": "46657b538b36b33c4c30"
+   "prog": 0.5423,
+   "raw_runs": "3150e818da60599f9200",
+   "result": "60c6a432f9984885def8",
+   "web": "55e737ee6d4a9cafe833"
   },
   "guild_l1/A/s2": {
    "clear": 0.0,
    "per_run": "d583c25afb77d0f9c416",
-   "prog": 0.5452,
-   "raw_runs": "7f571fdacb99770cca3d",
-   "result": "0cc3549c63ac068a3118",
-   "web": "eca6b386e1fb7da738c8"
+   "prog": 0.5435,
+   "raw_runs": "9658f23e26eba55a22ff",
+   "result": "c01d57a9fa4ae8418113",
+   "web": "d36ba3a806a33ebe9878"
   },
   "guild_l1/A/s3": {
    "clear": 0.0,
    "per_run": "d583c25afb77d0f9c416",
-   "prog": 0.5303,
-   "raw_runs": "99dae768c39edfbf6304",
-   "result": "f56c696e0ff452b9b72b",
-   "web": "209276f986af3c85acbc"
+   "prog": 0.5216,
+   "raw_runs": "105865c1de1ee51c6e2e",
+   "result": "68982505d02e55b3563a",
+   "web": "7bf27bb8ea258bd3c4dd"
   },
   "guild_l1/B/s1": {
    "clear": 0.0,
@@ -246,24 +246,24 @@
    "per_run": "102dbf43be3b4cb9799c",
    "prog": 1.0,
    "raw_runs": "a3b285a1bb84d68bc6d9",
-   "result": "f307e7a83f09bec7a8d7",
-   "web": "96cefd625df4db950389"
+   "result": "6fe795f1b0c6538de603",
+   "web": "59161910e6e693dfe5dc"
   },
   "op/A/s2": {
    "clear": 1.0,
    "per_run": "102dbf43be3b4cb9799c",
    "prog": 1.0,
    "raw_runs": "9687372b980c498c4221",
-   "result": "ed217c2436441dbfd064",
-   "web": "ae1337bf518cb33bffad"
+   "result": "a64ffc25627f0add9dc1",
+   "web": "274d6232b60f81986799"
   },
   "op/A/s3": {
    "clear": 1.0,
    "per_run": "102dbf43be3b4cb9799c",
    "prog": 1.0,
    "raw_runs": "e5c3a805905e239bb4f2",
-   "result": "2efc27a8a27a46ad991f",
-   "web": "1598b9c2e67c86d96dcd"
+   "result": "882587a546c1c741a102",
+   "web": "d6c3ceb6cfe1100aecfb"
   },
   "op/B/s1": {
    "clear": 1.0,

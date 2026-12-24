@@ -161,10 +161,10 @@ def build_fixed(tables):
     rows = {r['m_SEID']: r for n in (1, 2) for r in jsonc(tables / f'CLIENT_SE_TEMPLET_SKILL_{n}.json')['Data']}
     rows.update({r['m_SEID']: r for r in jsonc(tables / 'CLIENT_SE_TEMPLET_BATTLE_EFFECT.json')['Data']})
     buffs = {r['m_BuffStrID']: r['m_BuffID'] for r in jsonc(tables / 'CLIENT_BUFF_TEMPLET.json')['Data']}
-    # 벨그라스(일반 스테이지·코스모) 궁극기 시작 자기 고정 피해: SE930082301..350, 중첩 n당 5000.
-    hyper = {rows[930082300 + n]['m_BuffStrID'] for n in range(1, 51)}
+    # 벨그라스(일반 스테이지·코스모) 궁극기 시작 자기 고정 피해: SE930081301..350, 중첩 n당 5000.
+    hyper = {rows[930081300 + n]['m_BuffStrID'] for n in range(1, 51)}
     for n in range(1, 51):
-        r = rows[930082300 + n]
+        r = rows[930081300 + n]
         assert (r['AddTrueDamageValue'], r['m_BuffTargetType'], r['m_Condition']['m_ActiveType']) == (5000 * n, 'NSETT_SELF', 'NSEAT_SKILL_START'), n
     assert len(hyper) == 1
     # 코스모 EX 응징(SET_31): SE9403101, 공격력 30%, AutoTargetId 10(조건 있음 → 재선택 없음).

@@ -28,10 +28,10 @@ const block = (start, end) => {
 const code = [block("const JOURNEY_STAT_PRIORITY_PATTERNS =", /^}\);/), block("const JOURNEY_STAT_PRIORITY_EXCEPTIONS =", /^}\);/),
   block("function getJourneyStatPriorityRows(", /^}/)].join("\n");
 const rows = new Function(code + "\nreturn getJourneyStatPriorityRows;")();
-// SAVIORS 는 다른 함수들을 부르므로 실행하지 않고, 구원자 항목 첫머리의 id·className 줄만 읽는다(들여쓰기 4칸 = 구원자 항목의 바로 아래 값)
+// SAVIORS 는 다른 함수들을 부르므로 실행하지 않고, 구원자 항목 첫머리의 id·className 줄만 읽는다(들여쓰기 4칸, 뒤에 덧붙인 항목은 2칸 = 구원자 항목의 바로 아래 값)
 const saviors = [];
 for (const l of block("const SAVIORS =", /^];/).split("\n")) {
-  const id = l.match(/^    "id": "([^"]+)",?\s*$/), cls = l.match(/^    "className": "([^"]+)",?\s*$/);
+  const id = l.match(/^(?:  |    )"id": "([^"]+)",?\s*$/), cls = l.match(/^(?:  |    )"className": "([^"]+)",?\s*$/);
   if (id) saviors.push({id: id[1], className: null});
   else if (cls && saviors.length && saviors[saviors.length - 1].className === null) saviors[saviors.length - 1].className = cls[1];
 }

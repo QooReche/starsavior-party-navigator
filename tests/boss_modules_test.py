@@ -63,7 +63,7 @@ class BossModulesTest(unittest.TestCase):
             self.assertEqual(gd.page_payload(current)['season']['id'], chosen)
             self.assertTrue(gd.foe_content(current)['tabs'][0]['stages'])
         api.clear_engine_caches()
-        self.assertEqual(guild.load()['season']['id'], 30112)
+        self.assertEqual(guild.load()['season']['id'], 30113)
         # Disabling the module resolution cannot silently fall back to the current boss.
         with patch('battlesim.starsavior.boss_registry.module', side_effect=ValueError('mutation')):
             with self.assertRaisesRegex(ValueError, 'mutation'):

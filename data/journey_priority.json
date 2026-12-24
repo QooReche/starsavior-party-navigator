@@ -11,9 +11,7 @@
  "db_fetched": "2026-12-03",
  "roster": "data/savior_reco.json",
  "fallback_note": "fallback = 페이지 로스터에는 있으나 공략 DB 에 아직 없는 구원자 — 직업 기본 우선순위로 채움(공략 DB 미반영)",
- "fallback": {
-  "carnelia-moon-striker": "스트라이커"
- },
+ "fallback": {},
  "units": {
   "lydia-moon-caster": [
    {
@@ -1315,11 +1313,15 @@
       0
      ],
      [
-      1,
+      3
+     ],
+     [
+      1
+     ],
+     [
       2
      ],
      [
-      3,
       4
      ]
     ]

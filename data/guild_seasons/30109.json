@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "asOf": "2026-12-03",
- "gameBuild": "27103103",
+ "asOf": "2026-12-24",
+ "gameBuild": "27623727",
  "dependencies": {
   "rawdata/databook_main.json": "json:25cdea7204f5f8e6980ff14407c5926fab98b469875bf2b501397221cd6815ec",
   "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
   "data/foe_spawn.json": "json:e4f61e7a9641c2e8c777b66fd791217393304e9917be72cc5669fab72a35cc5a",
-  "rawdata/guide_app-core.js": "100887b54d0e1a5ab43ccbefba0c4c51f03b7179885a65617a557b061c362f70",
+  "rawdata/guide_app-core.js": "fe5349b9c4fa305d4b1fcef81a3602a6e250fd7702fb613f9af3009655b1a782",
   "data/synergy_tags.json": "json:1135120ecc202e7cbb75acdea9fc94f3ad6a47d3b4a2fc692457f87413e7251c",
   "data/myinfo_combat.json": "json:1dece14ad6209541c9fca1b0c34eca124168bb2768ad3344c6c1275d18979729",
   "data/auto_skill.json": "json:6acd3d952ea032b3f2263513b33444147aa206e1326f405d037d31d60b30579b",
-  "data/foe_auto.json": "json:9e09efdc7636ef9d9d5f1b66a680fddd6d246c7576c9e280a1f23bf615351754",
+  "data/foe_auto.json": "json:ef1566ff224ac4c1101eac9f327f8010f3b0cb037427193cabfb8662a821acef",
   "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
   "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
@@ -35,8 +35,8 @@
  },
  "provenance": {
   "kind": "current-client-extraction",
-  "build": "27103103",
-  "note": "27103103 클라에서 추출. 당시 빌드 재현본이 아님.",
+  "build": "27623727",
+  "note": "27623727 클라에서 추출. 당시 빌드 재현본이 아님.",
   "source": "tables/GUILD_DUNGEON_SEASON_TEMPLET.json:368"
  },
  "season": {
@@ -96,7 +96,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116269",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117549",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -122,7 +122,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116269",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117549",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -154,14 +154,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117851",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119131",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1416"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1514"
   },
   {
    "step": 2,
@@ -203,7 +203,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116299",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117579",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -229,7 +229,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116299",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117579",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -261,14 +261,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117883",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119163",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1444"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1544"
   },
   {
    "step": 3,
@@ -310,7 +310,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116329",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117609",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -336,7 +336,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116329",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117609",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -368,14 +368,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117915",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119195",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1472"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1574"
   },
   {
    "step": 4,
@@ -417,7 +417,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116359",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117639",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -443,7 +443,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116359",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117639",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -475,14 +475,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117947",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119227",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1500"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1604"
   },
   {
    "step": 5,
@@ -524,7 +524,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116389",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117669",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -550,7 +550,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116389",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117669",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -582,14 +582,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117979",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119259",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1528"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1634"
   },
   {
    "step": 6,
@@ -631,7 +631,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116419",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117699",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -657,7 +657,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116419",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117699",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -689,14 +689,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118011",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119291",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1556"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1664"
   },
   {
    "step": 7,
@@ -738,7 +738,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116449",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117729",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      },
      {
@@ -764,7 +764,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:116449",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:117729",
       "$module": "monster-70ce49df9af858f2f502ba7b6d867766f201a280569317b494a483d67883372d"
      }
     ],
@@ -796,14 +796,14 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118043",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:119323",
       "$module": "monster-e24dc527c77f16ec50d48ea38f69c90ca190dbd0bafc2c8ce8a2f46260a52946"
      }
     ]
    ],
    "unavailable": null,
    "deck": "BATTLE_SLOT_4",
-   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1584"
+   "source": "tables/BATTLE_TEMPLET_GUILD_DUNGEON.json:1694"
   }
  ],
  "challenge": {
@@ -1813,7 +1813,7 @@
  },
  "sources": {
   "client": {
-   "name": "27103103 PC 클라 추출",
+   "name": "27623727 PC 클라 추출",
    "url": ""
   }
  },
@@ -2117,5 +2117,5 @@
    "client"
   ]
  },
- "dataVersion": "034b967854a9f622d79705ff68c422debba0e3295461fa2582c6480c95eac7c1"
+ "dataVersion": "3f3466870f53e64a125f681e42e3595c9297e6dfd382e055542a712a030cd778"
 }

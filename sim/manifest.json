@@ -1,6 +1,6 @@
 {
  "_note": "브라우저 시뮬 파일 목록(tools/build_simpack.py). ver = 경로+내용 해시",
- "ver": "535deb71ca23",
+ "ver": "ef17646ad23e",
  "files": [
   "battlesim/__init__.py",
   "battlesim/api.py",
@@ -89,6 +89,7 @@
   "data/guild_seasons/30111/guild_bfb.json",
   "data/guild_seasons/30111/guild_sim.json",
   "data/guild_seasons/30112.json",
+  "data/guild_seasons/30113.json",
   "data/boss_modules/cosmo-0842b6d8ce9a7e832d972bfaa16a3fa0204a6cd1ddc26873bb4957986acf55d6.json",
   "data/boss_modules/cosmo-3be59631db1f112a210dfb70969138a03ed2d7b66ed2255d39396e61d09f12af.json",
   "data/boss_modules/cosmo-741427bae0af200cdbdaf643e9b89dce6e01b371b6e804c71674d3f65b042279.json",
@@ -181,5 +182,5 @@
   "data/cosmo_seasons/1024.json",
   "data/cosmo_seasons/1025.json"
  ],
- "bytes": 9576832
+ "bytes": 9635854
 }

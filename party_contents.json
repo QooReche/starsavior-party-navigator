@@ -124,13 +124,13 @@
   "길드방어전": {
    "main": null,
    "bosses": {
-    "카본펑크 칸": {
+    "매니저 그레고리": {
      "enemies": [
-      "moon"
+      "sun"
      ],
      "role": "스트라이커",
      "atk": "미확인",
-     "note": "시즌 30112 · data/guild_seasons/30112.json"
+     "note": "시즌 30113 · data/guild_seasons/30113.json"
     }
    },
    "boss": true,

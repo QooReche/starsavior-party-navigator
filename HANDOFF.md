@@ -1,6 +1,6 @@
 # 인수인계
 
-갱신 2026-12-18(12/17 패치 + 12/18 임시점검 반영 — 빌드 27495490). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
+갱신 2026-12-24(12/24 패치 — 빌드 27623727). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
 
 ## 다시 꺼낼 때 (11/24 마무리 — 신규 구원자·잠재력·콘텐츠·보스 패치 대응)
 
@@ -17,6 +17,7 @@
 
 ## 현재 상태
 
+- **12/24 패치(빌드 27623727)**: 길드 시즌 30113(현재 시즌)·스타 링크 301~400·가이드 사본 갱신(세레스·M 교수 표준 세트 변경, 레이시·카넬리아 여정 우선순위). 전투 코드는 `NKM` 만 바뀌었고 엔진 수정 없음. 기록 [patch_1224](docs/patch_1224.md). 패치 때 주의: `build_growth.py` 는 빌드 번호를 `static-data/README.md` 맨 위에서 읽으므로 README 를 먼저 갱신한 뒤 돌릴 것(순서를 어기면 옛 번호가 남아 시험 2건 실패), 가이드 사본(`rawdata/guide_app-core.js`)은 자동 갱신되지 않으므로 먼저 받을 것.
 - **12/18 임시점검(빌드 27495490)**: 표·배치만 바뀌고 전투 코드 DLL 10개는 27438453과 같음(`decompiled/`는 교체하지 않음, 근거 `decompiled/BUILD.md` 12/18 절). 작전 46~50·성간 601~650·속성 회랑 501~550의 배치별 보정(`AddStat`)이 줄거나 삭제됐고 속성 회랑 강인도가 내려감. 보스 공용 패시브 12~16은 작전 각 섹터 마지막 단계와 성간 610·620·630·640·650층에만 남고 나머지 보스는 일반 보스 구성으로 바뀜(`data/foe_extension.json` 적 정의 140→133종). 근거·시험 변경은 [docs/patch_1218.md](docs/patch_1218.md). 푸시는 사용자 승인 전이며 static-data 는 로컬 커밋 `bce3366`.
 - **12/17 패치(빌드 27438453)**: static-data `decompiled/`·표 27438453 으로 갱신. 반영 범위·근거는 [구원자·공통 피해식](docs/patch_1217.md)·[작전·회랑·코스모](docs/patch_1217_content.md)·HISTORY 2026-12-17. 직전 12/03 반영은 [patch_1203](docs/patch_1203.md)·[patch_1203_content](docs/patch_1203_content.md).
   - 코스모 기본 시즌 = 1025(프리즘 시즌 10, 데모라이기스 : 알파·올베로스·티리아, Step 1 하나·EX 해금 가정). 올베로스 하수인 소환·초즌 재선정, 티리아 인형·시계바늘 처리. 1024 는 보관 시즌(`data/cosmo_seasons/1024.json`). 상세 `docs/cosmo_raid.md`.

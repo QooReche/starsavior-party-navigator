@@ -24,14 +24,14 @@ def normalize(d, lines):
         e, p = ln.eff, dict(ln.params)
         rest = split_head(ln.raw)[2]
         fixed = re.fullmatch(r'자신에게 고정 피해 (\d+)', rest)
-        # 26752678 SE930082301..350 / 조건51074..51123:
+        # 27623727 SE930081301..350(이전 930082xxx) / 조건51074..51123:
         # SKILL_START, SELF, 썩은 의지 정확히 1..50개, AddTrueDamageValue=5000*n.
         if (fixed and ln.slot == '궁극기' and ln.kind == 'own_pre'
                 and p.get('사용 스킬') == '궁극기' and p.get('자신이 보유') == ROT
                 and p.get('중첩수', '').isdigit()
                 and 1 <= int(p['중첩수']) <= 50 and int(fixed[1]) == 5000 * int(p['중첩수'])):
             ln.eff = dict(kind='belgras_fixed', value=int(fixed[1]))
-        # SE930082510 / 조건58601: 적의 공격·비공격 시전 시작에 판정.
+        # SE930081510 / 조건58601: 적의 공격·비공격 시전 시작에 판정.
         elif (ln.trig == '적 행동 시' and p == {'자신이 보유': ERO}
               and e.get('name') == CHECK and e['kind'] == 'buff'):
             ln.kind = 'foe_pre_any'

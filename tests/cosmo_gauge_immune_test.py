@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""코스모 전용 게이지 감소(폭주: 압박 SE 9401801 · 벨그라스 궁극기 SE 930082355)도 비강제 — 면역 대상은 거부(mc.gauge_cd_immune).
+"""코스모 전용 게이지 감소(폭주: 압박 SE 9401801 · 벨그라스 궁극기 SE 930081355)도 비강제 — 면역 대상은 거부(mc.gauge_cd_immune).
 클라 build 26610546 NKM.decompiled.cs:4394-4398(CantGetMoreDebuff 거부), 4540-4566(회피 예외).
 실행: python -X utf8 -I tests/cosmo_gauge_immune_test.py"""
 import os

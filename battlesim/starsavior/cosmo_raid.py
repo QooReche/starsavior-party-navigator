@@ -635,7 +635,7 @@ class Controller(BaseController):
             b.set_gauge(boss, boss.gauge + bm['hyperGauge']['self'] * 100)
             for x in b.alive(0):
                 d = bm['hyperGauge']['enemy'] * 100
-                # 벨그라스 궁극기 적 게이지 감소(SE 930082355)도 비강제 — 회피·면역 대상은 거부(mc.gauge_cd_immune)
+                # 벨그라스 궁극기 적 게이지 감소(SE 930081355)도 비강제 — 회피·면역 대상은 거부(mc.gauge_cd_immune)
                 if d < 0 and (b._harm_evaded(x, ctx) or b._harm_immune(x)):
                     continue
                 b.set_gauge(x, x.gauge + d)

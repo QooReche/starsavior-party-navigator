@@ -24,7 +24,7 @@ class GuildVersionTest(unittest.TestCase):
         import guild_defense as gd
         defaults = json.loads((ROOT/'data/guild_defaults.json').read_text(encoding='utf-8'))
         self.assertIs(defaults['sim']['ui'], False)
-        for sid in (30111, 30112):
+        for sid in (30111, 30113):
             g = load(sid)
             sim = gd.sim_payload(g)
             self.assertTrue(sim['teams'])
@@ -58,7 +58,7 @@ class GuildVersionTest(unittest.TestCase):
                 check()
 
     def test_display_only(self):
-        for sid in (30111, 30112):
+        for sid in (30111, 30113):
             g = copy.deepcopy(load(sid))
             g.pop('dataVersion', None)
             edited = copy.deepcopy(g)

@@ -111,7 +111,7 @@ function check(m=M,ux=U){
   fs.writeFileSync(roster,JSON.stringify({saviors:real}));
   const now=cp.spawnSync('node',[tool,guide,roster,out],{encoding:'utf8'});assert.equal(now.status,0,now.stderr);
   same(JSON.parse(fs.readFileSync(out,'utf8')),priority,'data/journey_priority.json 이 낡음 — node tools/extract_journey_priority.js 다시 실행');
-  const missing=Object.keys(priority.fallback);same(missing,real.map(s=>s.key).filter(k=>!new RegExp('^    "id": "'+k+'",?\\s*$','m').test(fs.readFileSync(guide,'utf8'))),'fallback = 로스터 − 공략 DB');
+  const missing=Object.keys(priority.fallback);same(missing,real.map(s=>s.key).filter(k=>!new RegExp('^(?:  |    )"id": "'+k+'",?\\s*$','m').test(fs.readFileSync(guide,'utf8'))),'fallback = 로스터 − 공략 DB');
   console.log(`[알림] 공략 DB 에 없는 구원자 ${missing.length}명${missing.length?'(직업 기본값): '+missing.join(', '):''} · DB 받은 날짜 ${priority.db_fetched||'기록 없음'}`);
   assert.match(String(priority.db_fetched),/^\d{4}-\d{2}-\d{2}$/,'DB 받은 날짜 기록');
   for(const k of real.map(s=>s.key))assert(priority.units[k],k+' 우선순위 없음(로스터에 있음)');

@@ -186,20 +186,20 @@ class StageSE(unittest.TestCase):
         effects = {x['m_SEID']: x for x in rows(table / 'SE_TEMPLET_SKILL_2.json')}
         conditions = {x['Id']: x for x in rows(table / 'Plain/SKILL_CONDITION_TEMPLET.json')}
         for n in range(1, 51):
-            se = effects[930082300+n]
+            se = effects[930081300+n]
             self.assertEqual((se['m_BuffTargetType'], se['m_BuffStrID'], se['AddTrueDamageValue']),
                              ('NSETT_SELF', 'BI_ADD_TRUE_DAMAGE', n*5000))
             self.assertEqual(se['m_Condition']['m_ActiveType'], 'NSEAT_SKILL_START')
             self.assertEqual(conditions[se['SkillConditionId']]['OnMyAttack'],
                              dict(SkillIndex='NSI_SKILL_3_HYPER', SelfBuffStrId=['BI_CORRUPTED_TREE_BOSS_3'], SelfBuffLevelCount=n))
-        marker = effects[930082510]
+        marker = effects[930081510]
         self.assertEqual(marker['m_BuffLifeTurn'], 0)
         self.assertEqual(marker['m_BuffStrID'], 'BI_CORRUPTED_TREE_BOSS_6')
         self.assertEqual(conditions[marker['SkillConditionId']]['OnEnemyAction'],
                          dict(SelfBuffStrId=['BI_CORRUPTED_TREE_BOSS_2']))
         buff = next(x for x in rows(table / 'BUFF_TEMPLET.json') if x['m_BuffStrID'] == marker['m_BuffStrID'])
         self.assertEqual((buff['IsBuff'], buff['IsPositive'], buff['ForceApplyEffect']), (False, True, True))
-        self.assertEqual(sum(effects[x]['RepeatBuffCount'] for x in range(930082503, 930082507)), 17)
+        self.assertEqual(sum(effects[x]['RepeatBuffCount'] for x in range(930081503, 930081507)), 17)
 
 
 if __name__ == '__main__':
