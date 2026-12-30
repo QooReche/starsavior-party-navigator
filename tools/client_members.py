@@ -2,7 +2,7 @@
 import hashlib
 import json
 from tools.build_foe_clash import (ROLE, ELEM, ATTACK_KIND, spawn_flag,
-    SkillBuilder, SeConverter, db_shapes, SKILL_TY, TARGET_TG, clean_markup)
+    SkillBuilder, SeConverter, Unconvertible, db_shapes, SKILL_TY, TARGET_TG, clean_markup)
 from battlesim.starsavior.foe import foe_stats, SK_NST
 
 
@@ -77,6 +77,19 @@ class ClientMembers:
             se=[line(k)+[v] for k,v in rules.get('se',{}).items()])
         return out
 
+    def react_rule(self, sid, sk):
+        """NST_REACT 발동 규칙. 못 읽으면 거절한다(칸 이름만 남기면 전투에서 한 번도 발동하지 않음)."""
+        from tools.build_foe_react import TARGET_TYPE, TIMING, translate_conds
+        tb = self.tb
+        row = {k: v for k, v in tb.cond.get(sk.get('ReactConditionID'), {}).items() if k != 'Id'}
+        if len(row) != 1 or next(iter(row)) not in TIMING or sk['m_TARGET_TYPE'] not in TARGET_TYPE:
+            raise Unconvertible('트리거 스킬 발동 조건 미지원: ' + sid)
+        head, body = next(iter(row.items()))
+        conds = translate_conds(body, {bid: tb.buff_name(bid) for bid in tb.buff})
+        if conds is None:
+            raise Unconvertible('트리거 스킬 발동 조건 미해석: ' + sid)
+        return dict(timing=TIMING[head], conds=conds, target=TARGET_TYPE[sk['m_TARGET_TYPE']])
+
     def definition(self, u, base):
         tb = self.tb
         tb.load_effects(self.static)
@@ -113,6 +126,8 @@ class ClientMembers:
                 d['auto'] = dict(t='enemy_one', rows=[dict(c=conds(r.get('Condition',{}), names),
                                   f=filters(tb.auto_target[r['TargetConditionId']],names))
                                   for r in tb.auto_skill[sk['AutoSkillId']]['SkillConditions']])
+            if conv.native and sk['m_NKM_SKILL_TYPE'] == 'NST_REACT':
+                d['react'] = self.react_rule(sid, sk)
             skills.append(d)
         immune = []
         group = getattr(tb, 'immune_info', {}).get(u.get('ImmuneInfoId'), {}).get('ImmuneGroupId', u.get('ImmuneGroupId'))

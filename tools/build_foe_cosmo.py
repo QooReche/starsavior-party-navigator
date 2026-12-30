@@ -53,6 +53,17 @@ class ClientTables(Tables):
         self.immune_info = {r['ImmuneInfoId']: r for r in rows(self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json')} if (self.t / 'CLIENT_IMMUNE_INFO_TEMPLET.json').exists() else {}
         self.summon = keyed('plain/SUMMON_TEMPLET.json', 'SummonGroupId')
         self.damage_scale = 1.85
+        # 단계 그룹의 버프들이 같은 표시 이름을 쓰면(괴리의 표상 «잔재된 괴리(해제불가)» 1~3) 이름으로 상태를 관리하는
+        # 엔진에서 합쳐진다. 클라는 ID·단계로 구분하므로(NKM:4283-4305) 이름 뒤에 단계를 붙인다.
+        self.step_suffix = {}
+        step_file = self.t / 'CLIENT_BUFF_STEP_TEMPLET.json'
+        for r in rows(step_file) if step_file.exists() else ():
+            steps = [(int(k[len('BuffStep'):]), v) for k, v in r.items()
+                     if re.fullmatch(r'BuffStep\d+', k) and v in self.buff]
+            names = [super(ClientTables, self).buff_name(v) for _, v in steps]
+            for (n, bid), name in zip(steps, names):
+                if name and names.count(name) > 1:
+                    self.step_suffix[bid] = ' %d단계' % n
 
     def load_effects(self, _path=None):
         """ClientTables eagerly loads effects; shared member extractor interface."""
@@ -60,7 +71,8 @@ class ClientTables(Tables):
     def buff_name(self, bid):
         # hard/STRING_COMMON.json:114693-114695의 Keys 배열에 현재 이름(끝나지 않는 사냥)이 있음.
         # 문자열이 빠진 추출본만 가명 사용. 최대 중첩 0은 무제한(NKM:4445).
-        return super().buff_name(bid) or ({'BI_DOOMSDAY_BEAST_BOSS_7': '폭주하는 피 피해 증가(가명)'}.get(bid))
+        name = super().buff_name(bid) or ({'BI_DOOMSDAY_BEAST_BOSS_7': '폭주하는 피 피해 증가(가명)'}.get(bid))
+        return name + self.step_suffix.get(bid, '') if name else name
 
 
 def build(tables):

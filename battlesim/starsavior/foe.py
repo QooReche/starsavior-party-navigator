@@ -319,7 +319,7 @@ class FoeDef:
         self.boss_behaviors = monster_behaviors(self.name, self.client_model)
         self.client_skills, self.client_se = {}, {}
         self.client_cards = {}
-        client_auto, client_lines, client_force = {}, {}, set()
+        client_auto, client_lines, client_force, client_react = {}, {}, set(), {}
         for si in u['sk']:
             sd = raw['s'][si]
             for e in sd.get('gl') or []:
@@ -345,6 +345,10 @@ class FoeDef:
                 self.unmodeled.append('적 피해 계수 형식 미해석: %s' % dm)
             parsed = [Line(raw_line, slot, src) for raw_line in sd.get('ef') or []]
             self.client_cards[sk.name] = (sk, parsed)
+            if src == 'trigger' and sd.get('react'):
+                client_react[slot] = sd['react']
+                if sd.get('auto'):
+                    sk.client_auto = sd['auto']['rows']     # 예약 실행 때 자동 대상 재선정(NKM:9146-9153)
             if not sd.get('replacement'):
                 self.lines.extend(parsed)
             if sd.get('id'):
@@ -397,7 +401,7 @@ class FoeDef:
                     self.unmodeled.append('격전 의뢰 효과 미반영: %s — %s' % (um['skill_name'], um.get('reason', '')))
         # 적 반응(트리거) 스킬 발동 조건(mc.foe_react): 칸 -> {timing, conds, target}
         from .foe_client import attach
-        react_data = {**(foe_react().get(self.key) or {}), **attach(self)}
+        react_data = {**(foe_react().get(self.key) or {}), **attach(self), **client_react}
         if self.native_se:
             self.client_sequential_events = ('battle_start', 'wave_start', 'own_pre', 'own_post', 'hit_self', 'prehit_ally')
         if any(ln.eff.get('boss_passive') for ln in self.lines):

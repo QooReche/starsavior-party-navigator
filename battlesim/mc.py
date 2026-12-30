@@ -4607,6 +4607,13 @@ class Battle:
                 all(line_kind(ln) in getattr(owner.d, 'client_sequential_events', ()) for ln in lines)):
             # NKM:16103-16116,16374-16405,16526-16528: 같은 사건에서도 SE마다 즉시 재판정.
             for ln in lines:
+                if (getattr(owner.d, 'native_se', False) and ln.eff['kind'] == 'local'
+                        and ('피해 증가(조건부)', '예') in ln.params):
+                    # NKM:9324-9360,18595-18604: RateDamageUp 은 피해 계산에서 맞는 대상마다 조건을 따로 판정해 더함.
+                    if self.mc['client_se_27103103']:
+                        self.run_per_target(owner, ln, ctx)
+                        self.rule_hits['client_se_rate_damage_up'] += 1
+                    continue
                 if self.line_ok(owner, ln, ctx):
                     self.exec_line(owner, ln, ctx)
             return

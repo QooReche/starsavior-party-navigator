@@ -50,6 +50,13 @@ STAT_LABEL = {'NST_RATE_SPEED_GAUGE_REDUCE': '행동 게이지 감소율', 'NST_
               'NST_RATE_HIT': '명중률', 'NST_RATE_CRITICAL': '치명타 확률', 'NST_RATE_DAMAGE_UP': '피해 증가',
               'NST_RATE_DAMAGE_REDUCE_SKILL_ENEMY_ONE': '단일 대상 피해 감소',
               'NST_RATE_HEAL_RECEIVE': '받는 회복량', 'NST_RATE_CRITICAL_DAMAGE': '치명타 피해'}
+# 클라 직접 변환(native)에서만 쓰는 속성. 데이터북을 거치는 기존 조각의 변환 범위는 넓히지 않는다.
+# 칸별 피해 감소 = 공격자의 스킬 칸으로 방어자 스탯을 고름(NKM:18232-18250), 절대 저항 = 적중 판정의 하한 항(NKM:20325-20380).
+NATIVE_STAT_LABEL = {**STAT_LABEL,
+                     'NST_RATE_DAMAGE_REDUCE_SKILL_ATTACK': '기본기 피해 감소',
+                     'NST_RATE_DAMAGE_REDUCE_SKILL_SPECIAL': '특수기 피해 감소',
+                     'NST_RATE_DAMAGE_REDUCE_SKILL_HYPER': '궁극기 피해 감소',
+                     'NST_RATE_DEFINITE_EFFECT_EVADE': '절대 저항'}
 # 이번 스킬 한정 «능력치 보정» 버프(BI_STAT_*) -> 라벨, 값 종류(RATE=만분율 %, VALUE=정수)
 LOCAL_STAT = {'BI_STAT_NST_RATE_DAMAGE_UP': '피해 증가', 'BI_STAT_NST_RATE_DAMAGE_REDUCE': '피해 감소',
               'BI_STAT_NST_RATE_PENETRATE_DEF': '방어 관통',
@@ -241,6 +248,16 @@ class SeConverter:
             self.cond_buffs.extend(ids)
             if 'CasterBuffLevelCount' in body:
                 parts.append('중첩수: %d' % body.pop('CasterBuffLevelCount'))
+        if getattr(self, 'native', False):
+            if head == 'MyEffectiveDamageStart' and body.get('IsSingleEnemyTargetType') is True:
+                # 공격 스킬의 대상 종류가 ENEMY_ONE·REACT_ENEMY_TARGET(NKM.Templets:43187-43194,33164-33171).
+                body.pop('IsSingleEnemyTargetType')
+                parts.append('단일 적 대상 유형: 예')
+            if head == 'OnMyAttack' and phase_type == 'NSEAT_SKILL_START' and body.get('RateDamageUp') is True:
+                # 스킬 시작에는 불발하고 피해 계산에서 피격 대상 1명씩 다시 판정(NKM:9695-9700,9324-9360,18595-18604).
+                # 엔진은 이 표지가 붙은 native 줄을 대상별 피해 증가로 실행한다(mc.run_batch).
+                body.pop('RateDamageUp')
+                parts.append('피해 증가(조건부): 예')
         if body.pop('EliminateEnemy', False):
             parts.append('적 처치: 예')
         if body.get('TargetPositiveBuff') is True and 'BuffCountLess' in body:
@@ -357,7 +374,7 @@ class SeConverter:
     def props_text(self, stats):
         parts = []
         for nst, kind, v in stats:
-            lab = self.stat_labels.get(nst)
+            lab = (NATIVE_STAT_LABEL if getattr(self, 'native', False) else self.stat_labels).get(nst)
             if lab is None:
                 raise Unconvertible('속성 %s 의 데이터북 이름을 모름' % nst)
             # RATE_DAMAGE_REDUCE의 고정 가산값도 만분율임.
@@ -497,6 +514,27 @@ class SeConverter:
         if row.get('LevelBuffDecrease'):
             return dict(line="%s %s '%s' 1중첩 감소" % (head, who, tb.buff_name(bid)),
                         gl=None, collapse='none', kind='stack_down', se=se_id)
+        if getattr(self, 'native', False):
+            changes = [k for k in ('BuffTurnIncrease', 'BuffTurnDecrease', 'DebuffTurnDecrease') if buff.get(k)]
+            if changes:
+                raise Unconvertible('효과 턴 증감 종류 미지원: %s' % ', '.join(changes))
+            if buff.get('DebuffTurnIncrease'):
+                # 대상의 유한 약화 전부 +N(해제불가 포함, NKM:5250-5282,5063-5072).
+                if row.get('BuffTurnChangeValue', 0) <= 0:
+                    raise Unconvertible('약화 턴 연장 값 형식')
+                return dict(line='%s %s 효과 지속 턴 +%d' % (head, who, row['BuffTurnChangeValue']),
+                            gl=None, collapse='none', kind='extend', se=se_id)
+            if buff.get('SkillCoolturnUp') and buff.get('SkillCoolturnType') in (None, 'NSI_INVALID'):
+                # 칸 미지정 = 쿨타임이 있는 모든 칸(NKM:5100-5111,2044-2083; 기본값 Star.Templets:4876).
+                if row.get('SkillCoolturnUpValue', 0) <= 0:
+                    raise Unconvertible('모든 스킬 쿨타임 증가 값 형식')
+                return dict(line='%s %s 스킬 쿨타임 %d턴 증가' % (head, who, row['SkillCoolturnUpValue']),
+                            gl=None, collapse='none', kind='cdup', se=se_id)
+            if buff.get('SkillCoolturnDown') and buff.get('SkillCoolturnType') in (None, 'NSI_INVALID'):
+                if row.get('SkillCoolturnDownValue', 0) <= 0:      # 0 = 초기화라 별개 동작
+                    raise Unconvertible('모든 스킬 쿨타임 감소 값 형식')
+                return dict(line='%s %s 스킬 쿨타임 %d턴 감소' % (head, who, row['SkillCoolturnDownValue']),
+                            gl=None, collapse='none', kind='cdr', se=se_id)
         if buff.get('SkillCoolturnUp'):
             slot = {'NSI_SKILL_2_SPECIAL': '특수기'}.get(buff.get('SkillCoolturnType'))
             if slot is None:
