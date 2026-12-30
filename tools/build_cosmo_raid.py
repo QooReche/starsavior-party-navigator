@@ -147,6 +147,7 @@ def season_period(tables, interval_id):
 
 
 def build(T, season_id, game_build):
+    from tools.build_foe_clash import Unconvertible
     T = Path(T)
     STR = {}
     for r in load(common_strings_path(T)):
@@ -310,7 +311,7 @@ def build(T, season_id, game_build):
                      and c['MyEffectiveDamageStart']['EnemyPositiveBuff'] is True and c['MyEffectiveDamageStart']['BuffCountLess'] > 0,
                      'few_buff_guard SE·조건 구조 변경')
                 params = {'pct': se['Stats'][0]['NKM_STAT_TYPE_RATE'] // 100, 'maxBuffs': c['MyEffectiveDamageStart']['BuffCountLess']}
-        if kind is None and season_id in (1024, 1025):
+        if kind is None and season_id >= 1024:
             from tools.build_foe_cosmo import ClientTables
             from tools.build_foe_clash import SeConverter
             from tools.client_se import convert_skill
@@ -385,7 +386,7 @@ def build(T, season_id, game_build):
         name = plain(r3['BattleName'])
         sim = cosmo_adapter(key) != 'stage' or all(databook_stage_ok(name, s['stage']) for s in steps)
         adapter, blockers = cosmo_adapter(key), []
-        if season_id in (1024, 1025):
+        if season_id >= 1024:
             adapter = 'client'
         # Single API steps may use a different databook stage. Validate that
         # bridge, then fall back to exact client extraction if it does not match.
@@ -398,10 +399,10 @@ def build(T, season_id, game_build):
                 sp = script['Waves'][0]['TeamBSpawnList']
                 if season_id == 1024 and cosmo_adapter(key) == 'stage':
                     st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
-                if adapter == 'stage' or (season_id == 1025 and cosmo_adapter(key) == 'stage'):
+                if adapter == 'stage' or (season_id >= 1025 and cosmo_adapter(key) == 'stage'):
                     try:
                         st['clientEvidence'] = client.verify_stage(name, st['stage'], sp)
-                    except (KeyError, ValueError) as ex:
+                    except (KeyError, ValueError, Unconvertible) as ex:
                         adapter = 'client'
                         st['stageMismatch'] = str(ex)
             if adapter == 'client':
