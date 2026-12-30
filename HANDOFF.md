@@ -2,6 +2,8 @@
 
 갱신 2026-12-24(12/24 패치 — 빌드 27623727). 읽는 순서: 이 파일 → README.md → docs/DEVELOPMENT.md. AI 작업 규칙은 [AGENTS.md](AGENTS.md). 옛 기록은 [docs/HISTORY.md](docs/HISTORY.md) — 코드·note·문서에 남은 «HANDOFF 의 ○○ 절» 참조도 거기서 찾음.
 
+**12/31 패치 이어하기**: 브랜치 `cosmo-1231-prep`(코스모 시즌11 지원, 병합 전)를 먼저 볼 것. 순서서·추출 스크립트는 비공개 static-data `patch_1231/README.md`.
+
 ## 다시 꺼낼 때 (11/24 마무리 — 신규 구원자·잠재력·콘텐츠·보스 패치 대응)
 
 11/24에 활발한 개발을 멈추고 정리했음. 마지막 배포 = `e3b7275`(main = GitHub Pages). 다음은 게임 패치가 나올 때 시작점.
