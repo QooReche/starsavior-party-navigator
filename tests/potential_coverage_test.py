@@ -138,9 +138,9 @@ class CoverageTests(unittest.TestCase):
 
     def test_new_arcana_unique_promotes_are_journey_only(self):
         data = combat.combat_data()['arcana_unique']
-        self.assertEqual(len(data), 52)
+        self.assertEqual(len(data), 53)     # 27790297: 세라 전용 7300401 추가
         self.assertTrue(all(row['status'] == 'journey' and row['arcanas'] for row in data.values()))
-        for aid in ('7102001', '7106101', '7106401', '7106501'):
+        for aid in ('7102001', '7106101', '7106401', '7106501', '7300401'):
             self.assertEqual(data[aid]['status'], 'journey')
             self.assertIn(aid, data[aid]['arcanas'])
         # Arcana ownership does not grant the event reward before it is learned.

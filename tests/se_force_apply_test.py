@@ -52,7 +52,10 @@ def test_bellwether_force_data():
     assert {k: v for k, v in forced.items() if v == ['511:2']} == {
         k: ['511:2'] for k in ('foe:788:170', 'foe:1189:318', 'foe:1566:302', 'foe:1566:305', 'foe:1566:310')}, forced
     assert {k: v for k, v in forced.items() if v != ['511:2']} == {
-        k: ['686:2'] for k in ('foe:1779', 'foe:1780', 'foe:1781')}, forced
+        **{k: ['686:2'] for k in ('foe:1779', 'foe:1780', 'foe:1781')},
+        # 27790297: 자기 중첩 감소에 «강제 적용»이 붙음
+        **{k: ['72:0', '72:1'] for k in ('foe:27:0', 'foe:28:0', 'foe:29:0')},
+        **{k: ['88:6'] for k in ('foe:36:0', 'foe:37:0', 'foe:38:0')}}, forced
     raw = F.load_foe()
     assert raw['s'][511]['n'] == '솟구치는 환영'
     assert '〈착란 체크용 버프〉' in raw['s'][511]['ef'][2]

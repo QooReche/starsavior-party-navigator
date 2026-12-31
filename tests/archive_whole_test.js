@@ -136,7 +136,7 @@ function check(m=M,ux=U){
 {assert.equal(priority.grade,'guide');assert.match(priority.source,/guide_app-core\.js/);same(priority.stats,NAMES);
  for(const key of Object.keys(growth.assumed.units)){const rows=priority.units[key];assert(rows?.length>=1,key+' 우선순위 없음');
   for(const r of rows)same(r.groups.flat().slice().sort(),[0,1,2,3,4],key);}
- assert.equal(Object.values(priority.units).filter(r=>r.length===2).length,6,'두 줄(일반 디펜더) 6명');
+ assert.equal(Object.values(priority.units).filter(r=>r.length===2).length,7,'두 줄(일반 디펜더) 7명(세라 포함)');
  const hay=priority.units.haydee;same(hay.map(r=>r.groups),[[[2],[1],[3],[4],[0]]],'하이디 예외');}
 check();console.log('PASS 스텔라 아카이브: 우선순위 주력 판단(제보 수치 = 목표 없음)·미충족이면 우선순위대로 다시 만들기·디펜더 두 줄·장비×기록 조합 비교(약해지지 않음)·동시 교체·동률 유지·칩');
 // 무변경 대조군: VM 에 올린 «고치지 않은» 코드도 통과해야 한다(결함 주입이 VM 차이 때문에 잡히는 것이 아님을 먼저 확인)
