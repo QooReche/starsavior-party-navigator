@@ -14,7 +14,7 @@ def strip(x):
     return x
 
 # 6c4d3b0의 시전·타격 순서와 난수열을 유지함. 12/17부터 광역 판정을 먼저 모음.
-_KEEP = {'guard_1217': 'legacy'}
+_KEEP = {'guard_1217': 'legacy', 'gwen_shock_1231': 'legacy'}
 
 events=[]
 for method in ('on_wave','after_cast','pre_hit','post_hit','_appeal','_bouquet','_sup_after_cast','_sup_pre_hit','_sup_post_hit'):

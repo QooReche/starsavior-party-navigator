@@ -217,7 +217,8 @@ class Patch1112Test(unittest.TestCase):
             self.assertTrue(b.cond_ok(a, ln, ctx))
 
     def test_explicit_consumption_does_not_precede_extra_condition(self):
-        b = battle([unit_def('gwen'), unit('partner')], [unit('f', hp=10**8)])
+        # 예약할 때 소비하던 옛 동작의 순서. 12/31 이후(시전 시작 때 소비)는 gwen_shock_1231_test
+        b = battle([unit_def('gwen'), unit('partner')], [unit('f', hp=10**8)], mc={'gwen_shock_1231': 'legacy'})
         a, partner = b.allies
         lines = [ln for ln in b.lines_of(a) if dict(ln.params).get('중첩수 이상') == '5']
         self.assertGreaterEqual(len(lines), 2)

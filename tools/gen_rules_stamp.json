@@ -1,11 +1,7 @@
 {
  "guild_sim": {
-  "hash": "b1559e01bc8a534f",
+  "hash": "f456e8e2f3770393",
   "history": [
-   {
-    "hash": "48c126562f260e1b",
-    "reason": "build_guild_sim 재생성"
-   },
    {
     "hash": "48c126562f260e1b",
     "reason": "build_guild_sim 재생성"
@@ -41,16 +37,16 @@
    {
     "hash": "b1559e01bc8a534f",
     "reason": "build_guild_sim 재생성"
+   },
+   {
+    "hash": "f456e8e2f3770393",
+    "reason": "새 지문 키 gwen_shock_1231은 그웬에게만 적용(battlesim/mc.py). guild_sim.json의 후보 팀에 그웬이 없어 결과가 달라지지 않음. 재생성하지 않음."
    }
   ]
  },
  "quick": {
-  "hash": "b1559e01bc8a534f",
+  "hash": "f456e8e2f3770393",
   "history": [
-   {
-    "hash": "165e57256ba5f236",
-    "reason": "엔진 다이어트 4단계 5묶음: legacy 스위치 23개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
-   },
    {
     "hash": "dc9b73a730bc1b6d",
     "reason": "엔진 다이어트 4단계 6묶음: legacy 스위치 25개 삭제(값 불변·분기만 삭제). 기본값 결과는 diet·unify 기준선·광역 대조 바이트 일치"
@@ -86,6 +82,10 @@
    {
     "hash": "b1559e01bc8a534f",
     "reason": "27438453 병합(sav1217+content1217): 새 지문 키 boss_passive_1217·guard_1217·penetration_1217 은 MC 전용(battlesim/mc.py 만 참조), 기대값 엔진은 읽지 않음. build_quick_data 는 update.py 로 재생성. 기존 보정계수 유지."
+   },
+   {
+    "hash": "f456e8e2f3770393",
+    "reason": "새 지문 키 gwen_shock_1231은 MC 전용(battlesim/mc.py만 참조)이고 기대값 엔진은 읽지 않음. calib_teams 표본에 그웬이 없어 기존 보정계수 유지."
    }
   ]
  }

@@ -604,6 +604,8 @@ class Unit:
         self.sel_target = None
         self.hit_evaded = False
         self.extra_turn = False
+        # 추가 발동 대기 표지(그웬 BI_DETECTIVE_SHERIFF_3·4)가 붙은 전역 턴. 표지는 그 턴이 끝나면 사라짐
+        self.wait_stack = self.wait_ult = None
         self.acting = False
         self.leader = leader
         self.actions = 0
@@ -2357,6 +2359,8 @@ class Battle:
             return None
         if self.incapacitated(u):
             # 기절·수면이면 어떤 시전도 없음(협공·반격·트리거·추가 발동 포함 — 추가 발동은 침묵·도발·쿨타임과 무관하지만 기절·수면은 불가, formulas_web.md 2.1)
+            # 27790297 SE 10404030·51: 기절·수면 중 남이 행동하면 궁극기 대기 표지를 지움. 깨어나려면 남의 행동이 먼저라 불발 때 지워도 같음
+            u.wait_ult = None
             return None
         if self.depth >= self.mc['max_depth']:
             self.unsup['depth: 연쇄 깊이 상한으로 시전 생략'] += 1
@@ -2431,6 +2435,8 @@ class Battle:
                          targets=[x.name for x in ctx.targets], via=via or ('extra' if extra else None), nb=ctx.nb,
                          all=bool(sk.all), tgt_side=(t0.side if t0 is not None else None),
                          tgt_boss=bool(t0 is not None and getattr(t0.d, 'boss', False)))
+            if extra and (u.wait_stack is not None or u.wait_ult is not None):
+                self._pay_enforce_stack(u, sk, ctx)
             if not skip_lines:
                 for ln in self.lines_of(u):
                     state = ln.eff.get('start_filter')
@@ -2522,6 +2528,26 @@ class Battle:
                     self.dirty(x)
             self._cast_ctx = previous_cast
             self.depth -= 1
+
+    def _enforce_stack_rule(self, u):
+        """추가 발동 대기 표지를 쓰는 구원자의 규칙(savior_rules.ENFORCE_STACK). 옛 동작(예약할 때 소비)이면 None"""
+        if self.mc['gwen_shock_1231'] != 'client':
+            return None
+        return savior_rules.ENFORCE_STACK.get(u.key.split('@')[0])
+
+    def _pay_enforce_stack(self, u, sk, ctx):
+        """27790297 SE 10404016·28·29(SKILL_START, 조건 51158·51159): 자신이 건 추가 발동 특수기가 시작될 때
+        궁극기 대기 표지가 있으면 그것만 지우고, 없고 전기 충격 대기 표지가 있으면 5중첩을 줄이고 그 표지를 지움."""
+        rule = self._enforce_stack_rule(u)
+        if rule is None or sk.slot != rule['slot'] or ctx.parent is None or ctx.parent.owner is not u:
+            return
+        if u.wait_ult == self.global_turns:
+            u.wait_ult = None
+        elif u.wait_stack == self.global_turns:
+            u.wait_stack = None
+            line = next(ln for ln in self.lines_of(u) if ln.eff.get('consume') and ln.eff.get('name') == rule['name'])
+            self.apply_buff(u, line.eff, ctx)
+            self.rule_hits['gwen_shock_1231'] += 1
 
     def nova_of(self, u):
         """버스트 판정용 노바 포스: team = 파티 공용 풀, unit = 구원자 개인(opts.nova_pool)"""
@@ -3699,6 +3725,7 @@ class Battle:
         for w in self.alive(1 - v.side):
             self.fire(w, 'death_enemy', Ctx(w, a, None))
         v.eff = {n: e for n, e in v.eff.items() if e.dead_keep}
+        v.wait_stack = v.wait_ult = None
         if v.eff:
             self.rule_hits['dead_keep_dnp'] += 1
         v.gauge = 0.0
@@ -4717,6 +4744,20 @@ class Battle:
         if eff.get('boss_passive'):
             self.rule_hits['boss_passive_1217'] += 1
         kd = eff['kind']
+        if kd == 'extra_cast' or eff.get('consume'):
+            wait = self._enforce_stack_rule(owner)
+            if wait is not None:
+                if eff.get('consume'):
+                    if eff.get('name') == wait['name']:
+                        return      # 소비는 추가 발동이 시작될 때(_pay_enforce_stack)
+                elif eff.get('slot') == wait['slot']:
+                    if ln.slot == '궁극기':
+                        owner.wait_ult = self.global_turns       # SE 10403014
+                    elif ln.src_kind == 'passive' and line_kind(ln) == 'ally_post':
+                        if owner.wait_stack == self.global_turns:
+                            self.rule_hits['gwen_shock_wait'] += 1
+                            return  # 조건 60424 NotSelfBuffStrId: 대기 중 재예약 없음
+                        owner.wait_stack = self.global_turns     # SE 10404027
         if kd == 'foe_change_skill':
             before = owner.d.client_named_skills[eff['before']]
             current = owner.skill_overrides.get(before.slot, owner.d.skills.get(before.slot) or owner.d.trigger_skills.get(before.slot))

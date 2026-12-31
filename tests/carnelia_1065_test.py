@@ -16,7 +16,7 @@ from battlesim.starsavior.savior_ids import CLIENT_KEYS, PENDING_CLIENT_IDS, uid
 from battlesim.starsavior.parser import Skill
 from simkit import battle, unit
 
-_KEEP = {'guard_1217':'legacy', 'penetration_1217':'legacy'}
+_KEEP = {'guard_1217':'legacy', 'penetration_1217':'legacy', 'gwen_shock_1231':'legacy'}
 KEY=CLIENT_KEYS[1065]
 MELODY='멜로디(해제불가)'
 
