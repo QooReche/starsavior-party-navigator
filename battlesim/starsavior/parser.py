@@ -400,6 +400,7 @@ class UnitDef:
         self.build = None
         self.skills = {}          # slot -> Skill (활성)
         self.trigger_skills = {}
+        self.client_named_skills = {}   # 반응형 교체 스킬이 있는 구원자만(이름 -> Skill)
         self.lines = []
         self.passive = defaultdict(float)
         self.unmodeled = []
@@ -407,6 +408,9 @@ class UnitDef:
         self.manual = None
         for s in u['sk']:
             slot = s['sl']
+            if s.get('react_cond'):
+                self._attach_react_swap(s)
+                continue
             if slot.startswith('변형'):
                 self.unmodeled.append('변형(교체) 스킬 미반영: %s' % s['n'])
                 continue
@@ -454,9 +458,32 @@ class UnitDef:
                 elif ln.eff['kind'] == 'ignored' and ln.eff.get('why') == '미해석':
                     self.unmodeled.append('효과 미해석 줄: ' + raw[:70])
             self.build = bd['summary']
+        if self.client_named_skills:
+            self._bind_react_swap()
         self.spd_base = self.stats['spd']
         # 장비 확장용
         self.gear_atkp = 0.0
+
+    def _attach_react_swap(self, s):
+        """반응형 교체 스킬(세라 「여흥은 여기까지」): 원래 칸의 트리거로 싣는다. 교체 상태·쿨은 엔진 skill_overrides 가 관리."""
+        slot = s['sl'].removeprefix('변형 ')
+        sk = Skill(dict(s, sl=slot))
+        self.trigger_skills[slot] = sk
+        self.client_named_skills = {k.name: k for k in (self.skills[slot], sk)}
+        for raw in s['ef']:
+            self.lines.append(Line(raw, slot, 'trigger', damage_type=s.get('chain_damage_type', 'ADT_NORMAL')))
+
+    def _bind_react_swap(self):
+        """같은 칸의 두 스킬이 서로의 줄을 실행하지 않게 스킬별 줄을 묶고, 교체 줄을 엔진 동작으로 바꾼다."""
+        for ln in self.lines:
+            m = re.search(r'스킬 교체: 「([^」]+)」 → 「([^」]+)」', ln.raw)
+            if m and m[1] in self.client_named_skills and m[2] in self.client_named_skills:
+                ln.eff = dict(kind='foe_change_skill', before=m[1], after=m[2])
+        for sk in self.client_named_skills.values():
+            src = 'trigger' if sk.ty == '트리거' else 'active'
+            sk.client_1121 = True
+            sk.client_reset_cd = bool(sk.raw.get('reset_cd'))
+            sk.semantic_lines = [ln for ln in self.lines if ln.slot == sk.slot and ln.src_kind == src]
 
 
 @lru_cache(maxsize=4096)

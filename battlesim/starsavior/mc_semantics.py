@@ -30,6 +30,10 @@ def description(sk):
 
 
 def trigger_rule(sk, lines):
+    react = re.fullmatch(r'내가 피격될 때 \[자신이 보유: ([^;\]]+)\]', sk.raw.get('react_cond') or '')
+    if react:
+        # 교체형 반응 스킬: 교체된 상태에서 보유 조건을 만족할 때만(ReactConditionID, MyEffectiveHit).
+        return dict(event='hit', own=react[1], swapped=True)
     desc = description(sk)
     stack = ally_stack_trigger(sk, lines)
     if stack:

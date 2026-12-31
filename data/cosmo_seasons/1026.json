@@ -1,0 +1,1588 @@
+{
+ "_note": "코스모 게이트(RANKING_RAID) 시즌 자료. 시즌이 바뀌면 tools/build_cosmo_raid.py 로 이 파일을 다시 만든다(절차: docs/PORTING.md 「코스모 게이트 시즌 갱신」). 값은 게임 표에서 뽑은 것(src=client), 해석·합산식은 conf=추정.",
+ "asOf": "2026-12-31",
+ "gameBuild": "27790297",
+ "sources": {
+  "client": {
+   "name": "게임 클라이언트 표(빌드 27790297): RANKING_RAID 전투·시즌·난이도·전투효과·버프·유닛·스킬 표",
+   "url": ""
+  },
+  "notice": {
+   "name": "코스모 게이트 시즌 공지",
+   "url": "https://starsavior.com/kr/news/01a2bb2b-d5fe-74a9-a5a6-444c8555210f"
+  }
+ },
+ "season": {
+  "id": 1026,
+  "playableInterval": "DATE_RANKING_RAID_SEASON_26",
+  "rewardInterval": "DATE_RANKING_RAID_REWARD_SEASON_26",
+  "contentsTag": "MAIN_OPEN",
+  "bossOrder": [
+   "orthros",
+   "gille_enforcer",
+   "disparity"
+  ],
+  "start": "2026-12-31T12:00:00+09:00",
+  "end": "2027-01-07T04:00:00+09:00",
+  "settleEnd": "2027-01-14T04:00:00+09:00",
+  "src": [
+   "notice"
+  ]
+ },
+ "fixed": {
+  "unitLevel": 200,
+  "resonance": 10,
+  "starLinkCap": 200,
+  "note": "구원자 레벨·공명 고정(FixUnitLevel/FixUnitResonance), 스타링크는 StarLinkScale=0 이라 «200 초과 미적용»으로 둠(미확인), 장비·아카이브·전술은 정상"
+ },
+ "bosses": [
+  {
+   "sim": true,
+   "simNote": null,
+   "raidGroupId": 10567,
+   "map": "MAP_BATTLE_KALAID_SQUARE_NIGHT",
+   "difficultyGroupId": 1006,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
+   "steps": [
+    {
+     "step": 1,
+     "stage": 3,
+     "battleId": 1056701,
+     "unit": "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_03",
+     "turnLimit": 50,
+     "battlePower": 64450,
+     "base": 0,
+     "maxDamage": 3053000,
+     "remainTurn": 2500,
+     "survivor": 50000,
+     "difficultyGroup": 1006,
+     "fixLevel": 200,
+     "fixRes": 10,
+     "statScale": 10000,
+     "tacticsScale": 10000,
+     "starLinkScale": 0,
+     "countEnemyTurnOnly": false,
+     "battleMode": "BM_BOSS_KILL",
+     "bossSpecial": true,
+     "bossHyper": false,
+     "stats": {
+      "hp": 1000000,
+      "atk": 5255,
+      "def": 3000,
+      "spd": 180,
+      "sa": 15,
+      "cr": 1500,
+      "cd": 3000,
+      "eh": 16000,
+      "er": 6000,
+      "der": 0
+     },
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_03",
+        "skills": [
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_SPECIAL",
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_HYPER",
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_PASSIVE2",
+         "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_01_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 15
+        },
+        "level": 1,
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:114401",
+        "$module": "monster-eea6a12293f33324b95b8c68de9c6fb419585e3941e0ff94869b374f50126eb4"
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
+    }
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "atk": 2000,
+     "hp": 1000,
+     "def": 1000,
+     "scoreBonus": 4000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 2,
+     "atk": 3000,
+     "hp": 1500,
+     "def": 1500,
+     "scoreBonus": 8000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 3,
+     "atk": 4000,
+     "hp": 2000,
+     "def": 2000,
+     "scoreBonus": 12000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101
+     ],
+     "unlock": true
+    },
+    {
+     "level": 4,
+     "atk": 5000,
+     "hp": 2500,
+     "def": 2500,
+     "scoreBonus": 15000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101
+     ],
+     "unlock": false
+    },
+    {
+     "level": 5,
+     "atk": 6000,
+     "hp": 3000,
+     "def": 3000,
+     "scoreBonus": 18000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101
+     ],
+     "unlock": false
+    },
+    {
+     "level": 6,
+     "atk": 7000,
+     "hp": 3500,
+     "def": 3500,
+     "scoreBonus": 21000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191
+     ],
+     "unlock": true
+    },
+    {
+     "level": 7,
+     "atk": 8000,
+     "hp": 4000,
+     "def": 4000,
+     "scoreBonus": 23000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191
+     ],
+     "unlock": false
+    },
+    {
+     "level": 8,
+     "atk": 9000,
+     "hp": 4500,
+     "def": 4500,
+     "scoreBonus": 25000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191
+     ],
+     "unlock": false
+    },
+    {
+     "level": 9,
+     "atk": 10000,
+     "hp": 5000,
+     "def": 5000,
+     "scoreBonus": 27000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021
+     ],
+     "unlock": true
+    },
+    {
+     "level": 10,
+     "atk": 11000,
+     "hp": 5500,
+     "def": 5500,
+     "scoreBonus": 28000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 11,
+     "atk": 12000,
+     "hp": 6000,
+     "def": 6000,
+     "scoreBonus": 29000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 12,
+     "atk": 13000,
+     "hp": 6500,
+     "def": 6500,
+     "scoreBonus": 31000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031
+     ],
+     "unlock": true
+    },
+    {
+     "level": 13,
+     "atk": 14000,
+     "hp": 7000,
+     "def": 7000,
+     "scoreBonus": 32000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 14,
+     "atk": 15000,
+     "hp": 7500,
+     "def": 7500,
+     "scoreBonus": 33000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 15,
+     "atk": 16000,
+     "hp": 8000,
+     "def": 8000,
+     "scoreBonus": 35000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031,
+      940301
+     ],
+     "unlock": true
+    },
+    {
+     "level": 16,
+     "atk": 17000,
+     "hp": 8500,
+     "def": 8500,
+     "scoreBonus": 36000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031,
+      940301
+     ],
+     "unlock": false
+    },
+    {
+     "level": 17,
+     "atk": 18000,
+     "hp": 9000,
+     "def": 9000,
+     "scoreBonus": 37000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031,
+      940301
+     ],
+     "unlock": false
+    },
+    {
+     "level": 18,
+     "atk": 19000,
+     "hp": 9500,
+     "def": 9500,
+     "scoreBonus": 39000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940101,
+      940191,
+      940021,
+      940031,
+      940301,
+      940241
+     ],
+     "unlock": true
+    }
+   ],
+   "seasonBuffs": [
+    {
+     "id": 8057,
+     "target": "BCT_STAR",
+     "filter": {
+      "element": "별"
+     },
+     "name": "코스모 게이트 공격 버프",
+     "desc": "공격력이 30% 증가합니다.",
+     "props": [
+      {
+       "stat": "NST_NV_RATE_ATK",
+       "prop": "공격력%",
+       "value": 30.0
+      }
+     ]
+    },
+    {
+     "id": 8064,
+     "target": "BCT_DEFENDER",
+     "filter": {
+      "role": "디펜더"
+     },
+     "name": "코스모 게이트 최대 생명력 증가",
+     "desc": "최대 생명력이 30% 증가합니다.",
+     "props": [
+      {
+       "stat": "NST_NV_RATE_HP",
+       "prop": "생명력%",
+       "value": 30.0
+      }
+     ]
+    }
+   ],
+   "spawn": [
+    {
+     "unit": "NKM_UNIT_MON_HATCHLING_GUARD_BLACK_BOSS_COSMO_03",
+     "pos": 2,
+     "boss": true
+    }
+   ],
+   "$module": "cosmo-627f019c86cad664768b5ee1d6dbf7b861ea482c8867799a82ae89da26e07ddb"
+  },
+  {
+   "sim": true,
+   "simNote": null,
+   "raidGroupId": 10568,
+   "map": "MAP_BATTLE_MONASTIR_DOWNTOWN_TYPE_B_DESTROY",
+   "difficultyGroupId": 1007,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
+   "steps": [
+    {
+     "step": 1,
+     "stage": 3,
+     "battleId": 1056801,
+     "unit": "NKM_UNIT_MON_APOSTLE_GILLE_BOSS_COSMO_03",
+     "turnLimit": 50,
+     "battlePower": 64450,
+     "base": 0,
+     "maxDamage": 3053000,
+     "remainTurn": 2500,
+     "survivor": 50000,
+     "difficultyGroup": 1007,
+     "fixLevel": 200,
+     "fixRes": 10,
+     "statScale": 10000,
+     "tacticsScale": 10000,
+     "starLinkScale": 0,
+     "countEnemyTurnOnly": false,
+     "battleMode": "BM_BOSS_KILL",
+     "bossSpecial": true,
+     "bossHyper": false,
+     "stats": {
+      "hp": 1000000,
+      "atk": 5255,
+      "def": 3000,
+      "spd": 180,
+      "sa": 15,
+      "cr": 1500,
+      "cd": 3000,
+      "eh": 16000,
+      "er": 6000,
+      "der": 0
+     },
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_APOSTLE_GILLE_BOSS_COSMO_03",
+        "skills": [
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_SPECIAL",
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_HYPER",
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2",
+         "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 15
+        },
+        "level": 1,
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:114807",
+        "$module": "monster-f6dbfdaf66629ac3f9f718b29ee9ebb1a2d97f0c93be70350b532756c0db244d"
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
+    }
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "atk": 2000,
+     "hp": 1000,
+     "def": 1000,
+     "scoreBonus": 4000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 2,
+     "atk": 3000,
+     "hp": 1500,
+     "def": 1500,
+     "scoreBonus": 8000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 3,
+     "atk": 4000,
+     "hp": 2000,
+     "def": 2000,
+     "scoreBonus": 12000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161
+     ],
+     "unlock": true
+    },
+    {
+     "level": 4,
+     "atk": 5000,
+     "hp": 2500,
+     "def": 2500,
+     "scoreBonus": 15000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161
+     ],
+     "unlock": false
+    },
+    {
+     "level": 5,
+     "atk": 6000,
+     "hp": 3000,
+     "def": 3000,
+     "scoreBonus": 18000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161
+     ],
+     "unlock": false
+    },
+    {
+     "level": 6,
+     "atk": 7000,
+     "hp": 3500,
+     "def": 3500,
+     "scoreBonus": 21000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011
+     ],
+     "unlock": true
+    },
+    {
+     "level": 7,
+     "atk": 8000,
+     "hp": 4000,
+     "def": 4000,
+     "scoreBonus": 23000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011
+     ],
+     "unlock": false
+    },
+    {
+     "level": 8,
+     "atk": 9000,
+     "hp": 4500,
+     "def": 4500,
+     "scoreBonus": 25000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011
+     ],
+     "unlock": false
+    },
+    {
+     "level": 9,
+     "atk": 10000,
+     "hp": 5000,
+     "def": 5000,
+     "scoreBonus": 27000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021
+     ],
+     "unlock": true
+    },
+    {
+     "level": 10,
+     "atk": 11000,
+     "hp": 5500,
+     "def": 5500,
+     "scoreBonus": 28000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 11,
+     "atk": 12000,
+     "hp": 6000,
+     "def": 6000,
+     "scoreBonus": 29000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 12,
+     "atk": 13000,
+     "hp": 6500,
+     "def": 6500,
+     "scoreBonus": 31000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031
+     ],
+     "unlock": true
+    },
+    {
+     "level": 13,
+     "atk": 14000,
+     "hp": 7000,
+     "def": 7000,
+     "scoreBonus": 32000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 14,
+     "atk": 15000,
+     "hp": 7500,
+     "def": 7500,
+     "scoreBonus": 33000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 15,
+     "atk": 16000,
+     "hp": 8000,
+     "def": 8000,
+     "scoreBonus": 35000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031,
+      940151
+     ],
+     "unlock": true
+    },
+    {
+     "level": 16,
+     "atk": 17000,
+     "hp": 8500,
+     "def": 8500,
+     "scoreBonus": 36000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031,
+      940151
+     ],
+     "unlock": false
+    },
+    {
+     "level": 17,
+     "atk": 18000,
+     "hp": 9000,
+     "def": 9000,
+     "scoreBonus": 37000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031,
+      940151
+     ],
+     "unlock": false
+    },
+    {
+     "level": 18,
+     "atk": 19000,
+     "hp": 9500,
+     "def": 9500,
+     "scoreBonus": 39000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940161,
+      940011,
+      940021,
+      940031,
+      940151,
+      940081
+     ],
+     "unlock": true
+    }
+   ],
+   "seasonBuffs": [
+    {
+     "id": 8067,
+     "target": "BCT_SUN",
+     "filter": {
+      "element": "태양"
+     },
+     "name": "코스모 게이트 효과 적중 증가",
+     "desc": "효과 적중이 50% 증가합니다.",
+     "props": [
+      {
+       "stat": "NST_RATE_EFFECT_HIT",
+       "prop": "효과 적중",
+       "value": 50.0
+      }
+     ]
+    },
+    {
+     "id": 8061,
+     "target": "BCT_ASSASSIN",
+     "filter": {
+      "role": "어쌔신"
+     },
+     "name": "코스모 게이트 단일 공격 버프",
+     "desc": "단일 대상에게 주는 피해량이 50% 증가합니다.",
+     "props": [
+      {
+       "stat": "NST_RATE_DAMAGE_UP_SKILL_ENEMY_ONE",
+       "prop": "단일 대상 피해 증가",
+       "value": 50.0
+      }
+     ]
+    }
+   ],
+   "spawn": [
+    {
+     "unit": "NKM_UNIT_MON_APOSTLE_GILLE_BOSS_COSMO_03",
+     "pos": 2,
+     "boss": true
+    }
+   ],
+   "$module": "cosmo-6721cea12b5ec28fbf1246a67abbe8b7e71d103bf194eec11970602a6fadd986"
+  },
+  {
+   "sim": true,
+   "simNote": null,
+   "raidGroupId": 10569,
+   "map": "MAP_BATTLE_LANTERN_VOID_SPACE_CLIFF",
+   "difficultyGroupId": 1009,
+   "defaultStep": 1,
+   "requiresStarChallengeUnlock": true,
+   "steps": [
+    {
+     "step": 1,
+     "stage": 3,
+     "battleId": 1056901,
+     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_03",
+     "turnLimit": 50,
+     "battlePower": 64450,
+     "base": 0,
+     "maxDamage": 3053000,
+     "remainTurn": 2500,
+     "survivor": 50000,
+     "difficultyGroup": 1009,
+     "fixLevel": 200,
+     "fixRes": 10,
+     "statScale": 10000,
+     "tacticsScale": 10000,
+     "starLinkScale": 0,
+     "countEnemyTurnOnly": false,
+     "battleMode": "BM_BOSS_KILL",
+     "bossSpecial": true,
+     "bossHyper": false,
+     "stats": {
+      "hp": 1000000,
+      "atk": 5255,
+      "def": 3000,
+      "spd": 180,
+      "sa": 15,
+      "cr": 1500,
+      "cd": 3000,
+      "eh": 16000,
+      "er": 6000,
+      "der": 0
+     },
+     "stageMismatch": "'NSTT_REACT_ENEMY_TARGET'",
+     "waves": [
+      [
+       {
+        "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_03",
+        "skills": [
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK",
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL",
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER",
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1",
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2",
+         "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE3"
+        ],
+        "stats": {
+         "hp": 1000000,
+         "atk": 5255,
+         "def": 3000,
+         "spd": 180,
+         "crit": 1500,
+         "critdmg": 3000,
+         "hit": 16000,
+         "evade": 6000,
+         "abs_evade": 0,
+         "tough": 15
+        },
+        "level": 1,
+        "boss": true,
+        "elite": false,
+        "slot": 2,
+        "spawn": "S",
+        "source": "CLIENT_UNIT_TEMPLET_BASE2.json:115001",
+        "$module": "monster-8b1009ce0795058aec1c2ff5b45e1f265cc7ed5643217ea9cb3fd6a9f43a6d7b"
+       }
+      ]
+     ],
+     "deck": "BATTLE_SLOT_4"
+    }
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "atk": 2000,
+     "hp": 1000,
+     "def": 1000,
+     "scoreBonus": 4000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 2,
+     "atk": 3000,
+     "hp": 1500,
+     "def": 1500,
+     "scoreBonus": 8000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [],
+     "unlock": false
+    },
+    {
+     "level": 3,
+     "atk": 4000,
+     "hp": 2000,
+     "def": 2000,
+     "scoreBonus": 12000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011
+     ],
+     "unlock": true
+    },
+    {
+     "level": 4,
+     "atk": 5000,
+     "hp": 2500,
+     "def": 2500,
+     "scoreBonus": 15000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011
+     ],
+     "unlock": false
+    },
+    {
+     "level": 5,
+     "atk": 6000,
+     "hp": 3000,
+     "def": 3000,
+     "scoreBonus": 18000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011
+     ],
+     "unlock": false
+    },
+    {
+     "level": 6,
+     "atk": 7000,
+     "hp": 3500,
+     "def": 3500,
+     "scoreBonus": 21000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201
+     ],
+     "unlock": true
+    },
+    {
+     "level": 7,
+     "atk": 8000,
+     "hp": 4000,
+     "def": 4000,
+     "scoreBonus": 23000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201
+     ],
+     "unlock": false
+    },
+    {
+     "level": 8,
+     "atk": 9000,
+     "hp": 4500,
+     "def": 4500,
+     "scoreBonus": 25000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201
+     ],
+     "unlock": false
+    },
+    {
+     "level": 9,
+     "atk": 10000,
+     "hp": 5000,
+     "def": 5000,
+     "scoreBonus": 27000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021
+     ],
+     "unlock": true
+    },
+    {
+     "level": 10,
+     "atk": 11000,
+     "hp": 5500,
+     "def": 5500,
+     "scoreBonus": 28000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 11,
+     "atk": 12000,
+     "hp": 6000,
+     "def": 6000,
+     "scoreBonus": 29000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021
+     ],
+     "unlock": false
+    },
+    {
+     "level": 12,
+     "atk": 13000,
+     "hp": 6500,
+     "def": 6500,
+     "scoreBonus": 31000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031
+     ],
+     "unlock": true
+    },
+    {
+     "level": 13,
+     "atk": 14000,
+     "hp": 7000,
+     "def": 7000,
+     "scoreBonus": 32000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 14,
+     "atk": 15000,
+     "hp": 7500,
+     "def": 7500,
+     "scoreBonus": 33000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031
+     ],
+     "unlock": false
+    },
+    {
+     "level": 15,
+     "atk": 16000,
+     "hp": 8000,
+     "def": 8000,
+     "scoreBonus": 35000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031,
+      940211
+     ],
+     "unlock": true
+    },
+    {
+     "level": 16,
+     "atk": 17000,
+     "hp": 8500,
+     "def": 8500,
+     "scoreBonus": 36000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031,
+      940211
+     ],
+     "unlock": false
+    },
+    {
+     "level": 17,
+     "atk": 18000,
+     "hp": 9000,
+     "def": 9000,
+     "scoreBonus": 37000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031,
+      940211
+     ],
+     "unlock": false
+    },
+    {
+     "level": 18,
+     "atk": 19000,
+     "hp": 9500,
+     "def": 9500,
+     "scoreBonus": 39000,
+     "half": 300000,
+     "kill": 600000,
+     "effects": [
+      940011,
+      940201,
+      940021,
+      940031,
+      940211,
+      940061
+     ],
+     "unlock": true
+    }
+   ],
+   "seasonBuffs": [
+    {
+     "id": 8062,
+     "target": "BCT_MOON",
+     "filter": {
+      "element": "달"
+     },
+     "name": "코스모 게이트 받는 피해량 감소",
+     "desc": "받는 피해량이 15% 감소합니다.",
+     "props": [
+      {
+       "stat": "NST_RATE_DAMAGE_REDUCE",
+       "prop": "받는 피해 감소",
+       "value": 15.0
+      }
+     ]
+    },
+    {
+     "id": 8058,
+     "target": "BCT_STRIKER",
+     "filter": {
+      "role": "스트라이커"
+     },
+     "name": "코스모 게이트 특수기 버프",
+     "desc": "특수기로 주는 피해량이 50% 증가합니다.",
+     "props": [
+      {
+       "stat": "NST_RATE_DAMAGE_UP_SKILL_SPECIAL",
+       "prop": "특수기 피해 증가",
+       "value": 50.0
+      }
+     ]
+    }
+   ],
+   "spawn": [
+    {
+     "unit": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_03",
+     "pos": 2,
+     "boss": true
+    }
+   ],
+   "adapter": "client",
+   "$module": "cosmo-741427bae0af200cdbdaf643e9b89dce6e01b371b6e804c71674d3f65b042279"
+  }
+ ],
+ "effects": [
+  {
+   "id": 940011,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
+   "num": 2,
+   "name": "폭주 : 쇠락",
+   "desc": "적 보스가 피격 후 타격자의 최대 생명력을 5%씩 감소시킵니다. 최대 10회 중첩합니다.",
+   "kind": "drain",
+   "params": {
+    "pct": 5,
+    "max": 10
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940021,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_03",
+   "num": 3,
+   "name": "폭주 : 시공",
+   "desc": "적 보스의 속도가 30% 증가합니다.",
+   "kind": "speed",
+   "params": {
+    "pct": 30
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940031,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_04",
+   "num": 4,
+   "name": "폭주 : 불굴",
+   "desc": "적 보스의 강인도 최대치가 5 증가합니다.",
+   "kind": "armor",
+   "params": {
+    "add": 5
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940061,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_07",
+   "num": 7,
+   "name": "폭주 : 질주",
+   "desc": "적 보스가 피격 후 행동 게이지가 5% 증가합니다.",
+   "kind": "hit_gauge",
+   "params": {
+    "pct": 5
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940081,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09",
+   "num": 9,
+   "name": "폭주 : 탈진",
+   "desc": "적 보스가 타격 후 대상의 행동 게이지를 20% 감소시킵니다.",
+   "kind": "native_se",
+   "params": {
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 탈진",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[스킬 사용 후] (조건: 내 공격 후) 적 전체(자동 지정)에게 행동 게이지 20%p 감소 {효과 적중 판정}"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_09",
+       "ef": "[스킬 사용 후] (조건: 내 공격 후) 적 전체(자동 지정)에게 행동 게이지 20%p 감소 {효과 적중 판정}",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_AUTO_ENEMY",
+        "buff": {
+         "name": "행동 게이지 감소",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        },
+        "auto": {
+         "one": false,
+         "ally": false,
+         "f": [
+          "follow"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940101,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_11",
+   "num": 11,
+   "name": "폭주 : 파쇄",
+   "desc": "적 보스가 타격 시 강인도 피해가 1 증가합니다.",
+   "kind": "tough",
+   "params": {
+    "add": 1
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940151,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_16",
+   "num": 16,
+   "name": "폭주 : 견고",
+   "desc": "적 보스가 피격 시 자신이 보유한 약화 효과가 3개 이하이면 받는 피해량이 30% 감소합니다.",
+   "kind": "native_se",
+   "params": {
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 견고",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신 약화효과 개수 이하: 3]) 자신에게 능력치 보정 피해 감소 +30% {이번 스킬에만 적용}"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_16",
+       "ef": "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신 약화효과 개수 이하: 3]) 자신에게 능력치 보정 피해 감소 +30% {이번 스킬에만 적용}",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_SELF",
+        "buff": {
+         "name": "피해량 감소율 스탯",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": true,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940161,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_17",
+   "num": 17,
+   "name": "폭주 : 기민",
+   "desc": "적 보스가 피격 시 자신이 약화 효과 상태가 아니면 행동 게이지가 10% 증가합니다.",
+   "kind": "native_se",
+   "params": {
+    "skill": {
+     "sl": "패시브",
+     "n": "폭주 : 기민",
+     "ty": "패시브",
+     "tg": "자신",
+     "ef": [
+      "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신에게 약화효과 없음: 예]) 자신에게 행동 게이지 10%p 증가"
+     ],
+     "gl": [],
+     "se": [
+      {
+       "order": 0,
+       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_17",
+       "ef": "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신에게 약화효과 없음: 예]) 자신에게 행동 게이지 10%p 증가",
+       "meta": {
+        "native": true,
+        "force": false,
+        "target": "NSETT_SELF",
+        "buff": {
+         "name": "행동 게이지 증가",
+         "category": "marker",
+         "clock": "owner_turn",
+         "unique": false,
+         "dead_keep": false,
+         "immortal": false,
+         "debuff_ban": false,
+         "speed_zero": false,
+         "armor_ban": false,
+         "unlimited": false
+        }
+       }
+      }
+     ]
+    }
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940191,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_20",
+   "num": 20,
+   "name": "폭주 : 역류",
+   "desc": "적 보스가 피격 시 타격자가 약화 효과 상태이면 자신의 행동 게이지를 10% 증가시킵니다.",
+   "kind": "backflow",
+   "params": {
+    "pct": 10
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940201,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_21",
+   "num": 21,
+   "name": "폭주 : 격화",
+   "desc": "적 보스가 자신이 보유한 약화 효과 개수당 주는 피해량이 10% 증가합니다. 최대 10회 중첩합니다.",
+   "kind": "debuff_amp",
+   "params": {
+    "pct": 10,
+    "max": 10
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940211,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_22",
+   "num": 22,
+   "name": "폭주 : 조율",
+   "desc": "적 보스가 타격 후 대상의 궁극기 쿨타임을 1턴 증가시킵니다. ",
+   "kind": "ult_cd",
+   "params": {
+    "turns": 1
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940241,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_25",
+   "num": 25,
+   "name": "폭주 : 연쇄",
+   "desc": "적 보스가 기본기 타격 후 대상이 보호막 상태가 아니면 적 전체에게 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다. ",
+   "kind": "no_shield_chain",
+   "params": {
+    "atkRate": 30.0,
+    "names": [
+     "보호막",
+     "보호막(해제불가)",
+     "공허 방패(해제불가)",
+     "저항 장막(해제불가)",
+     "파프닐의 강림(해제불가)",
+     "공허의 장막(해제불가)"
+    ]
+   },
+   "target": "MONSTER_BOSS"
+  },
+  {
+   "id": 940301,
+   "key": "BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_31",
+   "num": 31,
+   "name": "폭주 : 응징",
+   "desc": "적 보스가 궁극기 타격 시 대상이 약화 효과 상태이면 대상에게 100% 확률로 자신의 공격력에 비례해서 연쇄 피해를 발생시킵니다.",
+   "kind": "punish",
+   "params": {
+    "atkRate": 30.0
+   },
+   "target": "MONSTER_BOSS"
+  }
+ ],
+ "score": {
+  "conf": "추정",
+  "src": [
+   "client"
+  ],
+  "formula": "(BasePoint + MaxDamagePoint×(깎은 HP 비율) + RemainTurnPoint×남은 턴 + RemainingSaviorPoint×생존 구원자 수) × (1 + DifficultyValue/10000) + 달성 점수",
+  "achievement": "HalfHPScore(보스 HP 50% 이상 깎음) + KillScore(처치). 난이도 배율은 적용하지 않음.",
+  "note": "HUD(전투 중 점수) 식은 클라 코드 기준, 합산식(남은 턴·생존 구원자 항, 배율 순서, 반올림, 달성 점수 합산)은 서버 계산이라 «추정»입니다. 난이도 그룹이 있는 단계의 비제로 레벨에만 난이도 배율·달성 점수를 적용합니다.",
+  "rounding": "floor"
+ },
+ "belgras": null,
+ "search": {
+  "learned": {
+   "value": true,
+   "maxScoreCombos": 2000000,
+   "maxOverlapChecks": 2000000,
+   "fallbackMultiplier": 4,
+   "S": 3000,
+   "m": 8,
+   "K": 4000,
+   "M": 8,
+   "A": 256,
+   "overlapStarts": 10,
+   "overlapKeep": 8,
+   "folds": 3,
+   "epochs": 40,
+   "ridge": 10,
+   "minCorrelation": 0.1,
+   "missThreshold": 0.04,
+   "note": "계정·보스별 점수 학습 선별. 품질 미달 보스는 전수 상한 이하면 전수, 초과면 후보 확대 복귀."
+  },
+  "_note": "3보스 구원자 겹침 금지 편성 찾기(cosmo_search.js) 설정. 기본은 보유 육성 구원자 전체에서 학습 선별이고, 판 수·keep 은 정밀도와 계산 시간의 절충이라 실측으로 조정한다.",
+  "placement": {
+   "baseline": false,
+   "enabled": false,
+   "screenRuns": 2,
+   "keep": 2,
+   "auditTeams": 12
+  },
+  "maxPool": null,
+  "maxCombos": 363000,
+  "minPowerRatio": 0,
+  "minRole": {},
+  "minFront": 0,
+  "minDealer": 0,
+  "screen": {
+   "runs": 2,
+   "firstRuns": 1,
+   "passFrac": 0.1,
+   "passMinMult": 3
+  },
+  "rerank": {
+   "keep": 300,
+   "runs": 20
+  },
+  "combine": {
+   "topTriples": 10,
+   "show": 5
+  },
+  "final": {
+   "runs": 40
+  },
+  "retry": {
+   "keepMultipliers": [
+    1,
+    3,
+    null
+   ],
+   "maxCandidatesPerBoss": 3000,
+   "maxRerankGames": 2880000,
+   "maxTripleChecks": 400000000
+  },
+  "workers": {
+   "coreFrac": 0.75,
+   "memFrac": 0.5,
+   "perWorkerMB": 250,
+   "unknownMemGB": 4,
+   "min": 1,
+   "max": 24,
+   "mobileMax": 2
+  },
+  "topQ": 0.2,
+  "defaultMode": "top",
+  "defaultLevel": -1,
+  "auto": {
+   "screenLevel": 6,
+   "probeRuns": 10
+  },
+  "etaWeights": [
+   1,
+   1,
+   0.6,
+   0.25
+  ],
+  "etaWarmupSec": 10,
+  "etaWindowSec": 20,
+  "etaWinFrac": 0,
+  "etaBlendSec": 30
+ },
+ "howToUpdate": [
+  "새 시즌 표를 추출한 폴더로: python -X utf8 -I tools/build_cosmo_raid.py --tables <폴더> --season <RankingRaidSeasonId> --build <빌드>",
+  "Changed 오류가 나면 표 구조(벨그라스 스킬/버프/SE)가 바뀐 것이니 battlesim/starsavior/cosmo_raid.py 의 상태 기계를 사람이 다시 확인한다",
+  "새 보스는 data/cosmo_catalog.json에 등록하고 재등장은 보관 모듈을 시즌 파일에서 선택한다",
+  "python -X utf8 -I tests/cosmo_raid_test.py 로 일관성 확인"
+ ]
+}

@@ -1,9 +1,9 @@
 {
-  "source": "PC 27438453 시즌 1025 관문 고정 조건. 공개 standard 편성만 사용함. 올베로스을 포함한 세 보스를 실제 전투로 검사함. 길드 표본은 기존 공개 표본을 유지함.",
+  "source": "PC 27790297 시즌 1026 관문 고정 조건. 공개 standard 편성만 사용함. 세 보스를 실제 전투로 검사함. 길드 표본은 기존 공개 표본을 유지함.",
   "bosses": [
-    "demoraigis_alpha",
-    "olbers",
-    "tyria"
+    "orthros",
+    "gille_enforcer",
+    "disparity"
   ],
   "fill": [
     "carmen",
@@ -18,7 +18,7 @@
   "stage": "cosmo/길레/길레 1단계",
   "season_samples": [
     {
-      "encounter": "demoraigis_alpha",
+      "encounter": "orthros",
       "party": [
         "carmen",
         "asherah-order-striker",
@@ -28,7 +28,7 @@
       "leader": 0,
       "spec": {
         "cosmo_raid": {
-          "boss": "demoraigis_alpha",
+          "boss": "orthros",
           "step": 1,
           "level": 8
         }
@@ -41,7 +41,7 @@
       }
     },
     {
-      "encounter": "olbers",
+      "encounter": "gille_enforcer",
       "party": [
         "carmen",
         "asherah-order-striker",
@@ -51,7 +51,7 @@
       "leader": 0,
       "spec": {
         "cosmo_raid": {
-          "boss": "olbers",
+          "boss": "gille_enforcer",
           "step": 1,
           "level": 18
         }
@@ -64,7 +64,7 @@
       }
     },
     {
-      "encounter": "tyria",
+      "encounter": "disparity",
       "party": [
         "white-pearl-luna",
         "lydia",
@@ -74,7 +74,7 @@
       "leader": 0,
       "spec": {
         "cosmo_raid": {
-          "boss": "tyria",
+          "boss": "disparity",
           "step": 1,
           "level": 8
         }

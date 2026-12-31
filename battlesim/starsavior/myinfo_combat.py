@@ -76,7 +76,8 @@ def select_skills(raw, key, combat):
         ix = level - 1
         s['ef'] = [table['ln'][i] for i in table['e'][table['ei'][ix]]]
         s['dx'] = s['d1'] = table['d'][table['di'][ix]]
-        s['cdm'] = values[0]
+        if not s.get('react_cond'):      # 반응형 교체 스킬은 자기 쿨을 씀(표의 쿨은 원래 칸 스킬 값)
+            s['cdm'] = values[0]
         if s.get('cf') and s['cf'][0]:
             s['cf'][0] += values[1]
         s['level'] = level

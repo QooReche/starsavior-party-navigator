@@ -782,6 +782,7 @@ const EQUIPMENT_SET_IMAGE_NAMES = new Set([
 ]);
 
 const SAVIOR_DETAIL_IDS = {
+  "sera": 3004,
   "carnelia-moon-striker": 1065,
   "lacy-sun-assassin": 1064,
   "asherah-order-striker": 1061,
@@ -859,6 +860,7 @@ const SAVIOR_BLOOM_DETAIL_IDS = {
 const SAVIOR_BLOOM_DETAIL_ID_SET = new Set(Object.values(SAVIOR_BLOOM_DETAIL_IDS));
 
 const ARCANA_DETAIL_IDS = {
+  "아아… 실수해 버렸네?": 7300401,
   "단점 보완 맞춤 훈련": 7102501,
   "꽃들에게 죽음을": 7100501,
   "하늘의 심판": 7102301,
@@ -5882,7 +5884,21 @@ const SAVIORS = [
   "image": "./data/savior-detail-assets/1065-portrait.webp",
   "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
   "guideUrl": "https://ss.espr.gg/ko/database/characters/carnelia-moon-striker"
-}
+},
+  {
+    "id": "sera",
+    "name": "세라",
+    "subtitle": "카페 스트레가",
+    "affiliation": "카페 스트레가",
+    "grade": "SSR",
+    "element": "star",
+    "className": "디펜더",
+    "role": "디펜더",
+    "attackType": "정신",
+    "image": "./data/savior-detail-assets/3004-portrait.webp",
+    "summary": "ESPR 구원자 정보를 반영했습니다. PVE 세팅 정보는 미정입니다.",
+    "guideUrl": "https://ss.espr.gg/ko/database/characters/sera"
+  }
 ];
 
 // 레인저 3명의 추천 슬롯 4를 기본 데이터에 직접 고정합니다.
@@ -8837,6 +8853,14 @@ function createDefenderArcanaCollapse(title, preset) {
 }
 
 function createSaviorArcanaSettingMarkup(savior, pveArcana, alternativeArcana) {
+  // 세라의 추천 세팅 확정 전에는 디펜더 공통 아르카나를 적용하지 않습니다.
+  if (savior.id === "sera") {
+    return `
+      ${createArcanaMode("PVE 추천 아르카나", "주요 PVE 콘텐츠", [], "var(--pve)")}
+      ${createArcanaMode("대체 아르카나", "보유 상황에 따라 교체", [], "var(--accent)")}
+    `;
+  }
+
   if (savior.className !== "디펜더" || savior.id === "white-pearl-luna") {
     return `
       ${createArcanaMode("PVE 추천 아르카나", "주요 PVE 콘텐츠", pveArcana, "var(--pve)")}
@@ -9998,7 +10022,7 @@ const ARCANA_RARITY_ORDER = { SSR: 0, SR: 1, R: 2 };
 // ESPR 한국어 아르카나 목록에서 새 항목 위치 확인 (2026-11-12). 기존 항목 간 순서는 유지합니다.
 // ID 크기나 이름으로 출시 순서를 추정하지 않는다.
 const ARCANA_RELEASE_ORDER = new Map([
-  7106501, 7106401, 7106101, 7102001, 7105901, 7101401, 7106001, 7104001, 7103901, 7105801, 7101701, 7104601, 7104501, 7100301, 7103302,
+  7300401, 7106501, 7106401, 7106101, 7102001, 7105901, 7101401, 7106001, 7104001, 7103901, 7105801, 7101701, 7104601, 7104501, 7100301, 7103302,
   7100501, 7105601, 7105501, 7102501, 7102901, 7101602, 7300301,
   7300201, 7300101, 7102601, 7105701, 7103201, 7100901, 7100801,
   7105401, 7103101, 7104301, 7104401, 7101001, 7150101, 7102101,

@@ -1,16 +1,16 @@
 {
  "schema": 1,
- "asOf": "2026-12-24",
- "gameBuild": "27623727",
+ "asOf": "2026-12-31",
+ "gameBuild": "27790297",
  "dependencies": {
-  "rawdata/databook_main.json": "json:25cdea7204f5f8e6980ff14407c5926fab98b469875bf2b501397221cd6815ec",
+  "rawdata/databook_main.json": "json:53ed95c1d1d1b9032f32ba687c5fb5e8e01c25a6a428c4f07aae3212dc806263",
   "rawdata/foe.js": "a2640ba7f0d269badde10f5479ccd58389448acecf0f7381e3313337d47c3805",
   "data/foe_spawn.json": "json:e4f61e7a9641c2e8c777b66fd791217393304e9917be72cc5669fab72a35cc5a",
-  "rawdata/guide_app-core.js": "fe5349b9c4fa305d4b1fcef81a3602a6e250fd7702fb613f9af3009655b1a782",
-  "data/synergy_tags.json": "json:1135120ecc202e7cbb75acdea9fc94f3ad6a47d3b4a2fc692457f87413e7251c",
-  "data/myinfo_combat.json": "json:1dece14ad6209541c9fca1b0c34eca124168bb2768ad3344c6c1275d18979729",
-  "data/auto_skill.json": "json:6acd3d952ea032b3f2263513b33444147aa206e1326f405d037d31d60b30579b",
-  "data/foe_auto.json": "json:ef1566ff224ac4c1101eac9f327f8010f3b0cb037427193cabfb8662a821acef",
+  "rawdata/guide_app-core.js": "88792aeefad3a8cb4e8009c4de6f88da1afe9fbf89ae067d0cb3d231f86941fc",
+  "data/synergy_tags.json": "json:123cbf2044ff062314b48b25ffc18a7df4053e6d2361689fa0aca495394c41dc",
+  "data/myinfo_combat.json": "json:8cc8e3e5c44a0df145d3e4430a3ba08e0e6e7ff7c810f9a75f6d910dde399ece",
+  "data/auto_skill.json": "json:b1264d1aa0f11145f36833c8002e0bd173a6e1d84eaf5e6bb53161db883a7c55",
+  "data/foe_auto.json": "json:0f2f5a71bcce894d063fbee321e8b88c8db7279bea198f18ca2f451b1c81aa1d",
   "data/sudden_death.json": "json:ec5f725815c91bbedd25082d980a6b5372403dcefca9878250430be3d34dace0",
   "data/stage_fx.json": "json:c1658e7c9273407dc652c618853e4db494079a4ea9fc65d02236d8b3a246c7bc",
   "data/battle_end.json": "json:937aa0e785693bf4cdc0ef8ec0bb70095c2755ce78a9888798d3df96a5ca4946",
@@ -18,25 +18,25 @@
   "data/hit_stats.json": "json:ab0dc1b18c595345fd8d1782795d7d26b0544ba19ac930f0860d0d0dfb9695ae",
   "data/chain_se.json": "json:9cf7e9f387207d0c63681fdb6052343071a59d26888f2711f3574750d7817268",
   "data/break_skill_levels.json": "json:9dd0a3db9cc8c2ac914bfddd710369d9184f56de0f94c893dcf2be00e6d59074",
-  "data/buff_count.json": "json:431ab094eeefe6a72d3a053f2d54cf795580c54746612faf09c02cecf93cbe74",
+  "data/buff_count.json": "json:eff53e059c5307ee58d162a3d1141faa8ca00d52a84fd9e0c549a2c7cdb0c8c9",
   "data/buff_step.json": "json:3165ad27c42e74adb2643ffc184fc32b86c35ef477a024fa1504690f171d2ada",
-  "data/buff_force.json": "json:79f76e30cf5ed7f06bdfcc2af9fb752c69b19346b3594c759179e9e327ef90b3",
-  "data/buff_immune_pass.json": "json:d9dc779aa4fd257be47118063fb967d65a39cc9f4337354f2fc5c74f3cf2cc56",
-  "data/buff_global_turn.json": "json:e242a7eb657030d0bf113b5976609ebeb4f1c8045de63d3a2583a0410565748e",
+  "data/buff_force.json": "json:78c3aa971136421b4edc0fddc6fdfdfa813216c5686784b07bfecf28c8f9b578",
+  "data/buff_immune_pass.json": "json:92bb93ee69bd99fd56ed4e242c1f85cf7c7b714abcab822e3cd6b137e1e4f291",
+  "data/buff_global_turn.json": "json:77ab1d01f983478f41c531b554899ed7b6a168eb967ba38256a0f7381d829ffa",
   "data/foe_react.json": "json:293928e5e589dbff164ce41b4b53957960929ef899cb85a078e74955fed7b0f2",
   "data/foe_client.json": "json:7e5321a5e37e7941912bdbfb97f7f0783e895a37c9dfab4c79a14e91e2819be2",
   "data/foe_summon.json": "json:745f8243fdfe878cbfea61b70b633257ffe688d6265c6b2efc1d6d171b5b5271",
   "data/foe_clash.json": "json:577d552072973ebdda15b32d68303802e7b895503cbf6c12e446786f1817dbac",
-  "data/buff_dead_keep.json": "json:c4b881a1619efb2792b0eedc68e9b33b363ee8562f1286e849d97f6fecb67416",
-  "data/buff_flags.json": "json:269678109c442c284d289a42abe4522e564d631d8e34c1efea36de16d89ac4f8",
+  "data/buff_dead_keep.json": "json:10f66aa33360ee1322cf8e31cd30e4cc165d6ead1dc85612bf479d371812a5c4",
+  "data/buff_flags.json": "json:bc51ce33d751d4d0686bfca8548a5a125bd21b27dabf8d2d8b92a192ba843dce",
   "data/foe_cosmo_extra.json": "json:d1cb14d8ef7eb1df8732d15b37a3c124923e6e5512c3bc200334b2e10eefc495",
   "data/foe_equip.json": "json:1de917f93c62b315d800381f28efd1e797c655606c678661bd4f7f8aaeb7c5bf",
   "data/boss_catalog.json": "json:890b4364ff15b0cf42e6a3a191de109448750df8cc41081fab03156fda502d2d"
  },
  "provenance": {
   "kind": "current-client-extraction",
-  "build": "27623727",
-  "note": "27623727 클라에서 추출. 당시 빌드 재현본이 아님.",
+  "build": "27790297",
+  "note": "27790297 클라에서 추출. 당시 빌드 재현본이 아님.",
   "source": "tables/GUILD_DUNGEON_SEASON_TEMPLET.json:98"
  },
  "season": {
@@ -96,7 +96,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115449",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116245",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -122,7 +122,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115239",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116035",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -148,7 +148,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115449",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116245",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -176,7 +176,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115659",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116455",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -206,7 +206,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:117983",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118779",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -232,7 +232,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115659",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116455",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -281,7 +281,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115479",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116275",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -307,7 +307,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115269",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116065",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -333,7 +333,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115479",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116275",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -361,7 +361,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115689",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116485",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -391,7 +391,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118015",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118811",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -417,7 +417,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115689",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116485",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -466,7 +466,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115509",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116305",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -492,7 +492,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115299",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116095",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -518,7 +518,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115509",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116305",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -546,7 +546,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115719",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116515",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -576,7 +576,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118047",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118843",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -602,7 +602,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115719",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116515",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -651,7 +651,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115539",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116335",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -677,7 +677,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115329",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116125",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -703,7 +703,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115539",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116335",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -731,7 +731,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115749",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116545",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -761,7 +761,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118079",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118875",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -787,7 +787,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115749",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116545",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -836,7 +836,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115569",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116365",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -862,7 +862,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115359",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116155",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -888,7 +888,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115569",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116365",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -916,7 +916,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115779",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116575",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -946,7 +946,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118111",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118907",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -972,7 +972,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115779",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116575",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -1021,7 +1021,7 @@
       "elite": false,
       "slot": 1,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115599",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116395",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      },
      {
@@ -1047,7 +1047,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115389",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116185",
       "$module": "monster-079648a0fbb9277dda2ca07c6ccf606eb62591f3c36ab2738bd564663a1e4b04"
      },
      {
@@ -1073,7 +1073,7 @@
       "elite": false,
       "slot": 3,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115599",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116395",
       "$module": "monster-d7e2abd85ada7a225c08442e2cbba7db680ce94d9e523e6a749a7360189fbf0d"
      }
     ],
@@ -1101,7 +1101,7 @@
       "elite": false,
       "slot": 0,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115809",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116605",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      },
      {
@@ -1131,7 +1131,7 @@
       "elite": false,
       "slot": 2,
       "spawn": "S",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:118143",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:118939",
       "$module": "monster-9e3ca501e87189b52f3a998ad34ffe86e6b480de653fb8c4ba2ddc44ed58894f"
      },
      {
@@ -1157,7 +1157,7 @@
       "elite": false,
       "slot": 4,
       "spawn": "A",
-      "source": "tables/UNIT_TEMPLET_BASE2.json:115809",
+      "source": "tables/UNIT_TEMPLET_BASE2.json:116605",
       "$module": "monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e"
      }
     ]
@@ -1195,7 +1195,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6790"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6897"
      }
     ]
    },
@@ -1224,7 +1224,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6769"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6876"
      }
     ]
    },
@@ -1253,7 +1253,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      }
     ]
    },
@@ -1282,7 +1282,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_03",
@@ -1298,7 +1298,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6962"
      }
     ]
    },
@@ -1327,7 +1327,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02_02",
@@ -1343,7 +1343,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6833"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6940"
      }
     ]
    },
@@ -1372,7 +1372,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1388,7 +1388,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      }
     ]
    },
@@ -1417,7 +1417,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1433,7 +1433,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_01",
@@ -1449,7 +1449,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6358"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6465"
      }
     ]
    },
@@ -1478,7 +1478,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1494,7 +1494,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_02",
@@ -1510,7 +1510,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6379"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6486"
      }
     ]
    },
@@ -1539,7 +1539,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1555,7 +1555,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1571,7 +1571,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6507"
      }
     ]
    },
@@ -1600,7 +1600,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1616,7 +1616,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1632,7 +1632,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6507"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_01",
@@ -1644,7 +1644,7 @@
       "duration": 1,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6421"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6528"
      }
     ]
    },
@@ -1673,7 +1673,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1689,7 +1689,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1705,7 +1705,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6507"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_02",
@@ -1717,7 +1717,7 @@
       "duration": 2,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6436"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6543"
      }
     ]
    },
@@ -1746,7 +1746,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6748"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6855"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_EX_CHALLENGE_COSMOGATE_SET_02",
@@ -1762,7 +1762,7 @@
        }
       ],
       "maxStacks": 10,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6811"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6918"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_03_03",
@@ -1778,7 +1778,7 @@
        }
       ],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6400"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6507"
      },
      {
       "id": "COND_BATTLE_EFFECT_STAR_CHALLENGE_GUILDCOND_BATTLE_SET_04_03",
@@ -1790,7 +1790,7 @@
       "duration": 3,
       "stats": [],
       "maxStacks": 1,
-      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6451"
+      "source": "tables/SE_TEMPLET_BATTLE_EFFECT.json:6558"
      }
     ]
    }
@@ -2172,7 +2172,7 @@
  },
  "sources": {
   "client": {
-   "name": "27623727 PC 클라 추출",
+   "name": "27790297 PC 클라 추출",
    "url": ""
   }
  },
@@ -2476,5 +2476,5 @@
    "client"
   ]
  },
- "dataVersion": "49b6043141c6cff0f3faf895151cd4867f66313c9bc73bd2f5f7d7132c433ae5"
+ "dataVersion": "fe97e30351537594bd7f7ca8fa54530ffefb4931735f432856492b350bcded6a"
 }

@@ -1,0 +1,829 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     15
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "집행자 길레",
+    "r": "캐스터",
+    "el": "혼돈",
+    "g": "보스",
+    "k": "원소",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "액화",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 1,
+    "d1": "손가락을 튕겨 상대의 발치에서 불꽃을 일으킵니다. 타격 시 자신이 [낮의 주기(해제불가)] 상태이면 행동 게이지를 20% 증가시킵니다. 타격 시 자신이 [밤의 주기(해제불가)] 상태이면 피해량이 30% 증가합니다.",
+    "ef": [
+     "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 행동 게이지 20%p 증가",
+     "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 밤의 주기(해제불가)]) 자신에게 능력치 보정 피해 증가 +30% {이번 스킬에만 적용}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_ATTACK_01",
+      "ef": "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 행동 게이지 20%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_ATTACK_02",
+      "ef": "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 밤의 주기(해제불가)]) 자신에게 능력치 보정 피해 증가 +30% {이번 스킬에만 적용}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "피해량 증가율 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×80%"
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "불완전한 단말마",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 3,
+    "ab": 2,
+    "d1": "한쪽 날개를 크게 휘둘러 적을 순식간에 공격합니다. 자신에게 2턴 간 [공격력 증가]를 발생시키고 적에게 100% 확률로 1턴 간 [침묵]을 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈공격력 증가〉 (2턴 / 공격력% +30%)",
+     "[스킬 사용 후] 스킬 대상에게 〈침묵〉 (1턴) {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "공격력 증가",
+      "k": "강화",
+      "d": "공격력이 30% 증가합니다.",
+      "x": "공격력% +30% / 2턴"
+     },
+     {
+      "n": "침묵",
+      "k": "약화",
+      "d": "지속 턴 동안 쿨타임이 있는 액티브 스킬을 사용할 수 없습니다.",
+      "x": "1턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_SPECIAL_01",
+      "ef": "[스킬 사용 후] 자신에게 〈공격력 증가〉 (2턴 / 공격력% +30%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "공격력 증가",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_SPECIAL_02",
+      "ef": "[스킬 사용 후] 스킬 대상에게 〈침묵〉 (1턴) {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "침묵",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×95%"
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "천체를 불사르는 재액",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 4,
+    "ab": 2,
+    "d1": "재앙의 별이 남긴 잔재들을 일시에 불러내어 모든 것을 초토화시킵니다. 자신에게 2턴 간 [방어력 증가]와 [강인도 피해 무효]를 발생시킵니다. 스킬 사용 시 자신이 [밤의 주기(해제불가)] 상태이면 적 전체에게 자신의 공격력에 비례한 연쇄 피해를 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈방어력 증가〉 (2턴 / 방어력% +30%)",
+     "[스킬 사용 후] 자신에게 〈강인도 피해 무효〉 (2턴)",
+     "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 밤의 주기(해제불가)]) 적 전체에게 연쇄 피해 = 자신 공격력×50% (×1.85, 방어력 적용)"
+    ],
+    "gl": [
+     {
+      "n": "방어력 증가",
+      "k": "강화",
+      "d": "방어력이 30% 증가합니다.",
+      "x": "방어력% +30% / 2턴"
+     },
+     {
+      "n": "강인도 피해 무효",
+      "k": "강화",
+      "d": "강인도 피해를 받지 않습니다.",
+      "x": "2턴"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_HYPER_01",
+      "ef": "[스킬 사용 후] 자신에게 〈방어력 증가〉 (2턴 / 방어력% +30%)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "방어력 증가",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_HYPER_02",
+      "ef": "[스킬 사용 후] 자신에게 〈강인도 피해 무효〉 (2턴)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "강인도 피해 무효",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": true,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_HYPER_03",
+      "ef": "[스킬 사용 시작 시] (조건: 내 공격 시 [자신이 보유: 밤의 주기(해제불가)]) 적 전체에게 연쇄 피해 = 자신 공격력×50% (×1.85, 방어력 적용)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "특수 피해(번개)",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "chain": {
+        "buff": 2510,
+        "retarget": false
+       },
+       "damage_type": "ADT_NORMAL"
+      }
+     }
+    ],
+    "dm": "공격력×320%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "주기의 순환",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 자신에게 [낮의 주기(해제불가)]를 발생시킵니다. 스킬 사용 후 자신이 [낮의 주기(해제불가)] 상태이면 해당 효과를 해제하고 자신에게 [밤의 주기(해제불가)]를 발생시킵니다. 스킬 사용 후 자신이 [밤의 주기(해제불가)] 상태이면 해당 효과를 해제하고 자신에게 [낮의 주기(해제불가)]를 발생시킵니다.",
+    "ef": [
+     "[웨이브 시작 시] 자신에게 〈낮의 주기(해제불가)〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈밤의 주기(해제불가)〉 (지속 무한 / 효과 저항 +100%) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈주기 확인용 버트〉 (0턴) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 '낮의 주기(해제불가)' 해제",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 밤의 주기(해제불가); 자신이 미보유: 주기 확인용 버트]) 자신에게 〈낮의 주기(해제불가)〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 밤의 주기(해제불가); 자신이 미보유: 주기 확인용 버트]) 자신에게 '밤의 주기(해제불가)' 해제"
+    ],
+    "gl": [
+     {
+      "n": "낮의 주기(해제불가)",
+      "k": "강화",
+      "d": "효과 저항이 0 으로 고정됩니다.",
+      "x": "지속 무한 / 해제 불가"
+     },
+     {
+      "n": "밤의 주기(해제불가)",
+      "k": "강화",
+      "d": "효과 저항이 100% 증가합니다.",
+      "x": "효과 저항 +100% / 지속 무한 / 해제 불가"
+     },
+     {
+      "n": "낮의 주기(해제불가)",
+      "k": "강화",
+      "d": "효과 저항이 0 으로 고정됩니다.",
+      "x": "지속 무한 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_01",
+      "ef": "[웨이브 시작 시] 자신에게 〈낮의 주기(해제불가)〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "낮의 주기(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_02",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈밤의 주기(해제불가)〉 (지속 무한 / 효과 저항 +100%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "밤의 주기(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_03",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈주기 확인용 버트〉 (0턴) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "주기 확인용 버트",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_04",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 '낮의 주기(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_05",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 밤의 주기(해제불가); 자신이 미보유: 주기 확인용 버트]) 자신에게 〈낮의 주기(해제불가)〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "낮의 주기(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE1_06",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 밤의 주기(해제불가); 자신이 미보유: 주기 확인용 버트]) 자신에게 '밤의 주기(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "엄중한 계율",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "턴 시작 시 자신이 보유한 [주기 계율]을 모두 해제합니다. 스킬 사용 후 자신이 보유한 약화 효과 개수 당 자신에게 [주기 계율]을 발생시킵니다. 최대 4개 까지 적용됩니다. 궁극기 피격 시 자신이 [밤의 주기(해제불가)] 상태이면 자신의 궁극기 쿨타임을 1턴 감소시키고 행동 게이지를 30% 증가시킵니다.",
+    "ef": [
+     "[턴 시작 시] 자신에게 '주기 계율' 해제",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 4]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 3]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 2]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 1]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+     "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 밤의 주기(해제불가)]) 자신에게 궁극기 쿨타임 1턴 감소",
+     "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 밤의 주기(해제불가)]) 자신에게 행동 게이지 30%p 증가",
+     "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈효과 저항 스탯〉 (0턴 / 효과 저항 -500%)",
+     "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈절대 저항 스탯〉 (0턴 / 절대 저항 -500%)"
+    ],
+    "gl": [
+     {
+      "n": "주기 계율",
+      "k": "약화",
+      "d": "기본기로 받는 피해가 30% 증가합니다. 해당 약화 효과는 추가 적용이 가능합니다.",
+      "x": "기본기 피해 감소 -30% / 지속 무한"
+     },
+     {
+      "n": "주기 계율",
+      "k": "약화",
+      "d": "기본기로 받는 피해가 30% 증가합니다. 해당 약화 효과는 추가 적용이 가능합니다.",
+      "x": "기본기 피해 감소 -30% / 지속 무한"
+     },
+     {
+      "n": "주기 계율",
+      "k": "약화",
+      "d": "기본기로 받는 피해가 30% 증가합니다. 해당 약화 효과는 추가 적용이 가능합니다.",
+      "x": "기본기 피해 감소 -30% / 지속 무한"
+     },
+     {
+      "n": "주기 계율",
+      "k": "약화",
+      "d": "기본기로 받는 피해가 30% 증가합니다. 해당 약화 효과는 추가 적용이 가능합니다.",
+      "x": "기본기 피해 감소 -30% / 지속 무한"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_01",
+      "ef": "[턴 시작 시] 자신에게 '주기 계율' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_02",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 4]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "주기 계율",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_03",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 3]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "주기 계율",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_04",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 2]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "주기 계율",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_05",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신 약화효과 보유: 예; 효과 개수 이상: 1]) 자신에게 〈주기 계율〉 (지속 무한 / 기본기 피해 감소 -30%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "주기 계율",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_06",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 밤의 주기(해제불가)]) 자신에게 궁극기 쿨타임 1턴 감소",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "궁극기 쿨타임 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_07",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 밤의 주기(해제불가)]) 자신에게 행동 게이지 30%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_08",
+      "ef": "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈효과 저항 스탯〉 (0턴 / 효과 저항 -500%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "효과 저항 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 8,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE2_09",
+      "ef": "[피해 처리 직전] (조건: 내가 피해를 받기 직전 [자신이 보유: 낮의 주기(해제불가)]) 자신에게 〈절대 저항 스탯〉 (0턴 / 절대 저항 -500%)",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "절대 저항 스탯",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": true,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "집행자",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "스킬 사용 후 피해량이 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈집행자의 규율〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 최대 99중첩}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_APOSTLE_GILLE_BLACK_BOSS_COSMO_01_PASSIVE3_01",
+      "ef": "[스킬 사용 후] 자신에게 〈집행자의 규율〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 최대 99중첩}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "집행자의 규율",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {},
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "집행자 길레",
+ "role": "캐스터",
+ "element": "혼돈"
+}

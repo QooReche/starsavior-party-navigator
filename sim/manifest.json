@@ -1,6 +1,6 @@
 {
  "_note": "브라우저 시뮬 파일 목록(tools/build_simpack.py). ver = 경로+내용 해시",
- "ver": "6d702821f000",
+ "ver": "bf0faba4ae56",
  "files": [
   "battlesim/__init__.py",
   "battlesim/api.py",
@@ -92,6 +92,8 @@
   "data/guild_seasons/30113.json",
   "data/boss_modules/cosmo-0842b6d8ce9a7e832d972bfaa16a3fa0204a6cd1ddc26873bb4957986acf55d6.json",
   "data/boss_modules/cosmo-3be59631db1f112a210dfb70969138a03ed2d7b66ed2255d39396e61d09f12af.json",
+  "data/boss_modules/cosmo-627f019c86cad664768b5ee1d6dbf7b861ea482c8867799a82ae89da26e07ddb.json",
+  "data/boss_modules/cosmo-6721cea12b5ec28fbf1246a67abbe8b7e71d103bf194eec11970602a6fadd986.json",
   "data/boss_modules/cosmo-741427bae0af200cdbdaf643e9b89dce6e01b371b6e804c71674d3f65b042279.json",
   "data/boss_modules/cosmo-7cb3e808440d4e6198ebcf6f42e031a8036152e8a9f5507161195c40d4709c4d.json",
   "data/boss_modules/cosmo-9afb59eca3b309071b6257a6857c163fb909144b422a8663f8276e397970e852.json",
@@ -140,6 +142,7 @@
   "data/boss_modules/monster-7c0b9123343f1ff8db6c496a13e3ffae82df80b4b129825c219f395b86b2a38e.json",
   "data/boss_modules/monster-80fe58ff708abb5a8c63c6cca44a26b23a73a2238024c15307ee6e48e80c42ef.json",
   "data/boss_modules/monster-871b324c9a090140392148b4c94175b5642bafdb592043af91bb664802ccb48e.json",
+  "data/boss_modules/monster-8b1009ce0795058aec1c2ff5b45e1f265cc7ed5643217ea9cb3fd6a9f43a6d7b.json",
   "data/boss_modules/monster-9215f4faa827ef619b207d0ffc326c887faace99f28bb5551b1ebc2933484f85.json",
   "data/boss_modules/monster-9263f1b2c1904a1e5ca46a729c87b167926661306fc1d93a2e5014af7fde166b.json",
   "data/boss_modules/monster-93951cd42f79f11e3facd28f2ec2f84e34a74ac657cc4c8aac8a65295bb6510c.json",
@@ -174,13 +177,16 @@
   "data/boss_modules/monster-ebd15619d348c34fa3220c43ac179e09084afd593898852a901e442afd0a08fe.json",
   "data/boss_modules/monster-ec0b5c70768b089e29225a9ecfb4e54f79469a2a6a00392b16d181fb73799f5c.json",
   "data/boss_modules/monster-ee188d068da36e275e8f11b190e9bc9fbfedae3a62b0ab7e62c108a17b09741d.json",
+  "data/boss_modules/monster-eea6a12293f33324b95b8c68de9c6fb419585e3941e0ff94869b374f50126eb4.json",
   "data/boss_modules/monster-f072128a617bd33130f2264c1fb80ffe2996439cc43aea214b2f86b203ade602.json",
   "data/boss_modules/monster-f28876afc28404123fdfc5652788463450b22552b6667dfde972ab9de66ed0cd.json",
+  "data/boss_modules/monster-f6dbfdaf66629ac3f9f718b29ee9ebb1a2d97f0c93be70350b532756c0db244d.json",
   "data/boss_modules/monster-f9209afbca4dbe45f00f6eff7a5dfaa989e372bd116b404cb470fe3c44356f18.json",
   "data/cosmo_seasons/1022.json",
   "data/cosmo_seasons/1023.json",
   "data/cosmo_seasons/1024.json",
-  "data/cosmo_seasons/1025.json"
+  "data/cosmo_seasons/1025.json",
+  "data/cosmo_seasons/1026.json"
  ],
- "bytes": 9636845
+ "bytes": 9732179
 }

@@ -7,7 +7,7 @@ from collections import defaultdict
 
 # 클라 직행 로스터.
 # MAIN_OPEN 픽업 배너 연결 확인 뒤 PENDING_CLIENT_IDS에서 해당 ID를 지움.
-CLIENT_KEYS = {1064: 'lacy-sun-assassin', 1065: 'carnelia-moon-striker'}
+CLIENT_KEYS = {1064: 'lacy-sun-assassin', 1065: 'carnelia-moon-striker', 3004: 'sera'}
 PENDING_CLIENT_IDS = set()
 
 

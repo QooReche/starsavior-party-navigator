@@ -40,6 +40,8 @@ class SaviorConverter(PotentialConverter):
         self.cond_buffs = []
         titles = {'AfterAllyAction': '아군 행동 후', 'AfterAllyAttack': '아군 공격 후', 'OnAllyTurnStart': '아군 턴 시작 시',
                   'AfterMyAttack': '내 공격 후', 'OnMyTurnStart': '내 턴 시작 시', 'OnEnemyTurnStart': '적 턴 시작 시'}
+        if head == 'MyEffectiveDamageStart' and 'IsSingleEnemyTargetType' in body:
+            titles[head] = '내가 피해를 받기 직전'
         if head not in titles:
             return super().cond_text(cid, phase_type)
         parts = []
@@ -85,8 +87,13 @@ class SaviorConverter(PotentialConverter):
             body = '〈추가 턴〉 (0턴)'
         elif buff.get('SkillCoolturnDown') and row.get('SkillCoolturnDownValue') == 0:
             body = '〈궁극기 쿨타임 초기화〉 (0턴)'
+        elif buff.get('SkillCoolturnDown') and not buff.get('SkillCoolturnType') and row.get('SkillCoolturnDownValue'):
+            # 칸 미지정 = 쿨타임이 있는 모든 칸(NKM:5100-5111).
+            body = '스킬 쿨타임 %d턴 감소' % row['SkillCoolturnDownValue']
         elif buff.get('SkillCoolturnUp') and row.get('SkillCoolturnUpValue') == 0 and buff.get('SkillCoolturnType') == 'NSI_SKILL_3_HYPER':
             body = '궁극기 쿨타임 0턴 증가' + (' {강제 적용}' if buff.get('ForceApplyEffect') else '')
+        elif buff.get('ChangeSkill'):
+            body = '스킬 교체: 「%s」 → 「%s」' % tuple(self.tb.ko(self.tb.skill[row[k]]['m_SkillName']) for k in ('BeforeChangeSkillStrId','AfterChangeSkillStrId'))
         elif row['m_BuffStrID'] == 'BI_NOVA_BURST_DAMAGE_UP':
             body = '〈피해량 증가율 스탯〉 (피해 증가 +%s%%) {해제 불가}' % fnum(self.stats_of(row)[0][2]/100)
         elif row['m_BuffStrID'] == 'BI_STAT_NST_SUPER_ARMOR_TRUE_DAMAGE':
@@ -112,8 +119,19 @@ def build(static, book):
         unit = next(r for r in tb.units.values() if r['m_UnitID']==uid)
         # 공개 배너 확인 전인 미공개 ID는 PENDING_CLIENT_IDS로 구분함.
         skills=[]
-        for slot,sid in zip(('기본기','특수기','궁극기','고유 패시브'),unit['m_listSkill']):
+        listed=list(zip(('기본기','특수기','궁극기','고유 패시브'),unit['m_listSkill']))
+        # 교체 스킬(BI_CHANGE_SKILL): m_listSkill 에 없고 효과 줄이 가리킴. 기존 관례대로 «변형 <칸>»·«트리거»로 싣고 엔진이 교체 상태를 관리함.
+        for slot,sid in list(listed):
+            for lv in tb.level[tb.skill[sid]['SkillLevelGroup']]:
+                for seid in lv.get('SkillLevelSE',[]):
+                    after=tb.se[seid].get('AfterChangeSkillStrId')
+                    if after and after not in [s for _,s in listed]:
+                        if tb.skill[after]['m_NKM_SKILL_TYPE']!='NST_REACT':
+                            raise ValueError(f'{after}: 반응형이 아닌 교체 스킬은 변환 확인 필요')
+                        listed.insert(len(listed)-1,('변형 '+slot,after))
+        for slot,sid in listed:
             sk=tb.skill[sid]
+            react=sk['m_NKM_SKILL_TYPE']=='NST_REACT'
             lvs=sorted(tb.level[sk['SkillLevelGroup']],key=lambda r:r['SkillLevelValue'])
             active={}; lines=[]; line_sets=[]; indices=[]; desc=[]; desc_idx=[]; cds=[]; lvout=[]; gl={}
             cd=sk.get('m_CoolTurn',0)
@@ -141,8 +159,8 @@ def build(static, book):
                 if current not in line_sets:line_sets.append(current)
                 indices.append(line_sets.index(current))
                 lvout.append([lv['SkillLevelValue'],tb.ko(lv.get('SkillLevelName')) or '',changes])
-            target={'NSTT_ENEMY_ONE':'적 단일','NSTT_MYSELF':'자신','NSTT_INVALID':'-'}[sk['m_TARGET_TYPE']]
-            s=dict(sl=slot,n=tb.ko(sk['m_SkillName']),ty='패시브' if slot=='고유 패시브' else '액티브',tg=target,
+            target={'NSTT_ENEMY_ONE':'적 단일','NSTT_ENEMY_ALL':'적 전체','NSTT_MYSELF':'자신','NSTT_INVALID':'-'}[sk['m_TARGET_TYPE']]
+            s=dict(sl=slot,n=tb.ko(sk['m_SkillName']),ty='패시브' if slot=='고유 패시브' else '트리거' if react else '액티브',tg=target,
                    act='공격' if sk['SkillActionType']=='SAT_ATTACK' else '비공격',mx=len(lvs),d1=desc[0],ef=list(active.values()),
                    lv=lvout,L=dict(d=desc,di=desc_idx,ln=lines,e=line_sets,ei=indices),gl=list(gl.values()),wn=[])
             if sk.get('m_CoolTurn'):s.update(cd=sk['m_CoolTurn'],cdm=cd);s['L']['cd']=cds
@@ -151,7 +169,10 @@ def build(static, book):
             if sk.get('DTStrID'):
                 dt=tb.dt[sk['DTStrID']]
                 s['cf']=[dt.get(n,0) for n in ('AtkFactor','HpFactor','DefFactor','SpeedFactor')]
-                s['dm']='공격력×%s%%'%fnum(dt['AtkFactor']/100)
+                s['dm']=' + '.join('%s×%s%%'%(n,fnum(f/100)) for n,f in zip(('공격력','생명력','방어력','속도'),s['cf']) if f)
+            if react:
+                s['react_cond']=sk['ReactConditionID'] and cv.cond_text(sk['ReactConditionID'],'NSEAT_DAMAGE_END')
+                s['reset_cd']=sk.get('ChangeSkillType')=='CST_RESET_COOL_TURN'
             skills.append(s)
         tpl=stats[unit['m_StatStrID']]
         base={stat_keys[k]:v for k,v in tpl['m_StatData'].items() if k in stat_keys}
@@ -165,7 +186,7 @@ def build(static, book):
         for field,label in [('Instant','발동 즉시'),('Attack','기본기 사용 시'),('Special','특수기 사용 시'),('Hyper','궁극기 사용 시')]:
             nb[label]=[cv.convert(s)['line'] for s in nova.get(field+'NovaBurstSe',[])]
         nb['desc']={label:clean_markup(tb.ko(nova.get(field+'NovaBurstDesc'))) for field,label in [('Attack','기본기'),('Special','특수기'),('Hyper','궁극기')]}
-        nb['hl']='궁극기'
+        nb['hl']={'NSI_SKILL_1_ATTACK':'기본기','NSI_SKILL_2_SPECIAL':'특수기','NSI_SKILL_3_HYPER':'궁극기'}[nova['HighlightSkillIndex']]
         u=dict(id=uid,n=tb.ko(unit['m_UnitNameString']),ti=tb.ko(unit['m_UnitTitleString']),g=unit['UnitGrade'],
                r=ROLE[unit['m_NKM_UNIT_ROLE_TYPE']],a=ELEM[unit['NKM_UNIT_ADJUST_TYPE']],k={**ATTACK_KIND,'UAT_SPIRIT':'정신'}[unit['UnitAttackTagType']],
                v='기본',cc=unit['CharacterCategoryNum'],nm=False,st=[],sk=skills,nb=nb,bk=str(uid))
@@ -197,7 +218,9 @@ def build(static, book):
     # → CLIENT_JOURNEY_REWARD_TEMPLET:6411-6413,6425-6427. 여정 보상은 static 배포 표에서 제외됨.
     events = table(static, 'ARCANA_EVENT_GROUP_TEMPLET')
     arcanas = {a['ArcanaId']: a for a in table(static, 'ARCANA_TEMPLET')}
-    for aid, event, pid in ((7106401, 710640103, 11064), (7106501, 710650103, 11065)):
+    for aid, event, pid in ((7106401, 710640103, 11064), (7106501, 710650103, 11065),
+                            # 27790297 JOURNEY_EVENT 730040103 성공 보상 300040 → RT_SE_POTEN 30004 «강인한 의지»(기존 디펜더 잠재력).
+                            (7300401, 730040103, 30004)):
         arcana = arcanas[aid]
         if not any(e['ArcanaEventGroupId'] == arcana['ArcanaEventGroupId'] and
                    e['JourneyEventGroupId'] == event for e in events):
@@ -206,7 +229,7 @@ def build(static, book):
         entry = dict(id=aid, c=tb.ko(arcana['ArcanaTitle']), n=tb.ko(arcana['ArcanaName']),
                      g=arcana['ArcanaGrade'], cc=arcana['CharacterCategoryNum'],
                      tag={'JST_POWER':'힘', 'JST_HEALTH':'체력'}[arcana['ArcanaTag']],
-                     cls={'ACT_SAVIOR':'구원자 전용'}[arcana['ArcanaClassTag']], pt=[pot])
+                     cls={'ACT_SAVIOR':'구원자 전용', 'NURT_DEFENDER':'디펜더'}[arcana['ArcanaClassTag']], pt=[pot])
         book['arcana'] = [a for a in book['arcana'] if a['id'] != aid] + [entry]
     return book
 
@@ -219,7 +242,7 @@ def merge_guide(book, reco, index):
         is_old=lambda r:r.get('guideStatus') and (r.get('clientUnitId')==uid or r['key']==prior_key)
         old=next((r for r in reco['saviors'] if is_old(r)),None)
         # 12/18: 가이드가 세팅 «미정»인 구원자는 가이드 사이트 기본 구성을 임시로 채워 두므로(사용자 지시) 자리표시를 다시 만들 때 그 값을 보존함
-        carried={f:old[f] for f in ('affiliation','slots','alternatives','potential','statPriority','equipment')} if old and old.get('slots') else {}
+        carried={f:old[f] for f in ('affiliation','slots','alternatives','potential','statPriority','equipment')} if old and (old.get('slots') or old.get('equipment')) else {}
         reco['saviors']=[r for r in reco['saviors'] if not is_old(r)]
         if not any(r['key']==key for r in reco['saviors']):
             element = {'태양':'sun','달':'moon','별':'star','질서':'order','혼돈':'chaos'}[u['a']]

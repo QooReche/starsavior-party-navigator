@@ -2472,6 +2472,7 @@ class Battle:
             self.fire_foes(u, ctx, 'foe_post_any')      # 「적 행동 후」(공격·비공격 모두)
             if sk.is_attack:
                 self.fire_hit_allies(u, ctx)
+                self.swapped_reactions(u, ctx)
             if self.gb is not None:
                 self.gb.after_cast(u, sk, ctx, extra)
             # GetNovaForceValue is paid at every skill end, including reactions
@@ -3743,6 +3744,18 @@ class Battle:
                 u.reset_initial_cooldowns()
                 self.log(summon=u.name, pos=pos, summoner=owner.name)
 
+    def swapped_reactions(self, u, ctx):
+        """교체형 반응 스킬(세라 「여흥은 여기까지」): 공격 스킬의 SKILL_END 효과 뒤에 예약함(27790297 NKM:15883-15896).
+        적 전체 스킬이라 대상을 저장하지 않음 — 원래 공격자가 실행 전에 쓰러져도 발동함(NKM:9225-9230)."""
+        for v in dict.fromkeys(ctx.hit_targets):
+            if v.dead or v.side == u.side or not getattr(v.d, 'client_named_skills', None):
+                continue
+            for ts in v.d.trigger_skills.values():
+                rule = trigger_rule(ts, self.lines_of(v))
+                if (rule and rule.get('swapped') and v.has(rule['own'])
+                        and v.skill_overrides.get(ts.slot) is v.d.client_named_skills[ts.name]):
+                    self._react(v, ts, None)
+
     def reaction_skills(self, v, a, sk, crit=False, evaded=False):
         """반응 트리거 스킬(지원 목록): 웨딩 카르멘 「수호의 기사」 — 사랑의 서약 아군이 피격되면 발동(쿨타임 적용).
         화이트 펄 루나 「썸머 템테이션♡」 — 자신을 제외한 아군이 치명타 피격 후 타격자에게 발동(쿨타임 1, 보호막·방어력 감소, 2026-10-21)."""
@@ -3750,6 +3763,8 @@ class Battle:
             for ts in v.d.trigger_skills.values():
                 rule = trigger_rule(ts, self.lines_of(v))
                 if rule and rule['event'] == 'hit' and (not rule.get('aoe') or sk.all) and (not rule.get('evade') or evaded):
+                    if rule.get('swapped'):
+                        continue                 # 교체형 반응은 공격 스킬의 종료 처리 뒤 예약(swapped_reactions)
                     self._react(v, ts, a)
         if crit and a is not None and not a.dead and a.side != v.side:
             for w in self.alive(v.side):
@@ -5280,6 +5295,7 @@ class Battle:
                 if x.side != owner.side and self._harm_immune(x):
                     continue
                 for slot, sk in x.d.skills.items():
+                    sk = x.skill_overrides.get(slot, sk)      # 상한은 지금 교체돼 있는 스킬의 쿨(27790297 NKM:2499-2502)
                     selected = explicit_slot[1] if explicit_slot else ln.eff.get('cd_slot')
                     if sk.cd and (not selected or slot == selected):
                         amount = int(m.group(2))

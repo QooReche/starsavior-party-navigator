@@ -1,0 +1,1093 @@
+{
+ "foe": null,
+ "definition": {
+  "u": [
+   {
+    "b": [
+     1000000,
+     5255,
+     3000,
+     180,
+     1500,
+     3000,
+     16000,
+     6000,
+     0,
+     15
+    ],
+    "gw": [
+     0,
+     0,
+     0
+    ],
+    "n": "괴리의 표상",
+    "r": "스트라이커",
+    "el": "질서",
+    "g": "보스",
+    "k": "정신",
+    "sk": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "im": [
+     {
+      "n": "도발"
+     },
+     {
+      "n": "기절"
+     },
+     {
+      "n": "수면"
+     },
+     {
+      "n": "침묵"
+     },
+     {
+      "n": "강화 불가"
+     },
+     {
+      "n": "스킬 쿨타임 증가"
+     }
+    ],
+    "native_se": true
+   }
+  ],
+  "s": [
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK",
+    "sl": "기본기",
+    "n": "단죄",
+    "ty": "액티브",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 1,
+    "d1": "파괴의 검을 휘두르는 잔상으로 적을 공격합니다. 100% 확률로 적의 행동 게이지를 20% 감소시킵니다. 자신이 [편애의 잔향(해제불가)] 상태이면 자신에게 [잔재된 괴리(해제불가)]를 1회 발생시킵니다. 전열을 우선 공격합니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 '트리거 스킬 발동 체크용 버프' 해제",
+     "[스킬 사용 후] 스킬 대상에게 행동 게이지 20%p 감소 {효과 적중 판정}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 〈잔재된 괴리 버프 교체 체크용 버프〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈트리거 스킬 발동 체크용 버프〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈잔재된 괴리(해제불가) 3단계〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 2단계' 해제",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 1단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈잔재된 괴리(해제불가) 2단계〉 (지속 무한) {해제 불가}",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 1단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 1단계' 해제",
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프, 잔재된 괴리(해제불가) 1단계, 잔재된 괴리(해제불가) 2단계, 잔재된 괴리(해제불가) 3단계]) 자신에게 〈잔재된 괴리(해제불가) 1단계〉 (지속 무한) {해제 불가}"
+    ],
+    "gl": [
+     {
+      "n": "잔재된 괴리(해제불가) 1단계",
+      "k": "강화",
+      "d": "괴리의 힘이 쌓여갑니다. 최대 3회 중첩됩니다.",
+      "x": "지속 무한 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_01",
+      "ef": "[스킬 사용 후] 자신에게 '트리거 스킬 발동 체크용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_02",
+      "ef": "[스킬 사용 후] 스킬 대상에게 행동 게이지 20%p 감소 {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "행동 게이지 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_03",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 〈잔재된 괴리 버프 교체 체크용 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "잔재된 괴리 버프 교체 체크용 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_04",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈트리거 스킬 발동 체크용 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "트리거 스킬 발동 체크용 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_05",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈잔재된 괴리(해제불가) 3단계〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "잔재된 괴리(해제불가) 3단계",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_06",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 2단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 2단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_07",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 1단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 〈잔재된 괴리(해제불가) 2단계〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "잔재된 괴리(해제불가) 2단계",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_08",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 1단계; 자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 1단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 8,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_ATTACK_09",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 미보유: 잔재된 괴리 버프 교체 체크용 버프, 잔재된 괴리(해제불가) 1단계, 잔재된 괴리(해제불가) 2단계, 잔재된 괴리(해제불가) 3단계]) 자신에게 〈잔재된 괴리(해제불가) 1단계〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "잔재된 괴리(해제불가) 1단계",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×80%",
+    "auto": {
+     "t": "enemy_one",
+     "rows": [
+      {
+       "c": [],
+       "f": [
+        [
+         "front",
+         1.0
+        ],
+        [
+         "디펜더",
+         0.8
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL",
+    "sl": "특수기",
+    "n": "소거",
+    "ty": "트리거",
+    "tg": "적 단일",
+    "cd": 0,
+    "ab": 2,
+    "d1": "타격 시 자신이 [잔재된 괴리(해제불가)]가 최대 중첩이면 행동 게이지가 가장 높은 적에게 [소거]를 발동합니다. 자신의 [잔재된 괴리(해제불가)]를 해제합니다. 적에게 100% 확률로 2턴 간 [조율 왜곡(해제불가)]을 발생시키고 모든 스킬 쿨타임을 1턴 증가시킨 후 행동 게이지를 100% 감소시킵니다. [조율 왜곡(해제불가)]은 효과 저항 및 면역 효과, 명중과 관계없이 발생합니다.",
+    "ef": [
+     "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 3단계; 자신이 미보유: 트리거 스킬 발동 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 3단계' 해제",
+     "[스킬 사용 후] 스킬 대상에게 〈조율 왜곡(해제불가)〉 (2턴 / 속도% -50%, 방어력% -50%) {해제 불가}",
+     "[스킬 사용 후] 스킬 대상에게 스킬 쿨타임 1턴 증가",
+     "[스킬 사용 후] 스킬 대상에게 행동 게이지 100%p 감소 {효과 적중 판정}"
+    ],
+    "gl": [
+     {
+      "n": "조율 왜곡(해제불가)",
+      "k": "약화",
+      "d": "속도와 방어력이 50% 감소합니다.",
+      "x": "속도% -50%, 방어력% -50% / 2턴 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL_01",
+      "ef": "[스킬 사용 후] (조건: 내 공격 후 [자신이 보유: 잔재된 괴리(해제불가) 3단계; 자신이 미보유: 트리거 스킬 발동 체크용 버프]) 자신에게 '잔재된 괴리(해제불가) 3단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL_02",
+      "ef": "[스킬 사용 후] 스킬 대상에게 〈조율 왜곡(해제불가)〉 (2턴 / 속도% -50%, 방어력% -50%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "조율 왜곡(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL_03",
+      "ef": "[스킬 사용 후] 스킬 대상에게 스킬 쿨타임 1턴 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "모든 스킬 쿨타임 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_SPECIAL_04",
+      "ef": "[스킬 사용 후] 스킬 대상에게 행동 게이지 100%p 감소 {효과 적중 판정}",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_TARGET",
+       "buff": {
+        "name": "행동 게이지 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×95%",
+    "auto": {
+     "t": "enemy_one",
+     "rows": [
+      {
+       "c": [],
+       "f": [
+        "high_gauge"
+       ]
+      }
+     ]
+    },
+    "react": {
+     "timing": "after_attack",
+     "conds": [
+      [
+       "self_has",
+       [
+        "잔재된 괴리(해제불가) 3단계"
+       ]
+      ],
+      [
+       "self_not_has",
+       [
+        "트리거 스킬 발동 체크용 버프"
+       ]
+      ]
+     ],
+     "target": "react_target"
+    }
+   },
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER",
+    "sl": "궁극기",
+    "n": "심판",
+    "ty": "액티브",
+    "tg": "적 전체",
+    "cd": 5,
+    "ab": 2,
+    "d1": "심판의 천칭에 적들을 봉인해 공간을 가르며 적 전체를 공격합니다. 자신의 [심상 균열(해제불가)]과 모든 약화 효과를 해제하고 자신에게 [편애의 잔향(해제불가)]을 7회 발생시킵니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 '트리거 스킬 발동 체크용 버프' 해제",
+     "[스킬 사용 후] 자신에게 '심상 균열(해제불가)' 해제",
+     "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)",
+     "[스킬 사용 후] 자신에게 〈편애의 잔향(해제불가)〉 (지속 무한) {해제 불가, 최대 7중첩, 5회 부여}",
+     "[스킬 사용 후] 자신에게 〈편애의 잔향(해제불가)〉 (지속 무한) {해제 불가, 최대 7중첩, 2회 부여}",
+     "[스킬 사용 후] 자신에게 '잔재된 괴리 버프 교체 체크용 버프' 해제",
+     "[스킬 사용 후] 자신에게 〈심상 균열 체크용 버프〉 (지속 무한) {해제 불가}"
+    ],
+    "gl": [
+     {
+      "n": "편애의 잔향(해제불가)",
+      "k": "강화",
+      "d": "강인도 피해를 받지 않습니다. 최대 7회 중첩됩니다.",
+      "x": "지속 무한 / 최대 7중첩 / 해제 불가"
+     },
+     {
+      "n": "편애의 잔향(해제불가)",
+      "k": "강화",
+      "d": "강인도 피해를 받지 않습니다. 최대 7회 중첩됩니다.",
+      "x": "지속 무한 / 최대 7중첩 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_01",
+      "ef": "[스킬 사용 후] 자신에게 '트리거 스킬 발동 체크용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_02",
+      "ef": "[스킬 사용 후] 자신에게 '심상 균열(해제불가)' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_03",
+      "ef": "[스킬 사용 후] 자신에게 〈디버프 해제〉 (약화효과 해제)",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "디버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_04",
+      "ef": "[스킬 사용 후] 자신에게 〈편애의 잔향(해제불가)〉 (지속 무한) {해제 불가, 최대 7중첩, 5회 부여}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "편애의 잔향(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": true,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_05",
+      "ef": "[스킬 사용 후] 자신에게 〈편애의 잔향(해제불가)〉 (지속 무한) {해제 불가, 최대 7중첩, 2회 부여}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "편애의 잔향(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": true,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_06",
+      "ef": "[스킬 사용 후] 자신에게 '잔재된 괴리 버프 교체 체크용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_HYPER_07",
+      "ef": "[스킬 사용 후] 자신에게 〈심상 균열 체크용 버프〉 (지속 무한) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "심상 균열 체크용 버프",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ],
+    "dm": "공격력×320%",
+    "all": 1
+   },
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1",
+    "sl": "패시브",
+    "n": "기억의 혼재",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "전투 시작 시 자신의 행동 게이지가 100% 증가하고 [심판]의 쿨타임이 최대로 감소한 상태로 시작합니다. 피격 시 기본기로 받는 피해량이 50% 감소합니다. 기본기에 피격 시 자신이 약화 효과 상태이면 자신의 행동 게이지를 20% 증가시킵니다.",
+    "ef": [
+     "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소",
+     "[웨이브 시작 시] 자신에게 행동 게이지 100%p 증가",
+     "[웨이브 시작 시] 자신에게 〈기본기 받는 피해 감소〉 (지속 무한 / 기본기 피해 감소 +50%) {해제 불가}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 기본기; 자신 약화효과 보유: 예]) 자신에게 행동 게이지 20%p 증가"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1_01",
+      "ef": "[웨이브 시작 시] 자신에게 궁극기 쿨타임 0턴 감소",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "궁극기 쿨타임 초기화",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       },
+       "cool_reset": true
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1_02",
+      "ef": "[웨이브 시작 시] 자신에게 행동 게이지 100%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1_03",
+      "ef": "[웨이브 시작 시] 자신에게 〈기본기 받는 피해 감소〉 (지속 무한 / 기본기 피해 감소 +50%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "기본기 받는 피해 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE1_04",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 기본기; 자신 약화효과 보유: 예]) 자신에게 행동 게이지 20%p 증가",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "행동 게이지 증가",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2",
+    "sl": "패시브",
+    "n": "기억의 편린",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "특수기 혹은 궁극기에 피격 시 자신이 [편애의 잔향(해제불가)] 상태이면 [편애의 잔향(해제불가)]을 1회 감소시킵니다. 피격 후 자신이 [편애의 잔향(해제불가)] 상태가 아니면서 [심상 균열(해제불가)] 상태가 아니라면 자신에게 [심상 균열(해제불가)]을 발생시키고 적 전체의 모든 스킬 쿨타임을 1턴 감소시킵니다.",
+    "ef": [
+     "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 특수기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소",
+     "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 〈심상 균열(해제불가)〉 (지속 무한 / 특수기 피해 감소 -120%, 궁극기 피해 감소 -120%) {해제 불가}",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 적 전체에게 스킬 쿨타임 1턴 감소",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 1단계' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 2단계' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 3단계' 해제",
+     "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '심상 균열 체크용 버프' 해제"
+    ],
+    "gl": [
+     {
+      "n": "심상 균열(해제불가)",
+      "k": "약화",
+      "d": "특수기와 궁극기로 받는 피해가 120% 증가합니다.",
+      "x": "특수기 피해 감소 -120%, 궁극기 피해 감소 -120% / 지속 무한 / 해제 불가"
+     }
+    ],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_01",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 특수기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "편애의 잔향(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": true,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 1,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_02",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "편애의 잔향(해제불가)",
+        "category": "buff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": true,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 2,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_03",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 〈심상 균열(해제불가)〉 (지속 무한 / 특수기 피해 감소 -120%, 궁극기 피해 감소 -120%) {해제 불가}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "심상 균열(해제불가)",
+        "category": "debuff",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 3,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_04",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 적 전체에게 스킬 쿨타임 1턴 감소",
+      "meta": {
+       "native": true,
+       "force": false,
+       "target": "NSETT_ENEMY_ALL",
+       "buff": {
+        "name": "모든 스킬 쿨타임 감소",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 4,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_05",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 1단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 5,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_06",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 2단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 6,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_07",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '잔재된 괴리(해제불가) 3단계' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     },
+     {
+      "order": 7,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE2_08",
+      "ef": "[피해 처리 후] (조건: 내가 피격될 때 [자신이 보유: 심상 균열 체크용 버프; 자신이 미보유: 편애의 잔향(해제불가)]) 자신에게 '심상 균열 체크용 버프' 해제",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "특정 버프 해제",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": false,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "NKM_UNIT_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE3",
+    "sl": "패시브",
+    "n": "기억의 증폭",
+    "ty": "패시브",
+    "tg": "-",
+    "cd": 0,
+    "ab": 0,
+    "d1": "스킬 사용 후 자신의 스킬 피해량이 5%씩 증가합니다. 해당 효과는 중첩됩니다.",
+    "ef": [
+     "[스킬 사용 후] 자신에게 〈기억의 증폭〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 중첩 상한 없음}"
+    ],
+    "gl": [],
+    "se": [
+     {
+      "order": 0,
+      "id": "COND_MON_DISPARITY_WINGS_WHITE_BOSS_COSMO_01_PASSIVE3_01",
+      "ef": "[스킬 사용 후] 자신에게 〈기억의 증폭〉 (지속 무한 / 피해 증가 +5%) {해제 불가, 중첩 상한 없음}",
+      "meta": {
+       "native": true,
+       "force": true,
+       "target": "NSETT_SELF",
+       "buff": {
+        "name": "기억의 증폭",
+        "category": "marker",
+        "clock": "owner_turn",
+        "unique": false,
+        "dead_keep": true,
+        "immortal": false,
+        "debuff_ban": false,
+        "speed_zero": false,
+        "armor_ban": false,
+        "unlimited": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "x": [],
+  "ak": [
+   [
+    "공격력%",
+    "NST_NV_RATE_ATK",
+    1
+   ],
+   [
+    "속도",
+    "NST_TURN_SPEED",
+    0
+   ],
+   [
+    "생명력%",
+    "NST_NV_RATE_HP",
+    1
+   ],
+   [
+    "효과 적중",
+    "NST_RATE_EFFECT_HIT",
+    1
+   ],
+   [
+    "공격력",
+    "NST_ATK",
+    0
+   ],
+   [
+    "생명력",
+    "NST_HP",
+    0
+   ],
+   [
+    "방어력%",
+    "NST_NV_RATE_DEF",
+    1
+   ],
+   [
+    "강인도",
+    "NST_SUPER_ARMOR",
+    0
+   ],
+   [
+    "속도%",
+    "NST_NV_RATE_TURN_SPEED",
+    1
+   ],
+   [
+    "치명타 확률",
+    "NST_RATE_CRITICAL",
+    1
+   ]
+  ],
+  "unmodeled": []
+ },
+ "clientRules": {
+  "skills": {
+   "기본기": {
+    "rows": [
+     {
+      "c": [],
+      "f": [
+       [
+        "front",
+        1.0
+       ],
+       [
+        "디펜더",
+        0.8
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "order": [],
+  "lines": [],
+  "enforceSelf": [],
+  "force": [
+   [
+    "패시브",
+    "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 특수기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소"
+   ],
+   [
+    "패시브",
+    "[피해 처리 후] (조건: 내가 피격될 때 [사용 스킬: 궁극기; 자신이 보유: 편애의 잔향(해제불가)]) 자신에게 '편애의 잔향(해제불가)' 1중첩 감소"
+   ]
+  ],
+  "se": []
+ },
+ "hitStats": {
+  "NST_RATE_HIT": 10000,
+  "NST_RATE_EVADE": 0
+ },
+ "name": "괴리의 표상",
+ "role": "스트라이커",
+ "element": "질서"
+}

@@ -1813,5 +1813,18 @@
       "className": "스트라이커"
     },
     "guideStatus": "DB 미반영"
+  },
+  "3004": {
+    "key": "sera",
+    "id": 3004,
+    "slug": "sera",
+    "profile": {
+      "name": "세라",
+      "subtitle": "카페 스트레가",
+      "grade": "SSR",
+      "element": "별",
+      "className": "디펜더"
+    },
+    "guideStatus": "DB 미반영"
   }
 }
