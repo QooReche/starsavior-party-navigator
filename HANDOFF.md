@@ -18,7 +18,7 @@
 ## 현재 상태
 
 - **12/31 패치(빌드 27790297) — 브랜치 `patch-1231`, main 병합 전**: 구원자 세라(3004, 키 `sera`)와 코스모 시즌 1026(오르트로스·코스모 길레·괴리의 표상, ~2027-01-07 04:00). 전투 코드는 `NKM` 만 바뀌었고 기존 구원자 계산은 고치지 않음. 기록 [patch_1231](docs/patch_1231.md).
-  - **전체 시험을 돌리지 않았음.** 세라·코스모·길드 시즌·규칙·클라 줄 번호·내 정보·공지 화면 시험만 통과를 확인했음. e2e 와 미지원 목록 대조(`tools/unsupported_allowlist.py --diff`)는 아직 결과를 확인하지 못했음(작업 PC 과부하). 집 PC 에서: 이 저장소 `git fetch` → `git switch patch-1231`, `starsavior-static-data` 는 main 을 `git pull` → `python -X utf8 -I tools/run_tests.py --e2e <Playwright python>`. 통과하면 main 에 병합(main 푸시 = 페이지 배포).
+  - **전체 시험을 돌리지 않았음.** 세라·코스모·길드 시즌·규칙·클라 줄 번호·내 정보·공지 화면 시험만 통과를 확인했음. e2e 는 12/31 작업 PC 에서 세 번 시도했으나 CPU 포화로 서버 응답·브라우저 실행이 시간 초과돼 시험이 한 건도 돌지 않았음. 미지원 목록 대조(`tools/unsupported_allowlist.py --diff`)도 결과 미확인 — 고정 시나리오를 1026 보스로 바꿨으므로 허용 목록(`tests/fixtures/unsupported_allowlist.json`) 갱신이 필요할 수 있음. 집 PC 에서: 이 저장소 `git fetch` → `git switch patch-1231`, `starsavior-static-data` 는 main 을 `git pull` → `python -X utf8 -I tools/run_tests.py --e2e <Playwright python>`. 통과하면 main 에 병합(main 푸시 = 페이지 배포).
   - 내 정보 추출 도구(`starsavior-myinfo`)도 브랜치 `patch-1231` 에 스키마 빌드 표기를 올려 두었음(구조 차이 0, 시험 4종 통과). 실제 계정 추출을 한 번 확인한 뒤 병합.
   - 길드 방어전 시즌 30113 은 12/31 04:00 에 끝났고 새 시즌은 공지·표에 없음. 화면의 현재 시즌은 30113 그대로임.
 - **12/24 패치(빌드 27623727)**: 길드 시즌 30113(현재 시즌)·스타 링크 301~400·가이드 사본 갱신(세레스·M 교수 표준 세트 변경, 레이시·카넬리아 여정 우선순위). 전투 코드는 `NKM` 만 바뀌었고 엔진 수정 없음. 기록 [patch_1224](docs/patch_1224.md). 패치 때 주의: `build_growth.py` 는 빌드 번호를 `static-data/README.md` 맨 위에서 읽으므로 README 를 먼저 갱신한 뒤 돌릴 것(순서를 어기면 옛 번호가 남아 시험 2건 실패), 가이드 사본(`rawdata/guide_app-core.js`)은 자동 갱신되지 않으므로 먼저 받을 것.
