@@ -158,6 +158,16 @@ def load_json(path):
         return json.load(f)
 
 
+def current_guild():
+    """현재 길드 시즌 정본(data/guild_current.json 이 가리키는 시즌 파일). 시즌이 바뀌어도 기대값을 여기서 읽는다."""
+    import guild_defense
+    data = os.path.join(ROOT, "data")
+    sid = load_json(os.path.join(data, "guild_current.json"))["seasonId"]
+    g = guild_defense.load(os.path.join(data, "guild_seasons", "%d.json" % sid))
+    assert g["season"]["id"] == sid
+    return g
+
+
 def seed(page, info=None, simauto="0", excl=None, extra=None):
     """화면이 읽는 저장값(pn.*)을 첫 로드 전에 넣는다. 옛 simauto "0"도 호환 검증용으로 유지함."""
     s = dict(extra or {})
@@ -1533,6 +1543,9 @@ def test_guild_defense(browser, ctx):
     """길드방어전(시즌제): 콘텐츠 이름에 시즌 기간, 기본 스테이지=EX, 안내 패널(최고 점수 조합·가설 A/B·추정 배지·재사용 제한·기준일),
     단계 선택 반영, 시즌 종료 뒤 「갱신 대기」, 다른 콘텐츠로 바꾸면 패널 숨김, 추천 4명이 나오고 콘솔 오류 0"""
     ctx.errors.clear()
+    G = current_guild()
+    season, levels = G["season"], G["challenge"]["levels"]
+    title = "길드방어전(%s %s~%s)" % (season["label"], *(season[k][5:10].replace("-", "/") for k in ("start", "end")))
     page = open_page(browser, ctx)
     names = page.eval_on_selector("#content", "s => [...s.options].map(o => o.textContent)")
     name = next(n for n in names if n.startswith("길드방어전"))
@@ -1560,10 +1573,10 @@ def test_guild_defense(browser, ctx):
     page.wait_for_function("() => document.querySelector('#guild-extra [data-k=gd-levels] tr.cur').firstElementChild.textContent==='6'")
     sel6 = panel.locator('[data-k="gd-levels"] tr.cur').inner_text()
     page.click('#guild-extra button[data-g="best"]')
-    best_back = panel.locator('select[data-g="level"]').input_value() == '12'
-    # 시즌 종료 뒤 표시: 화면 함수에 시즌 끝난 시각을 넣어 본다(실제 오늘 날짜와 무관하게 판정)
-    stale = page.evaluate("() => GuildView.panelHtml(D.guild, null, 7, Date.parse('2026-12-03T04:00:00+09:00'), esc)")
-    live = page.evaluate("() => GuildView.panelHtml(D.guild, null, 7, Date.parse('2026-11-27T12:00:00+09:00'), esc)")
+    best_back = panel.locator('select[data-g="level"]').input_value() == str(len(levels))
+    # 시즌 종료 뒤 표시: 화면 함수에 시즌 종료 시각과 그 1초 전을 넣어 본다(실제 오늘 날짜와 무관하게 판정)
+    stale = page.evaluate("end => GuildView.panelHtml(D.guild, null, 7, Date.parse(end), esc)", season["end"])
+    live = page.evaluate("end => GuildView.panelHtml(D.guild, null, 7, Date.parse(end) - 1000, esc)", season["end"])
     page.select_option("#stage", index=1)
     page.dispatch_event("#stage", "change")
     settle(page)
@@ -1573,19 +1586,20 @@ def test_guild_defense(browser, ctx):
     errs = list(ctx.errors)
     page.close()
     # 현재 날짜에 따른 미오픈 접미사는 test_season_gate에서 별도로 검사함.
-    ok = (name.removesuffix(" [미오픈]") == "길드방어전(시즌5 11/26~12/03)" and first_stage.startswith("7단계 EX") and shown and cards == 4
-          and "카본펑크 칸" in text and "최대 기대 점수" not in text and "최고 클리어 단계" not in text
+    ok = (name.removesuffix(" [미오픈]") == title and first_stage.startswith("7단계 EX") and shown and cards == 4
+          and season["boss"]["name"] in text and "최대 기대 점수" not in text and "최고 클리어 단계" not in text
           and sim_data_ok and reference_rows == 0
-          and "기준" in text and "+60%" in sel6 and best_back
+          and "기준" in text and "+%g%%" % levels[5]["score"] in sel6 and best_back
           and "갱신 대기" in stale and "갱신 대기" not in live and "6단계" in lower
           and hidden and not errs)
     return ok, "%s / %s / 카드 %d / 기믹줄 %d / 패널 %s / 오류 %s" % (name, first_stage, cards, gim, shown, errs[:2])
 
 
 def test_guild_season_rollover(browser, ctx):
-    """시즌 종료 시각(12/03 04:00)을 넘기면 daily의 시즌 안내도 갱신됨(03:59:50에서 20초 진행)."""
+    """현재 시즌 종료 시각을 넘기면 daily의 시즌 안내도 갱신됨(종료 10초 전에서 20초 진행)."""
     ctx.errors.clear()
-    page = open_page(browser, ctx, season_bypass=False, setup=lambda pg: pg.clock.install(time=_dt.datetime(2026, 12, 3, 3, 59, 50, tzinfo=_dt.timezone(_dt.timedelta(hours=9)))))
+    before_end = _dt.datetime.fromisoformat(current_guild()["season"]["end"]) - _dt.timedelta(seconds=10)
+    page = open_page(browser, ctx, season_bypass=False, setup=lambda pg: pg.clock.install(time=before_end))
     names = page.eval_on_selector("#content", "s => [...s.options].map(o => o.textContent)")
     page.select_option("#content", label=next(n for n in names if n.startswith("길드방어전")))
     settle(page)
@@ -1619,14 +1633,22 @@ def test_guild_search(browser, ctx):
     shown = page.locator("#guild-search").is_visible()
     has_btn = page.locator('#guild-search button[data-gs="start"]').count()
     # 탐색 크기를 줄인다(풀 8명·상위 2팀·단계 4 하나·판수 2) — 로직은 그대로
-    page.evaluate("""() => {const S=D.guild.search;S.poolSize=8;S.minRole={'서포터':1,'디펜더':1};S.minPowerRatio=0;S.screen2={keep:3,runs:2};S.finalists=2;S.screen.runs=2;S.final.runs=2;S.final.levels=[4];S.final.supports=['none','40051']}""")
+    # 지원은 시즌마다 바뀌므로 현재 시즌 후보에서 고른다(직업 제한이 없는 것 = 어느 팀이든 본선에서 실제로 돌아감)
+    search = current_guild()["search"]
+    support = next(s for s in search["final"]["supports"] if s != "none" and s not in search["supportRole"])
+    page.evaluate("""support => {const S=D.guild.search;S.poolSize=8;S.minRole={'서포터':1,'디펜더':1};S.minPowerRatio=0;S.screen2={keep:3,runs:2};S.finalists=2;S.screen.runs=2;S.final.runs=2;S.final.levels=[4];S.final.supports=['none',support]}""", support)
     page.evaluate("""() => {
-      GS.sel={level:3,tiers:[3,2,1,3],support:'none'};window.__guildSets=[];
+      GS.sel={level:3,tiers:[3,2,1,3],support:'none'};window.__guildSets=[];window.__guildSupports=[];
       const post=Worker.prototype.postMessage;
-      Worker.prototype.postMessage=function(m,...rest){for(const t of m.teams||[])if(t.options?.guild)__guildSets.push(t.options.guild.sets);return post.call(this,m,...rest)};
+      Worker.prototype.postMessage=function(m,...rest){for(const t of m.teams||[])if(t.options?.guild){__guildSets.push(t.options.guild.sets);__guildSupports.push(t.options.guild.support)}return post.call(this,m,...rest)};
     }""")
     page.click('#guild-search button[data-gs="start"]')
-    page.wait_for_selector('#guild-search [data-k="gs-best"]', timeout=540000)
+    # 계산 오류로 끝나면 제한 시간까지 기다리지 않고 화면의 오류 문구로 바로 실패한다
+    page.wait_for_selector('#guild-search [data-k="gs-best"], #guild-search [data-k="gd-search-err"]', timeout=540000)
+    failed = page.locator('#guild-search [data-k="gd-search-err"]')
+    assert failed.count() == 0, failed.inner_text()
+    assert page.locator('#guild-search [data-k="gs-best"]').is_visible()
+    assert page.evaluate('[...new Set(__guildSupports)].sort()') == sorted(['none', support])
     open_fold(page, 'gs-results')
     rows = page.locator('#guild-search [data-k="gd-search-table"] tbody tr').count()
     txt = page.locator('#guild-search').text_content()
@@ -3347,7 +3369,8 @@ def test_ux_step3(browser, ctx):
     assert page.evaluate('gsTiers().every(x=>x===0)')
     page.locator('[data-fold="gd-effects"] > summary').click()
     assert page.locator('[data-gs="coop"]').count()==0
-    assert page.evaluate("D.guild.season.id===30112 && D.guild.search.excluded.length===0 && !D.guild.search.banCoop")
+    assert page.evaluate("D.guild.season.id") == current_guild()["season"]["id"]
+    assert page.evaluate("D.guild.search.excluded.length===0 && !D.guild.search.banCoop")
     page.click('#mode-strip [data-pn-mode="reco"]')
     assert page.locator('#guild-extra').is_hidden()
 
